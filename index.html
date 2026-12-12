@@ -3989,27 +3989,38 @@ const back = (href, label) => `<a class="back" href="${href}">${ICON.back}${labe
 /* ---------- Sesli okuma ---------- */
 const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 let speechRun = 0, keepUtterances = [];
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// iPhone'daki eğlence sesleri (Bubbles, Zarvox...) ve indirilmemiş sesler seçilmesin.
+const ODD_VOICE = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Eloquence|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Flo|Eddy/i;
+const GOOD_VOICE = /Samantha|Google US English|Google UK English|Microsoft (Aria|Jenny|Guy|Zira|David)|Daniel|Karen|Moira|Tessa|Alex/i;
 function voice() {
   if (!TTS) return null;
-  const vs = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
-  return vs.find(v => /en[-_]US/i.test(v.lang) && v.localService) || vs.find(v => /en[-_](US|GB)/i.test(v.lang)) || vs[0] || null;
+  const vs = speechSynthesis.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang) && !ODD_VOICE.test(v.name));
+  const us = v => /en[-_]US/i.test(v.lang);
+  return vs.find(v => us(v) && GOOD_VOICE.test(v.name)) || vs.find(v => GOOD_VOICE.test(v.name))
+    || vs.find(v => us(v) && v.localService) || vs.find(v => /en[-_](US|GB)/i.test(v.lang)) || vs[0] || null;
 }
-if (TTS) speechSynthesis.getVoices();
+if (TTS) { speechSynthesis.getVoices(); speechSynthesis.addEventListener?.('voiceschanged', () => speechSynthesis.getVoices()); }
 function stopSpeech() {
   speechRun++;
-  if (TTS) speechSynthesis.cancel();
+  if (TTS && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
 }
 /* Her cümle ayrı okunur: bazı tarayıcılar uzun metni yarıda kesiyor. */
 function speak(parts, rate, done) {
   if (!TTS) { toast('Bu tarayıcı sesli okumayı desteklemiyor.'); return false; }
+  // iPhone: ses, sessiz anahtarı açıkken de çalsın (iOS 17 ve sonrası).
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  const busy = speechSynthesis.speaking || speechSynthesis.pending;
   stopSpeech();
   const run = speechRun, v = voice();
   if (!v && speechSynthesis.getVoices().length) toast('Cihazda İngilizce ses bulunamadı; telaffuz yanlış olabilir.');
+  let started = false;
   keepUtterances = parts.map((text, i) => {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = v ? v.lang : 'en-US';
     if (v) u.voice = v;
     u.rate = rate;
+    u.onstart = () => { started = true; };
     if (i === parts.length - 1) u.onend = () => { if (run === speechRun && done) done(true); };
     u.onerror = e => {
       if (run !== speechRun || e.error === 'interrupted' || e.error === 'canceled') return;
@@ -4017,7 +4028,23 @@ function speak(parts, rate, done) {
     };
     return u;
   });
-  keepUtterances.forEach(u => speechSynthesis.speak(u));
+  const go = () => {
+    if (run !== speechRun) return;
+    speechSynthesis.resume();
+    keepUtterances.forEach(u => speechSynthesis.speak(u));
+  };
+  // iOS Safari, durdurmanın hemen ardından verilen sesi sessizce atlıyor; kısa bir ara ver.
+  if (busy) setTimeout(go, 120); else go();
+  setTimeout(() => {
+    if (run !== speechRun || started || speechSynthesis.speaking) return;
+    toast(IOS ? 'Ses başlamadı. Telefonun sessiz modda olmadığını ve ses düzeyini kontrol et, sonra tekrar dokun.' : 'Ses başlamadı. Tekrar dokunmayı dene.');
+  }, 2500);
+  try {
+    if (IOS && !localStorage.getItem('ingilizce-ios-ses')) {
+      localStorage.setItem('ingilizce-ios-ses', '1');
+      toast('Ses gelmezse iPhone\'un yanındaki sessiz anahtarını kapat ve sesi aç.');
+    }
+  } catch (e) {}
   return true;
 }
 
