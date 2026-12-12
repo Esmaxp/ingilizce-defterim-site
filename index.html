@@ -40,7 +40,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)
 /* ---------- Üst bölüm ---------- */
 header{background:var(--paper);position:sticky;top:0;z-index:15;border-bottom:1px solid var(--rule)}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
-header .wrap{max-width:1180px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+header .wrap{max-width:1210px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .brand{white-space:nowrap;font:600 1.2rem/1 var(--serif);letter-spacing:-.01em;display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
 .brand i{width:12px;height:22px;border-radius:3px;background:linear-gradient(var(--hl),var(--hl));transform:rotate(-8deg);display:inline-block}
 nav{display:flex;gap:2px}
@@ -48,8 +48,10 @@ nav a{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10p
 nav a:hover{color:var(--ink)}
 nav a.on{color:var(--pen);background:var(--pen-soft)}
 .head-end{display:flex;align-items:center;gap:8px}
-.theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
-.theme:hover{color:var(--ink);border-color:var(--soft)}
+.theme,.me{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
+.theme:hover,.me:hover{color:var(--ink);border-color:var(--soft)}
+.me{text-decoration:none;font:650 1.05rem/1 var(--serif)}
+.me.on{border-color:var(--pen);color:var(--pen);background:var(--pen-soft)}
 .theme svg{transition:transform .45s var(--ease)}
 .theme:active svg{transform:rotate(-30deg)}
 .theme .moon{display:none}
@@ -122,8 +124,8 @@ a.card{display:block;text-decoration:none;color:inherit;transition:background .2
 .exs .ex-en{font-size:1rem}
 .actions{margin-top:10px}
 
-input[type=search],textarea{font:inherit;width:100%;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
-input[type=search]:focus,textarea:focus{outline:0;border-color:var(--pen);box-shadow:0 0 0 4px var(--pen-soft)}
+input[type=search],input.field,textarea{font:inherit;width:100%;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+input[type=search]:focus,input.field:focus,textarea:focus{outline:0;border-color:var(--pen);box-shadow:0 0 0 4px var(--pen-soft)}
 textarea{min-height:76px;resize:vertical;font-family:var(--serif);font-size:1.05rem;line-height:1.6;
   background-image:repeating-linear-gradient(transparent 0 calc(1.6em + 11px),var(--rule) calc(1.6em + 11px) calc(1.6em + 12px));background-attachment:local}
 .search{margin-bottom:6px}
@@ -319,9 +321,33 @@ table.g th{color:var(--soft);font-weight:600}
 .src{color:var(--soft);font-size:.86rem;line-height:1.5;margin:14px 2px 0}
 .src a{color:var(--pen)}
 
+/* ---------- Kişiler ve profil ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--hl);color:var(--hl-ink);font:650 1.1rem/1 var(--serif)}
+.avatar .ico{width:22px;height:22px}
+.avatar.big{width:64px;height:64px;font-size:1.8rem;transform:rotate(-4deg)}
+.avatar.big .ico{width:32px;height:32px}
+.profile-head{display:flex;align-items:center;gap:16px;margin:10px 0 18px}
+.profile-head h1{margin:0 0 2px}
+.profile-head .subtitle{margin:0}
+.people-list{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:8px}
+.people-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--rule)}
+.people-list .pname{font-weight:600;margin-right:auto}
+.people-card form{margin-top:10px;flex-wrap:nowrap}
+.people-card form input,.name-ask input{flex:1;min-width:0}
+button.link.danger{color:var(--red)}
+.name-ask{border-left:4px solid var(--hl)}
+.name-ask label{display:block;margin-bottom:10px}
+.name-ask .row{flex-wrap:nowrap}
+.chooser{text-align:center;padding-top:6vh}
+.chooser .people{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+.person-pick{flex-direction:column;gap:10px;min-width:132px;padding:20px 18px;border-radius:16px;font-weight:600;font-size:1.05rem}
+.person-pick .avatar{width:64px;height:64px;font-size:1.8rem}
+.person-pick:hover{border-color:var(--pen);background:var(--pen-soft)}
+
 /* ---------- Telefon ---------- */
-@media (max-width:1160px) and (min-width:941px){
-  .theme{width:40px;height:40px}
+@media (max-width:1230px) and (min-width:961px){
+  .theme,.me{width:40px;height:40px}
   .head-end{gap:6px}
   .levels{grid-template-columns:repeat(4,46px)}
   .levels::before{width:46px}
@@ -330,7 +356,7 @@ table.g th{color:var(--soft);font-weight:600}
   nav a svg{display:none}
 }
 /* Tablet ve telefon: bölümler alttaki çubukta, üstte yalnızca ad, seviye ve tema. */
-@media (max-width:940px){
+@media (max-width:960px){
   header .wrap{min-height:54px;gap:8px}
   .brand{font-size:1.05rem}
   nav{position:fixed;left:0;right:0;bottom:0;z-index:16;background:var(--sheet);border-top:1px solid var(--rule);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -8px 24px -18px rgba(24,35,61,.4)}
@@ -339,7 +365,7 @@ table.g th{color:var(--soft);font-weight:600}
   .levels{grid-template-columns:repeat(4,40px);padding:3px}
   .levels::before{width:40px;top:3px;bottom:3px;left:3px}
   .levels button{min-height:30px;font-size:.88rem}
-  .theme{width:38px;height:38px;border-radius:10px}
+  .theme,.me{width:38px;height:38px;border-radius:10px}
   .head-end{gap:6px}
   main{padding-bottom:110px}
   #toast{bottom:90px}
@@ -355,8 +381,12 @@ table.g th{color:var(--soft);font-weight:600}
   .sent .en{font-size:1.2rem}
 }
 /* Dar telefonlarda adın ilk kelimesi gizlenir. */
-@media (max-width:420px){
+@media (max-width:460px){
   .brand .b1{display:none}
+  .people-card form{flex-wrap:wrap}
+}
+@media (max-width:380px){
+  .brand>span{display:none}
 }
 @media (max-width:350px){
   .levels{grid-template-columns:repeat(4,36px)}
@@ -395,6 +425,7 @@ table.g th{color:var(--soft);font-weight:600}
 <div class="head-end">
 <div class="levels" role="group" aria-label="Seviye"></div>
 <button class="theme" id="theme" type="button"><svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+<a class="me" id="me" href="#profil"></a>
 </div>
 </div></header>
 <main class="wrap" id="view"></main>
@@ -3916,7 +3947,6 @@ DATA.dict.WEB = `part=bölüm, parça|internet=internet|contains=içerir|website
 
 'use strict';
 const LEVELS = ['A1','A2','B1','B2'];
-const KEY = 'ingilizce-v1';
 /* Mühendislik konuları, seviyeler gibi kendi kelime, metin ve sözlüğüne sahip. */
 const CATS = (DATA.cats || []).map(c => c.id);
 const CATNAME = Object.fromEntries((DATA.cats || []).map(c => [c.id, c.name]));
@@ -3946,14 +3976,37 @@ const norm = w => w.toLowerCase().replace(/’/g, "'");
 
 /* ---------- Kayıt ---------- */
 const blank = () => ({ level: 'A1', cards: {}, step: 0, sentences: {}, list: [], mistakes: {}, scores: {}, rate: 'normal', cat: CATS[0] || '', dir: 'en', days: {} });
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+/* Kayıt bozuk ya da eskiyse eksik alanları tamamlar (yüklerken ve yedekten dönerken). */
+function fixState(x) {
+  const s = Object.assign(blank(), isObj(x) ? x : {});
+  for (const k of ['cards', 'sentences', 'mistakes', 'scores', 'days']) if (!isObj(s[k])) s[k] = {};
+  if (!Array.isArray(s.list)) s.list = [];
+  if (typeof s.step !== 'number' || !isFinite(s.step)) s.step = 0;
+  if (!LEVELS.includes(s.level)) s.level = 'A1';
+  if (!CATS.includes(s.cat)) s.cat = CATS[0] || '';
+  if (!['en', 'tr'].includes(s.dir)) s.dir = 'en';
+  if (!['normal', 'slow'].includes(s.rate)) s.rate = 'normal';
+  return s;
+}
+
+/* Kişiler: her kişinin ilerlemesi ayrı anahtarda. İlk kişi eski anahtarı kullanır, böylece eski kayıt olduğu gibi kalır. */
+const PEOPLE_KEY = 'ingilizce-kisiler';
+const dataKey = id => id === 'p1' ? 'ingilizce-v1' : 'ingilizce-v1:' + id;
+let PEOPLE = { active: 'p1', list: [{ id: 'p1', name: '' }], asked: false };
+try {
+  const p = JSON.parse(localStorage.getItem(PEOPLE_KEY) || 'null');
+  if (isObj(p) && Array.isArray(p.list) && p.list.length && p.list.every(x => isObj(x) && typeof x.id === 'string' && typeof x.name === 'string')) PEOPLE = p;
+  if (!PEOPLE.list.some(x => x.id === PEOPLE.active)) PEOPLE.active = PEOPLE.list[0].id;
+} catch (e) {}
+const me = () => PEOPLE.list.find(x => x.id === PEOPLE.active);
+function savePeople() { try { localStorage.setItem(PEOPLE_KEY, JSON.stringify(PEOPLE)); } catch (e) {} }
+const KEY = dataKey(PEOPLE.active);
+
 let S = blank();
 let canSave = true;
-try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); }
+try { S = fixState(JSON.parse(localStorage.getItem(KEY) || '{}')); savePeople(); }
 catch (e) { canSave = false; }
-if (!LEVELS.includes(S.level)) S.level = 'A1';
-if (!CATS.includes(S.cat)) S.cat = CATS[0] || '';
-if (!['en', 'tr'].includes(S.dir)) S.dir = 'en';
-if (!S.days || typeof S.days !== 'object') S.days = {};
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch (e) { canSave = false; toast('İlerleme kaydedilemedi: tarayıcı depolamaya izin vermiyor.'); }
@@ -4052,7 +4105,7 @@ function speak(parts, rate, done) {
 const view = () => $('#view');
 function route() {
   const [page, sub] = location.hash.slice(1).split('/');
-  return { page: ['kelime', 'okuma', 'dinleme', 'gramer', 'muhendislik'].includes(page) ? page : 'kelime', sub: sub || '' };
+  return { page: ['kelime', 'okuma', 'dinleme', 'gramer', 'muhendislik', 'profil'].includes(page) ? page : 'kelime', sub: sub || '' };
 }
 /* Kelime, kart ve metin listeleri: mühendislik sayfasında seçili konu, diğerlerinde seviye. */
 const grp = () => route().page === 'muhendislik' ? S.cat : S.level;
@@ -4069,7 +4122,9 @@ function render() {
   if (!lv.children.length) lv.innerHTML = LEVELS.map(l => `<button data-act="level" data-level="${l}">${l}</button>`).join('');
   lv.style.setProperty('--i', LEVELS.indexOf(S.level));
   lv.querySelectorAll('button').forEach(b => { const on = b.dataset.level === S.level; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  ({ kelime: pageWords, okuma: pageReading, dinleme: pageListening, gramer: pageGrammar, muhendislik: pageEng })[page](sub);
+  showMe(page === 'profil');
+  if (needChooser()) pageChooser();
+  else ({ kelime: pageWords, okuma: pageReading, dinleme: pageListening, gramer: pageGrammar, muhendislik: pageEng, profil: pageProfile })[page](sub);
   const v = view(); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
 }
 
@@ -4081,7 +4136,7 @@ const findWord = id => id.startsWith('my:') ? myItems().find(w => w.id === id) :
 function pageWords(sub) {
   const tab = ['liste', 'kartlar', 'test', 'listem', 'cumlelerim'].includes(sub) ? sub : 'liste';
   const names = { liste: 'Liste', kartlar: 'Kartlar', test: 'Test', listem: `Listem (${S.list.length})`, cumlelerim: 'Cümlelerim' };
-  view().innerHTML = `<h1>Kelimeler</h1>
+  view().innerHTML = `${nameAsk()}<h1>Kelimeler</h1>
     <div class="tabs">${Object.keys(names).map(k => `<button class="${k === tab ? 'on' : ''}" data-act="nav" data-to="#kelime/${k}">${names[k]}</button>`).join('')}</div>
     <div id="body"></div>`;
   ({ liste: tabList, kartlar: tabCards, test: tabTest, listem: tabMine, cumlelerim: tabSentences })[tab]();
@@ -4606,6 +4661,52 @@ function pageGrammar(sub) {
     <div class="card quiz" data-kind="grammar" data-id="${t.id}"><h2>Test: 5 soru</h2>${t.q.map((q, i) => question(q, t.id + '#' + i, i + 1)).join('')}<div class="score"></div></div>`;
 }
 
+/* ---------- Kişiler ve profil sayfası ---------- */
+const SESSION_KEY = 'ingilizce-secildi';
+const initial = p => p && p.name ? p.name.trim()[0].toLocaleUpperCase('tr') : '';
+const ICON_PERSON = svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
+function showMe(on) {
+  const a = $('#me'), p = me();
+  a.innerHTML = initial(p) ? `<span>${esc(initial(p))}</span>` : ICON_PERSON;
+  a.setAttribute('aria-label', p.name ? `Profil: ${p.name}` : 'Profil');
+  a.title = a.getAttribute('aria-label');
+  a.classList.toggle('on', on);
+}
+function needChooser() {
+  if (PEOPLE.list.length < 2) return false;
+  try { return !sessionStorage.getItem(SESSION_KEY); } catch (e) { return false; }
+}
+function pageChooser() {
+  view().innerHTML = `<div class="chooser"><h1>Kim çalışıyor?</h1><p class="subtitle">Herkesin ilerlemesi ayrı kaydedilir.</p>
+    <div class="people">${PEOPLE.list.map(p => `<button class="person-pick" data-act="usePerson" data-id="${esc(p.id)}"><span class="avatar">${esc(initial(p)) || ICON_PERSON}</span><span>${esc(p.name || 'Adsız')}</span></button>`).join('')}</div></div>`;
+}
+/* İlk açılışta ad sorulur; boş geçilebilir. */
+const nameAsk = () => PEOPLE.asked || me().name ? '' : `<form class="card name-ask" data-form="name">
+  <label for="nameIn"><b>Adın ne?</b> İlerlemen bu adla kaydedilir. Aynı cihazı başka biri de kullanırsa kendi adıyla ayrı ilerler.</label>
+  <div class="row"><input class="field" id="nameIn" maxlength="24" autocomplete="given-name" placeholder="Adın"><button class="primary" type="submit">Kaydet</button><button class="link" type="button" data-act="skipName">Şimdi değil</button></div></form>`;
+function setPerson(id) {
+  try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+  if (id === PEOPLE.active) { render(); return; }
+  PEOPLE.active = id; savePeople();
+  location.reload();
+}
+function pageProfile() {
+  const p = me();
+  view().innerHTML = `<div class="profile-head"><span class="avatar big">${esc(initial(p)) || ICON_PERSON}</span><div><h1>${esc(p.name || 'Profil')}</h1><p class="subtitle">İlerlemen bu cihazda, bu tarayıcıda saklanır.</p></div></div>
+    <div id="profBody"></div>
+    <section class="card people-card"><h2>Kişiler</h2>
+      <p class="mut">Bu cihazı birden fazla kişi kullanıyorsa herkes kendi adıyla çalışır; ilerlemeler birbirine karışmaz.</p>
+      <ul class="people-list">${PEOPLE.list.map(x => `<li><span class="avatar">${esc(initial(x)) || ICON_PERSON}</span><span class="pname">${esc(x.name || 'Adsız')}</span>${x.id === p.id
+        ? '<span class="tag known">şu an</span>'
+        : `<button class="small" data-act="usePerson" data-id="${esc(x.id)}">Bu kişiye geç</button><button class="link danger" data-act="delPerson" data-id="${esc(x.id)}">Sil</button>`}</li>`).join('')}</ul>
+      <form class="row" data-form="name"><label class="sr" for="nameIn">Adın</label><input class="field" id="nameIn" maxlength="24" value="${esc(p.name)}" placeholder="Adın"><button type="submit">Adımı kaydet</button></form>
+      <form class="row" data-form="addPerson"><label class="sr" for="newIn">Yeni kişinin adı</label><input class="field" id="newIn" maxlength="24" placeholder="Yeni kişinin adı"><button type="submit">Kişi ekle</button></form>
+    </section>`;
+  profileExtras();
+}
+/* Sonraki bölümler (ilerleme, seviye testi, yedek, uygulama) buraya eklenir. */
+function profileExtras() {}
+
 /* ---------- Olaylar ---------- */
 const ACTIONS = {
   level: b => {
@@ -4694,6 +4795,15 @@ const ACTIONS = {
   startTest: () => { drill = makeDrill(); if (!drill) { toast('Test için en az 4 kelime gerekli.'); return; } tabTest(); $('.drill').scrollIntoView({ block: 'nearest' }); },
   drillPick: b => { const q = drill.qs[drill.i]; drillAnswer(q.opts[+b.dataset.k]); },
   drillNext: () => { drill.i++; tabTest(); },
+  usePerson: b => setPerson(b.dataset.id),
+  skipName: () => { PEOPLE.asked = true; savePeople(); render(); },
+  delPerson: b => {
+    const x = PEOPLE.list.find(p => p.id === b.dataset.id);
+    if (!x || x.id === PEOPLE.active || !confirm(`${x.name || 'Adsız'} ve tüm ilerlemesi bu cihazdan silinsin mi?`)) return;
+    PEOPLE.list = PEOPLE.list.filter(p => p !== x); savePeople();
+    try { localStorage.removeItem(dataKey(x.id)); } catch (e) {}
+    toast(`${x.name || 'Adsız'} silindi.`); render();
+  },
   dictStart: () => { stopSpeech(); dict = { i: 0, res: [], typed: '', checked: null }; renderDict(); speak([listening.s[0][0]], 0.9); },
   dictPlay: b => speak([listening.s[dict.i][0]], +b.dataset.rate),
   dictSkip: () => dictCheck(''),
@@ -4703,6 +4813,19 @@ document.addEventListener('submit', e => {
   const f = e.target.dataset.form;
   if (!f) return;
   e.preventDefault();
+  if (f === 'name') {
+    const v = $('#nameIn').value.trim().slice(0, 24);
+    if (!v) { toast('Önce adını yaz.'); return; }
+    me().name = v; PEOPLE.asked = true; savePeople(); toast('Kaydedildi.'); render();
+  }
+  if (f === 'addPerson') {
+    const v = $('#newIn').value.trim().slice(0, 24);
+    if (!v) { toast('Önce yeni kişinin adını yaz.'); return; }
+    if (PEOPLE.list.some(p => p.name.toLocaleLowerCase('tr') === v.toLocaleLowerCase('tr'))) { toast('Bu adla bir kişi zaten var.'); return; }
+    const id = 'p' + Date.now().toString(36);
+    PEOPLE.list.push({ id, name: v }); savePeople();
+    if (confirm(`${v} eklendi. Şimdi ${v} olarak çalışmaya geçilsin mi?`)) setPerson(id); else render();
+  }
   if (f === 'cloze') { const v = $('#clozeIn').value.trim(); if (!v) { toast('Önce cevabını yaz.'); return; } drillAnswer(v); }
   if (f === 'dict') { const v = $('#dictIn').value.trim(); if (!v) { toast('Önce duyduğunu yaz.'); return; } dictCheck(v); }
 });
