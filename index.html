@@ -245,6 +245,9 @@ button.no:hover{background:var(--red-soft);border-color:var(--red)}
 .dir button{border:0;min-height:32px;border-radius:7px;background:none;color:var(--soft)}
 .dir button.on{background:var(--pen-soft);color:var(--pen);font-weight:650}
 .dir-hint{margin:-6px 0 14px}
+.dir.kind{margin:2px 0 16px}
+.dir.kind button{padding:0 16px;font-size:.98rem}
+.kind-hint{margin:-6px 0 16px;max-width:62ch}
 .flash .face .tr-word{font-family:var(--sans);font-weight:650;font-size:clamp(1.5rem,6vw,2rem)}
 
 /* ---------- Kelime testi ve dikte ---------- */
@@ -1650,6 +1653,131 @@ predominantly|zarf|ağırlıklı olarak|The audience was predominantly young.|İ
 presumably|zarf|tahminen, muhtemelen|Presumably, the shop is closed on Sunday.|Herhalde dükkân pazar günü kapalıdır.|He's late, presumably because of the traffic.|Geç kaldı, muhtemelen trafik yüzünden.|You presumably know the answer.|Cevabı herhalde biliyorsundur.
 thereby|zarf|böylelikle|He signed the contract, thereby accepting the terms.|Sözleşmeyi imzaladı, böylece koşulları kabul etti.|Prices fell, thereby increasing sales.|Fiyatlar düştü, böylece satışlar arttı.|She trained hard, thereby improving her time.|Sıkı çalıştı ve böylece derecesini iyileştirdi.
 ultimately|zarf|nihayetinde|Ultimately, the decision is yours.|Nihayetinde karar senin.|The project ultimately failed.|Proje sonunda başarısız oldu.|Ultimately, we all want to be happy.|Sonuçta hepimiz mutlu olmak istiyoruz.
+`;
+
+/* Kalıplar: deyimsel fiiller (phrasal verbs) ve birlikte kullanılan kelimeler (collocations).
+   Biçim kelime dosyalarıyla aynı: kalıp|tür|anlam|örnek 1|çeviri 1|örnek 2|çeviri 2|örnek 3|çeviri 3
+   "your", "someone", "something" boşluk doldurmada başka kelimelerle eşleşir (my, his, the report...). */
+DATA.words.KA1 = `
+get up|deyimsel fiil|(yataktan) kalkmak|I get up at seven every day.|Her gün yedide kalkarım.|She got up late on Sunday.|Pazar günü geç kalktı.|Get up, it's time for school!|Kalk, okul vakti!
+wake up|deyimsel fiil|uyanmak|I wake up early in summer.|Yazın erken uyanırım.|The baby woke up at night.|Bebek gece uyandı.|Wake up, the bus is here!|Uyan, otobüs geldi!
+sit down|deyimsel fiil|oturmak|Please sit down.|Lütfen oturun.|He sat down next to me.|Yanıma oturdu.|Let's sit down and eat.|Oturup yemek yiyelim.
+stand up|deyimsel fiil|ayağa kalkmak|Stand up, please.|Ayağa kalkın, lütfen.|Everyone stood up when the teacher came in.|Öğretmen girince herkes ayağa kalktı.|I stand up and open the window.|Kalkıp pencereyi açarım.
+turn on|deyimsel fiil|açmak (cihaz, ışık)|Can you turn on the light?|Işığı açabilir misin?|I turned on the TV.|Televizyonu açtım.|She turns on the radio every morning.|Her sabah radyoyu açar.
+turn off|deyimsel fiil|kapatmak (cihaz, ışık)|Please turn off your phone.|Lütfen telefonunu kapat.|He turned off the light and slept.|Işığı kapatıp uyudu.|Don't forget to turn off the computer.|Bilgisayarı kapatmayı unutma.
+put on|deyimsel fiil|giymek, takmak|Put on your coat, it's cold.|Paltonu giy, hava soğuk.|She put on her glasses.|Gözlüğünü taktı.|I am putting on my shoes.|Ayakkabılarımı giyiyorum.
+take off|deyimsel fiil|çıkarmak (giysi); havalanmak|Please take off your shoes.|Lütfen ayakkabılarınızı çıkarın.|He took off his hat.|Şapkasını çıkardı.|The plane takes off at ten.|Uçak onda kalkıyor.
+come in|deyimsel fiil|içeri girmek|Come in, please!|Buyurun, içeri girin!|She came in and sat down.|İçeri girip oturdu.|Can I come in?|Girebilir miyim?
+go out|deyimsel fiil|dışarı çıkmak|We go out on Friday nights.|Cuma akşamları dışarı çıkarız.|I went out with my friends.|Arkadaşlarımla dışarı çıktım.|It's raining, so let's not go out.|Yağmur yağıyor, dışarı çıkmayalım.
+look at|deyimsel fiil|-e bakmak|Look at this photo!|Şu fotoğrafa bak!|She looked at the clock.|Saate baktı.|Why are you looking at me?|Neden bana bakıyorsun?
+look for|deyimsel fiil|aramak|I'm looking for my keys.|Anahtarlarımı arıyorum.|He looked for a job for months.|Aylarca iş aradı.|What are you looking for?|Ne arıyorsun?
+listen to|deyimsel fiil|dinlemek|I listen to music on the bus.|Otobüste müzik dinlerim.|Listen to me, please.|Lütfen beni dinle.|We listened to the teacher.|Öğretmeni dinledik.
+come back|deyimsel fiil|geri gelmek|Come back soon!|Yakında yine gel!|He came back from London yesterday.|Dün Londra'dan döndü.|When do you come back home?|Eve ne zaman dönüyorsun?
+have breakfast|kalıp|kahvaltı etmek|I have breakfast at eight.|Sekizde kahvaltı ederim.|We had breakfast in the garden.|Bahçede kahvaltı ettik.|She is having breakfast now.|Şu an kahvaltı ediyor.
+take a photo|kalıp|fotoğraf çekmek|Can you take a photo of us?|Bizim bir fotoğrafımızı çekebilir misin?|I took a photo of the sea.|Denizin fotoğrafını çektim.|He is taking a photo of his cat.|Kedisinin fotoğrafını çekiyor.
+do homework|kalıp|ödev yapmak|I do homework after school.|Okuldan sonra ödev yaparım.|She did homework all evening.|Bütün akşam ödev yaptı.|Are you doing homework now?|Şimdi ödev mi yapıyorsun?
+go shopping|kalıp|alışverişe gitmek|We go shopping on Saturdays.|Cumartesileri alışverişe gideriz.|My sister went shopping yesterday.|Kız kardeşim dün alışverişe gitti.|Let's go shopping this afternoon.|Bu öğleden sonra alışverişe gidelim.
+make a mistake|kalıp|hata yapmak|Everyone can make a mistake.|Herkes hata yapabilir.|I made a mistake in the test.|Sınavda bir hata yaptım.|Don't worry if you make a mistake.|Hata yaparsan endişelenme.
+take a shower|kalıp|duş almak|I take a shower every morning.|Her sabah duş alırım.|He took a shower after the match.|Maçtan sonra duş aldı.|She is taking a shower now.|Şu an duş alıyor.
+`;
+
+DATA.words.KA2 = `
+pick up|deyimsel fiil|almak (birini bir yerden); yerden almak|I'll pick up the children from school.|Çocukları okuldan ben alırım.|She picked up the pen from the floor.|Kalemi yerden aldı.|Can you pick up some bread on the way?|Yolda biraz ekmek alabilir misin?
+give up|deyimsel fiil|vazgeçmek, bırakmak|Don't give up, you can do it!|Vazgeçme, yapabilirsin!|My father gave up smoking last year.|Babam geçen yıl sigarayı bıraktı.|I never give up easily.|Kolay kolay vazgeçmem.
+find out|deyimsel fiil|öğrenmek, ortaya çıkarmak|I want to find out the truth.|Gerçeği öğrenmek istiyorum.|She found out about the party.|Partiyi öğrendi.|How did you find out?|Nasıl öğrendin?
+grow up|deyimsel fiil|büyümek (çocuk)|I grew up in a small town.|Küçük bir kasabada büyüdüm.|Children grow up so fast.|Çocuklar çok hızlı büyüyor.|What do you want to be when you grow up?|Büyüyünce ne olmak istiyorsun?
+try on|deyimsel fiil|denemek (giysi)|Can I try on this jacket?|Bu ceketi deneyebilir miyim?|She tried on three dresses.|Üç elbise denedi.|Try on the shoes before you buy them.|Ayakkabıları almadan önce dene.
+fill in|deyimsel fiil|doldurmak (form)|Please fill in this form.|Lütfen bu formu doldurun.|I filled in the application yesterday.|Başvuruyu dün doldurdum.|Fill in the gaps with the correct words.|Boşlukları doğru kelimelerle doldur.
+hurry up|deyimsel fiil|acele etmek|Hurry up, we are late!|Acele et, geç kaldık!|He hurried up to catch the bus.|Otobüse yetişmek için acele etti.|If you don't hurry up, we'll miss the film.|Acele etmezsen filmi kaçıracağız.
+look after|deyimsel fiil|-e bakmak, ilgilenmek|My grandmother looks after my little brother.|Büyükannem küçük kardeşime bakıyor.|Can you look after my plants this week?|Bu hafta bitkilerime bakabilir misin?|She looked after the dog while we were away.|Biz yokken köpeğe o baktı.
+look forward to|deyimsel fiil|dört gözle beklemek|I look forward to the holiday.|Tatili dört gözle bekliyorum.|We are looking forward to meeting you.|Sizinle tanışmayı dört gözle bekliyoruz.|She looked forward to the concert for weeks.|Konseri haftalarca dört gözle bekledi.
+take care of|kalıp|ilgilenmek, bakmak|Take care of yourself!|Kendine iyi bak!|I take care of my sister's cat.|Kız kardeşimin kedisine ben bakıyorum.|Don't worry, I'll take care of the tickets.|Merak etme, biletlerle ben ilgilenirim.
+get on|deyimsel fiil|binmek (otobüs, tren)|We got on the train at nine.|Trene dokuzda bindik.|Get on the bus, quick!|Otobüse bin, çabuk!|Many people get on at this stop.|Bu durakta çok kişi biner.
+get off|deyimsel fiil|inmek (otobüs, tren)|I get off at the next stop.|Bir sonraki durakta iniyorum.|She got off the bus near the park.|Parkın yakınında otobüsten indi.|Where do we get off?|Nerede ineceğiz?
+check in|deyimsel fiil|giriş yapmak (otel, havaalanı)|We checked in at the hotel at noon.|Otele öğlen giriş yaptık.|You can check in online.|Çevrim içi giriş yapabilirsin.|Please check in two hours before the flight.|Lütfen uçuştan iki saat önce giriş yapın.
+throw away|deyimsel fiil|atmak (çöpe)|Don't throw away the box.|Kutuyu atma.|I threw away my old shoes.|Eski ayakkabılarımı attım.|We throw away too much food.|Çok fazla yemek atıyoruz.
+write down|deyimsel fiil|not almak, yazmak|Write down my phone number.|Telefon numaramı yaz.|I wrote down the address.|Adresi not ettim.|She always writes down new words.|Yeni kelimeleri hep not eder.
+slow down|deyimsel fiil|yavaşlamak|Slow down, the road is wet!|Yavaşla, yol ıslak!|The car slowed down at the corner.|Araba köşede yavaşladı.|Please slow down when you speak.|Konuşurken lütfen yavaşla.
+calm down|deyimsel fiil|sakinleşmek|Calm down and tell me what happened.|Sakin ol ve ne olduğunu anlat.|The baby calmed down after a while.|Bebek bir süre sonra sakinleşti.|I go for a walk to calm down.|Sakinleşmek için yürüyüşe çıkarım.
+eat out|deyimsel fiil|dışarıda yemek|We eat out once a week.|Haftada bir dışarıda yeriz.|Let's eat out tonight.|Bu akşam dışarıda yiyelim.|They ate out at a fish restaurant.|Bir balık restoranında yemek yediler.
+go on|deyimsel fiil|devam etmek|Please go on, I'm listening.|Lütfen devam et, dinliyorum.|The meeting went on for three hours.|Toplantı üç saat sürdü.|We can't go on like this.|Böyle devam edemeyiz.
+make friends|kalıp|arkadaş edinmek|It's easy to make friends at university.|Üniversitede arkadaş edinmek kolaydır.|She made friends with her neighbour.|Komşusuyla arkadaş oldu.|Children make friends very quickly.|Çocuklar çok çabuk arkadaş edinir.
+take a break|kalıp|ara vermek, mola vermek|Let's take a break for ten minutes.|On dakika ara verelim.|I took a break and drank some tea.|Mola verip biraz çay içtim.|You work too much; take a break!|Çok çalışıyorsun; biraz ara ver!
+have fun|kalıp|eğlenmek|Have fun at the party!|Partide iyi eğlenceler!|We had fun at the beach.|Plajda eğlendik.|Are you having fun?|Eğleniyor musun?
+do the dishes|kalıp|bulaşık yıkamak|I do the dishes after dinner.|Akşam yemeğinden sonra bulaşıkları yıkarım.|He did the dishes without a word.|Tek kelime etmeden bulaşıkları yıkadı.|Whose turn is it to do the dishes?|Bulaşık sırası kimde?
+pay attention|kalıp|dikkat etmek|Pay attention to the teacher.|Öğretmene dikkat et.|I wasn't paying attention, sorry.|Dikkat etmiyordum, kusura bakma.|Please pay attention to the signs.|Lütfen işaretlere dikkat edin.
+catch a cold|kalıp|soğuk algınlığına yakalanmak|Wear a coat or you'll catch a cold.|Mont giy yoksa üşütürsün.|I caught a cold last week.|Geçen hafta üşüttüm.|Children catch a cold easily in winter.|Çocuklar kışın kolayca üşütür.
+miss the bus|kalıp|otobüsü kaçırmak|Hurry, or we'll miss the bus!|Acele et, yoksa otobüsü kaçıracağız!|I missed the bus and walked to work.|Otobüsü kaçırıp işe yürüdüm.|She often misses the bus in the morning.|Sabahları sık sık otobüsü kaçırır.
+tell the truth|kalıp|doğruyu söylemek|Always tell the truth.|Her zaman doğruyu söyle.|He told the truth about the accident.|Kaza hakkında doğruyu söyledi.|To tell the truth, I don't like coffee.|Doğrusunu söylemek gerekirse kahveyi sevmem.
+make plans|kalıp|plan yapmak|Let's make plans for the weekend.|Hafta sonu için plan yapalım.|We made plans to visit Izmir.|İzmir'i ziyaret etmeyi planladık.|She likes making plans early.|Erkenden plan yapmayı sever.
+save money|kalıp|para biriktirmek|I'm saving money for a new phone.|Yeni bir telefon için para biriktiriyorum.|They saved money for the trip.|Gezi için para biriktirdiler.|Cooking at home helps you save money.|Evde yemek yapmak para biriktirmene yardım eder.
+spend time|kalıp|zaman geçirmek|I spend time with my family on Sundays.|Pazarları ailemle zaman geçiririm.|We spent time in the park.|Parkta vakit geçirdik.|Don't spend time on your phone in class.|Derste telefonla vakit geçirme.
+`;
+
+DATA.words.KB1 = `
+figure out|deyimsel fiil|çözmek, anlamak|I can't figure out how this machine works.|Bu makinenin nasıl çalıştığını çözemiyorum.|She figured out the answer quickly.|Cevabı hızlıca buldu.|We need to figure out a better plan.|Daha iyi bir plan bulmamız gerek.
+set up|deyimsel fiil|kurmak|It took an hour to set up the new printer.|Yeni yazıcıyı kurmak bir saat sürdü.|They set up their own company in 2020.|2020'de kendi şirketlerini kurdular.|I'm setting up a meeting with the team.|Ekiple bir toplantı ayarlıyorum.
+run out of|deyimsel fiil|tükenmek, bitmek|We've run out of milk.|Sütümüz bitti.|The car ran out of petrol on the motorway.|Arabanın benzini otoyolda bitti.|I'm running out of ideas.|Fikirlerim tükeniyor.
+come up with|deyimsel fiil|(fikir) bulmak, ortaya atmak|She came up with a great idea.|Harika bir fikir buldu.|We need to come up with a solution soon.|Yakında bir çözüm bulmamız gerek.|Who comes up with these names?|Bu isimleri kim buluyor?
+carry on|deyimsel fiil|devam etmek|Carry on, you're doing well.|Devam et, iyi gidiyorsun.|They carried on working after midnight.|Gece yarısından sonra çalışmaya devam ettiler.|If you carry on like this, you'll be tired.|Böyle devam edersen yorulacaksın.
+put off|deyimsel fiil|ertelemek|Don't put off your homework until Sunday.|Ödevini pazara erteleme.|They put off the meeting until next week.|Toplantıyı gelecek haftaya ertelediler.|I keep putting off the dentist.|Dişçiyi sürekli erteliyorum.
+turn down|deyimsel fiil|reddetmek; (sesi) kısmak|She turned down the job offer.|İş teklifini reddetti.|Can you turn down the music, please?|Müziğin sesini kısabilir misin lütfen?|He never turns down a free coffee.|Bedava kahveyi asla geri çevirmez.
+bring up|deyimsel fiil|(konu) açmak; yetiştirmek|She brought up an important question.|Önemli bir soru gündeme getirdi.|He was brought up by his grandparents.|Büyükannesi ve büyükbabası tarafından yetiştirildi.|Don't bring up politics at dinner.|Yemekte siyaset konusunu açma.
+work out|deyimsel fiil|spor yapmak; çözmek; yolunda gitmek|I work out three times a week.|Haftada üç kez spor yaparım.|Don't worry, everything will work out.|Merak etme, her şey yoluna girecek.|We worked out the total cost.|Toplam maliyeti hesapladık.
+break down|deyimsel fiil|bozulmak (makine, araç)|Our car broke down on the way home.|Arabamız eve dönerken bozuldu.|The old machine often breaks down.|Eski makine sık sık bozulur.|What do you do if your phone breaks down?|Telefonun bozulursa ne yaparsın?
+get along with|deyimsel fiil|-le iyi geçinmek|I get along with my colleagues.|İş arkadaşlarımla iyi geçinirim.|She doesn't get along with her brother.|Erkek kardeşiyle iyi geçinmiyor.|They got along with everyone in the class.|Sınıftaki herkesle iyi geçindiler.
+deal with|deyimsel fiil|ilgilenmek, başa çıkmak|I'll deal with this problem tomorrow.|Bu sorunla yarın ilgileneceğim.|She deals with angry customers every day.|Her gün kızgın müşterilerle uğraşıyor.|How do you deal with stress?|Stresle nasıl başa çıkıyorsun?
+end up|deyimsel fiil|sonunda ... olmak, varmak|We ended up staying at home.|Sonunda evde kaldık.|If you don't study, you'll end up failing.|Çalışmazsan sonunda kalırsın.|He ended up in a small village.|Sonunda küçük bir köye vardı.
+point out|deyimsel fiil|belirtmek, dikkat çekmek|She pointed out a mistake in my report.|Raporumdaki bir hataya dikkat çekti.|I'd like to point out one problem.|Bir soruna dikkat çekmek istiyorum.|He points out the best places on the map.|Haritada en iyi yerleri gösteriyor.
+rely on|deyimsel fiil|-e güvenmek, dayanmak|You can rely on me.|Bana güvenebilirsin.|Many people rely on public transport.|Birçok insan toplu taşımaya bağımlıdır.|We relied on our old map.|Eski haritamıza güvendik.
+make a decision|kalıp|karar vermek|I need to make a decision today.|Bugün bir karar vermem gerek.|She made a decision to study abroad.|Yurt dışında okumaya karar verdi.|It's hard to make a decision when you're tired.|Yorgunken karar vermek zordur.
+take part in|kalıp|-e katılmak|I took part in a running race.|Bir koşu yarışına katıldım.|Fifty students take part in the project.|Projeye elli öğrenci katılıyor.|Would you like to take part in our survey?|Anketimize katılmak ister misiniz?
+make progress|kalıp|ilerleme kaydetmek|You are making progress with your English.|İngilizcende ilerleme kaydediyorsun.|The team made progress this week.|Ekip bu hafta ilerleme kaydetti.|We can't make progress without help.|Yardım olmadan ilerleyemeyiz.
+keep in touch|kalıp|iletişimi sürdürmek|Let's keep in touch after school.|Okuldan sonra da görüşelim.|We kept in touch for many years.|Yıllarca iletişimimizi koruduk.|It's easy to keep in touch online.|İnternetten iletişimde kalmak kolay.
+take advantage of|kalıp|-den yararlanmak, fırsat bilmek|Take advantage of the sunny weather.|Güneşli havadan yararlan.|We took advantage of the sale.|İndirimden yararlandık.|Some people take advantage of others.|Bazı insanlar başkalarını kullanır.
+do your best|kalıp|elinden geleni yapmak|Just do your best in the exam.|Sınavda sadece elinden geleni yap.|She did her best, but she didn't win.|Elinden geleni yaptı ama kazanamadı.|We always do our best for our customers.|Müşterilerimiz için her zaman elimizden geleni yaparız.
+make an effort|kalıp|çaba göstermek|You should make an effort to arrive on time.|Zamanında gelmek için çaba göstermelisin.|He made an effort to speak English.|İngilizce konuşmak için çaba gösterdi.|She makes an effort with every guest.|Her misafirle özenle ilgilenir.
+fall behind|deyimsel fiil|geride kalmak|I fell behind when I was ill.|Hastayken geride kaldım.|Don't fall behind with your payments.|Ödemelerini aksatma.|The project is falling behind schedule.|Proje takvimin gerisinde kalıyor.
+catch up with|deyimsel fiil|yetişmek, arayı kapatmak|Go ahead, I'll catch up with you.|Sen git, ben sana yetişirim.|She caught up with the others in a month.|Bir ayda diğerlerine yetişti.|Let's meet and catch up with each other's news.|Buluşup birbirimizin haberlerini konuşalım.
+look up|deyimsel fiil|(sözlükte vb.) bakmak, aramak|Look up the word in a dictionary.|Kelimeye sözlükten bak.|I looked up the train times online.|Tren saatlerine internetten baktım.|She looks up every new word.|Her yeni kelimeye bakar.
+sort out|deyimsel fiil|halletmek, düzene koymak|Don't worry, I'll sort out the problem.|Merak etme, sorunu hallederim.|We sorted out the old papers.|Eski kâğıtları düzenledik.|It took a week to sort out the tickets.|Biletleri halletmek bir hafta sürdü.
+take over|deyimsel fiil|devralmak|Who will take over when you leave?|Sen gidince işi kim devralacak?|A big company took over the shop.|Büyük bir şirket dükkânı devraldı.|She is taking over the project next month.|Gelecek ay projeyi devralıyor.
+make sense|kalıp|mantıklı olmak, anlamlı olmak|Your plan makes sense.|Planın mantıklı.|This sentence doesn't make sense.|Bu cümlenin anlamı yok.|It made sense to leave early.|Erken çıkmak mantıklıydı.
+look into|deyimsel fiil|incelemek, araştırmak|The police are looking into the accident.|Polis kazayı araştırıyor.|I'll look into your question and reply tomorrow.|Sorunu inceleyip yarın yanıt vereceğim.|We looked into several options.|Birkaç seçeneği inceledik.
+get rid of|kalıp|-den kurtulmak|I want to get rid of these old clothes.|Bu eski kıyafetlerden kurtulmak istiyorum.|We got rid of the old sofa.|Eski kanepeden kurtulduk.|How can I get rid of this headache?|Bu baş ağrısından nasıl kurtulabilirim?
+`;
+
+DATA.words.KB2 = `
+put up with|deyimsel fiil|katlanmak, tahammül etmek|I can't put up with this noise any more.|Bu gürültüye artık katlanamıyorum.|She put up with the long hours for a year.|Uzun çalışma saatlerine bir yıl katlandı.|How do you put up with him?|Ona nasıl katlanıyorsun?
+come across|deyimsel fiil|rastlamak; izlenim vermek|I came across an old photo in a book.|Bir kitapta eski bir fotoğrafa rastladım.|If you come across any errors, tell me.|Bir hataya rastlarsan bana söyle.|He comes across as a very calm person.|Çok sakin biri izlenimi veriyor.
+carry out|deyimsel fiil|yürütmek, gerçekleştirmek|The engineers carried out several tests.|Mühendisler birkaç test gerçekleştirdi.|We will carry out a survey next month.|Gelecek ay bir anket yapacağız.|The plan was easy to carry out.|Planı uygulamak kolaydı.
+account for|deyimsel fiil|açıklamak; (oran) oluşturmak|Young people account for half of our users.|Gençler kullanıcılarımızın yarısını oluşturuyor.|How do you account for the delay?|Gecikmeyi nasıl açıklıyorsunuz?|Energy accounts for a large part of the cost.|Enerji maliyetin büyük bir kısmını oluşturuyor.
+rule out|deyimsel fiil|olasılık dışı bırakmak, elemek|The doctor ruled out a serious illness.|Doktor ciddi bir hastalığı olasılık dışı bıraktı.|We can't rule out a second problem.|İkinci bir sorunu dışlayamayız.|The tests rule out a software error.|Testler yazılım hatasını eliyor.
+back up|deyimsel fiil|yedeklemek; desteklemek|Always back up your files.|Dosyalarını her zaman yedekle.|She backed up her claim with data.|İddiasını verilerle destekledi.|I back up my phone every week.|Telefonumu her hafta yedeklerim.
+take on|deyimsel fiil|üstlenmek; işe almak|I can't take on any more work this month.|Bu ay daha fazla iş üstlenemem.|She took on the role of team leader.|Ekip lideri rolünü üstlendi.|The company is taking on new staff.|Şirket yeni personel alıyor.
+live up to|deyimsel fiil|(beklentiyi) karşılamak|The film didn't live up to my expectations.|Film beklentilerimi karşılamadı.|She lived up to her reputation.|Ününü hak etti.|It's hard to live up to such high standards.|Bu kadar yüksek standartları karşılamak zor.
+cut down on|deyimsel fiil|azaltmak|I'm trying to cut down on sugar.|Şekeri azaltmaya çalışıyorum.|The factory cut down on waste.|Fabrika atığını azalttı.|We should cut down on plastic bags.|Plastik poşet kullanımını azaltmalıyız.
+get across|deyimsel fiil|(fikri) anlatmak, iletmek|He found it hard to get across his idea.|Fikrini anlatmakta zorlandı.|Pictures help you get across a message.|Resimler bir mesajı iletmene yardım eder.|She got across the main point in two minutes.|Ana fikri iki dakikada anlattı.
+narrow down|deyimsel fiil|daraltmak|We narrowed down the list to three names.|Listeyi üç isme indirdik.|Can you narrow down the search?|Aramayı daraltabilir misin?|These questions narrow down the possible causes.|Bu sorular olası nedenleri daraltıyor.
+stand out|deyimsel fiil|göze çarpmak, öne çıkmak|Her design stands out from the others.|Onun tasarımı diğerlerinden öne çıkıyor.|One mistake stood out in the report.|Raporda bir hata göze çarpıyordu.|Use bright colours to stand out.|Göze çarpmak için parlak renkler kullan.
+bring about|deyimsel fiil|-e yol açmak, getirmek|The internet brought about huge changes.|İnternet büyük değişikliklere yol açtı.|What brings about climate change?|İklim değişikliğine ne yol açıyor?|Small habits can bring about big results.|Küçük alışkanlıklar büyük sonuçlar doğurabilir.
+call off|deyimsel fiil|iptal etmek|They called off the match because of the rain.|Yağmur yüzünden maçı iptal ettiler.|We had to call off the meeting.|Toplantıyı iptal etmek zorunda kaldık.|Don't call off the trip yet.|Geziyi henüz iptal etme.
+come down to|deyimsel fiil|-e dayanmak, -e bağlı olmak|In the end, it comes down to money.|Sonunda iş paraya dayanıyor.|The decision came down to two options.|Karar iki seçeneğe kaldı.|Success often comes down to hard work.|Başarı çoğu zaman sıkı çalışmaya bağlıdır.
+hold up|deyimsel fiil|geciktirmek, oyalamak|Sorry I'm late; I was held up in traffic.|Geciktiğim için üzgünüm; trafiğe takıldım.|A small bug held up the release.|Küçük bir hata yayını geciktirdi.|Don't let me hold up the meeting.|Toplantıyı benim yüzümden geciktirmeyin.
+set aside|deyimsel fiil|ayırmak (zaman, para)|I set aside an hour a day for reading.|Okumaya günde bir saat ayırırım.|They set aside money for emergencies.|Acil durumlar için para ayırdılar.|Let's set aside our differences.|Farklılıklarımızı bir kenara bırakalım.
+make up for|deyimsel fiil|telafi etmek|I'll make up for the lost time.|Kaybedilen zamanı telafi edeceğim.|She made up for her mistake with extra work.|Hatasını fazladan çalışarak telafi etti.|Nothing can make up for a bad night's sleep.|Hiçbir şey kötü bir gece uykusunu telafi edemez.
+iron out|deyimsel fiil|(küçük sorunları) gidermek|We still need to iron out a few details.|Hâlâ birkaç ayrıntıyı halletmemiz gerek.|They ironed out the problems before launch.|Lansmandan önce sorunları giderdiler.|A short meeting can iron out most issues.|Kısa bir toplantı çoğu sorunu giderebilir.
+draw up|deyimsel fiil|(belge, plan) hazırlamak|The lawyer drew up the contract.|Avukat sözleşmeyi hazırladı.|Let's draw up a list of tasks.|Bir görev listesi hazırlayalım.|They are drawing up a new budget.|Yeni bir bütçe hazırlıyorlar.
+take something into account|kalıp|bir şeyi hesaba katmak|We must take the weather into account.|Havayı hesaba katmalıyız.|Did you take the extra costs into account?|Ek maliyetleri hesaba kattın mı?|The plan takes the users' needs into account.|Plan kullanıcıların ihtiyaçlarını hesaba katıyor.
+bear in mind|kalıp|aklında bulundurmak|Bear in mind that the shop closes at six.|Dükkânın altıda kapandığını aklında tut.|Please bear in mind the deadline.|Lütfen son teslim tarihini aklınızda bulundurun.|It's worth bearing in mind the risks.|Riskleri akılda tutmakta fayda var.
+take a risk|kalıp|risk almak|Sometimes you have to take a risk.|Bazen risk almak zorundasın.|She took a risk and started her own business.|Risk alıp kendi işini kurdu.|I don't want to take a risk with our data.|Verilerimiz konusunda risk almak istemiyorum.
+draw a conclusion|kalıp|sonuç çıkarmak|It's too early to draw a conclusion.|Sonuç çıkarmak için çok erken.|What conclusion did you draw from the data?|Verilerden hangi sonucu çıkardın?|The report draws a clear conclusion.|Rapor net bir sonuca varıyor.
+raise awareness|kalıp|farkındalık yaratmak|The campaign aims to raise awareness of recycling.|Kampanya geri dönüşüm konusunda farkındalık yaratmayı amaçlıyor.|They raised awareness through social media.|Sosyal medya aracılığıyla farkındalık yarattılar.|Schools can raise awareness about healthy food.|Okullar sağlıklı beslenme konusunda farkındalık yaratabilir.
+strike a balance|kalıp|dengeyi tutturmak|It's hard to strike a balance between work and family.|İş ve aile arasında denge kurmak zor.|The design strikes a balance between cost and quality.|Tasarım maliyet ile kalite arasında denge kuruyor.|We tried to strike a balance.|Dengeyi tutturmaya çalıştık.
+come to terms with|kalıp|kabullenmek|He came to terms with his illness.|Hastalığını kabullendi.|It takes time to come to terms with a loss.|Bir kaybı kabullenmek zaman alır.|She is still coming to terms with the changes.|Değişiklikleri hâlâ kabullenmeye çalışıyor.
+jump to conclusions|kalıp|aceleyle hüküm vermek|Don't jump to conclusions before you hear the whole story.|Hikâyenin tamamını duymadan hüküm verme.|I jumped to conclusions and blamed the wrong person.|Aceleyle hüküm verip yanlış kişiyi suçladım.|Good engineers don't jump to conclusions.|İyi mühendisler aceleyle hüküm vermez.
+keep track of|kalıp|takip etmek, kaydını tutmak|I use an app to keep track of my spending.|Harcamalarımı takip etmek için bir uygulama kullanıyorum.|It's hard to keep track of so many tasks.|Bu kadar çok işi takip etmek zor.|She kept track of every change in a notebook.|Her değişikliği bir defterde kaydetti.
+run the risk of|kalıp|... riskini göze almak, tehlikesi olmak|If you don't back up, you run the risk of losing everything.|Yedeklemezsen her şeyi kaybetme riskini alırsın.|They ran the risk of missing the deadline.|Son tarihi kaçırma tehlikesiyle karşılaştılar.|Without a plan, we run the risk of wasting money.|Plan olmadan para israf etme riskiyle karşı karşıyayız.
 `;
 
 /* A1 metinleri: mevcut metinlerin devamı ve yeni metinler */
@@ -4365,7 +4493,9 @@ const LEVELS = ['A1','A2','B1','B2'];
 /* Mühendislik konuları, seviyeler gibi kendi kelime, metin ve sözlüğüne sahip. */
 const CATS = (DATA.cats || []).map(c => c.id);
 const CATNAME = Object.fromEntries((DATA.cats || []).map(c => [c.id, c.name]));
-const GROUPS = [...LEVELS, ...CATS];
+/* Kalıplar (deyimsel fiiller ve eşdizimler): her seviyenin kendi listesi, Kelime sayfasında seçilir. */
+const KGROUPS = LEVELS.map(l => 'K' + l);
+const GROUPS = [...LEVELS, ...KGROUPS, ...CATS];
 
 /* ---------- Veri hazırlığı ---------- */
 const WORDS = {};
@@ -4390,7 +4520,7 @@ const TOKEN = /\p{L}+(?:['’-]\p{L}+)*/gu;
 const norm = w => w.toLowerCase().replace(/’/g, "'");
 
 /* ---------- Kayıt ---------- */
-const blank = () => ({ level: 'A1', cards: {}, step: 0, sentences: {}, list: [], mistakes: {}, scores: {}, rate: 'normal', cat: CATS[0] || '', dir: 'en', days: {} });
+const blank = () => ({ level: 'A1', cards: {}, step: 0, sentences: {}, list: [], mistakes: {}, scores: {}, rate: 'normal', cat: CATS[0] || '', dir: 'en', days: {}, kind: 'w' });
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 /* Kayıt bozuk ya da eskiyse eksik alanları tamamlar (yüklerken ve yedekten dönerken). */
 function fixState(x) {
@@ -4402,6 +4532,7 @@ function fixState(x) {
   if (!CATS.includes(s.cat)) s.cat = CATS[0] || '';
   if (!['en', 'tr'].includes(s.dir)) s.dir = 'en';
   if (!['normal', 'slow'].includes(s.rate)) s.rate = 'normal';
+  if (!['w', 'k'].includes(s.kind)) s.kind = 'w';
   return s;
 }
 
@@ -4558,8 +4689,10 @@ function route() {
   return { page: ['kelime', 'okuma', 'dinleme', 'gramer', 'muhendislik', 'profil'].includes(page) ? page : 'kelime', sub: sub || '' };
 }
 /* Kelime, kart ve metin listeleri: mühendislik sayfasında seçili konu, diğerlerinde seviye. */
-const grp = () => route().page === 'muhendislik' ? S.cat : S.level;
-const grpName = g => CATNAME[g] || g;
+const grp = () => { const p = route().page; return p === 'muhendislik' ? S.cat : p === 'kelime' && S.kind === 'k' ? 'K' + S.level : S.level; };
+const isK = g => KGROUPS.includes(g);
+const grpName = g => CATNAME[g] || (isK(g) ? g.slice(1) + ' kalıpları' : g);
+const unit = g => isK(g) ? 'kalıp' : 'kelime';
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 function render() {
   stopSpeech(); stopListen(); hidePop(); talkRun++;
@@ -4586,7 +4719,11 @@ const findWord = id => id.startsWith('my:') ? myItems().find(w => w.id === id) :
 function pageWords(sub) {
   const tab = ['liste', 'kartlar', 'test', 'listem', 'cumlelerim'].includes(sub) ? sub : 'liste';
   const names = { liste: 'Liste', kartlar: 'Kartlar', test: 'Test', listem: `Listem (${S.list.length})`, cumlelerim: 'Cümlelerim' };
-  view().innerHTML = `${nameAsk() || appHint()}<h1>Kelimeler</h1>
+  const kinds = ['liste', 'kartlar', 'test'].includes(tab)
+    ? `<div class="dir kind" role="group" aria-label="Çalışılacak liste">${[['w', 'Kelimeler'], ['k', 'Kalıplar']].map(([k, n]) => `<button class="${S.kind === k ? 'on' : ''}" data-act="kind" data-kind="${k}" aria-pressed="${S.kind === k}">${n}</button>`).join('')}</div>
+       ${S.kind === 'k' && tab === 'liste' ? '<p class="mut kind-hint">Kalıplar birlikte kullanılan kelimelerdir: <b>get up</b> (kalkmak), <b>make a decision</b> (karar vermek). Tek tek kelimeler gibi değil, bir bütün olarak öğren.</p>' : ''}`
+    : '';
+  view().innerHTML = `${nameAsk() || appHint()}<h1>Kelimeler</h1>${kinds}
     <div class="tabs">${Object.keys(names).map(k => `<button class="${k === tab ? 'on' : ''}" data-act="nav" data-to="#kelime/${k}">${names[k]}</button>`).join('')}</div>
     <div id="body"></div>`;
   ({ liste: tabList, kartlar: tabCards, test: tabTest, listem: tabMine, cumlelerim: tabSentences })[tab]();
@@ -4613,13 +4750,13 @@ function wordCard(w, extra = '') {
   </article>`;
 }
 function tabList() {
-  $('#body').innerHTML = `<input type="search" id="search" class="search" placeholder="Kelime ara (İngilizce veya Türkçe)" aria-label="Kelime ara" value="${esc(search)}"><p class="mut" id="count"></p><div id="words"></div>`;
+  $('#body').innerHTML = `<input type="search" id="search" class="search" placeholder="${isK(grp()) ? 'Kalıp' : 'Kelime'} ara (İngilizce veya Türkçe)" aria-label="${isK(grp()) ? 'Kalıp' : 'Kelime'} ara" value="${esc(search)}"><p class="mut" id="count"></p><div id="words"></div>`;
   fillList();
 }
 function fillList() {
   const q = search.trim().toLocaleLowerCase('tr');
   const list = WORDS[grp()].filter(w => !q || w.en.toLowerCase().includes(search.trim().toLowerCase()) || w.tr.toLocaleLowerCase('tr').includes(q));
-  $('#count').textContent = `${list.length} kelime`;
+  $('#count').textContent = `${list.length} ${unit(grp())}`;
   const box = $('#words');
   box.className = list.length ? 'sheet' : '';
   box.innerHTML = list.map(w => wordCard(w)).join('') || '<p class="empty">Eşleşen kelime yok. Aramayı kısaltmayı dene.</p>';
@@ -4630,7 +4767,7 @@ function tabMine() {
     : '<p class="empty">Listen boş. Okuma sayfasında bir kelimeye dokunup “Listeme ekle” de.</p>';
 }
 function tabSentences() {
-  const ids = Object.keys(S.sentences).filter(id => S.sentences[id].length && (id.startsWith('my:') || id.startsWith(S.level + ':')));
+  const ids = Object.keys(S.sentences).filter(id => S.sentences[id].length && (id.startsWith('my:') || id.startsWith(S.level + ':') || id.startsWith('K' + S.level + ':')));
   const items = ids.map(findWord).filter(Boolean);
   items.forEach(w => openWrite.add(w.id));
   $('#body').innerHTML = items.length ? '<div class="sheet">' + items.map(w => `<article class="card"><div class="row"><span class="word">${esc(w.en)}</span><span class="meaning">${esc(w.tr)}</span></div>${writeBox(w)}</article>`).join('') + '</div>'
@@ -4699,7 +4836,7 @@ function tabCards() {
   const known = items.filter(w => S.cards[w.id] && S.cards[w.id].box > 0).length;
   const hard = items.filter(w => S.cards[w.id] && S.cards[w.id].box === 0).length;
   const fresh = items.length - known - hard, pct = n => items.length ? (n / items.length * 100) + '%' : '0%';
-  const head = todayBar() + `<div class="row deck-row">${[['level', grpName(grp()) + ' kelimeleri'], ['my', 'Listem']].map(([k, n]) => `<button class="small ${deck === k ? 'primary' : ''}" data-act="deck" data-deck="${k}" aria-pressed="${deck === k}">${n}</button>`).join('')}</div>
+  const head = todayBar() + `<div class="row deck-row">${[['level', isK(grp()) ? grpName(grp()) : grpName(grp()) + ' kelimeleri'], ['my', 'Listem']].map(([k, n]) => `<button class="small ${deck === k ? 'primary' : ''}" data-act="deck" data-deck="${k}" aria-pressed="${deck === k}">${n}</button>`).join('')}</div>
     <div class="dir" role="group" aria-label="Kart yönü"><span>Kartın ön yüzü</span>${[['en', 'İngilizce'], ['tr', 'Türkçe']].map(([k, n]) => `<button class="${S.dir === k ? 'on' : ''}" data-act="dir" data-dir="${k}" aria-pressed="${S.dir === k}">${n}</button>`).join('')}</div>
     ${S.dir === 'tr' ? '<p class="mut dir-hint">Türkçesini gör, İngilizcesini aklında söyle ya da yaz, sonra kartı çevir.</p>' : ''}`;
   if (!current) { $('#body').innerHTML = head + '<p class="empty">Listen boş. Önce okuma sayfasından kelime ekle.</p>'; return; }
@@ -4747,9 +4884,24 @@ let drill = null;
 const pickRandom = (arr, n) => shuffled(arr.length).slice(0, n).map(i => arr[i]);
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const plain = s => norm(s).replace(/[^\p{L}' -]/gu, '').replace(/\s+/g, ' ').trim();
-/* Kelimenin örnek cümledeki hâlini bulur (study → studies, deploy → deployed gibi). */
+/* Kalıbın ilk kelimesi çekimlenebilir (take → took, set → setting), "your" ve "something" yerine başka kelimeler gelebilir. */
+const IRREGULAR = { be: 'was|were|been|is|are', bear: 'bore|borne', break: 'broke|broken', bring: 'brought', catch: 'caught', come: 'came', cut: 'cut', deal: 'dealt', do: 'did|done|does', draw: 'drew|drawn', eat: 'ate|eaten', fall: 'fell|fallen', find: 'found', get: 'got|gotten', give: 'gave|given', go: 'went|gone|goes', grow: 'grew|grown', have: 'had|has', hold: 'held', keep: 'kept', make: 'made', pay: 'paid', put: 'put', run: 'ran', set: 'set', sit: 'sat', spend: 'spent', stand: 'stood', strike: 'struck', take: 'took|taken', tell: 'told', throw: 'threw|thrown', wake: 'woke|woken', write: 'wrote|written' };
+const WILD = { your: "(?:my|your|his|her|its|our|their|one's)", someone: "\\S+(?:\\s+\\S+){0,2}?", something: "\\S+(?:\\s+\\S+){0,2}?" };
+function phraseRe(word) {
+  const [first, ...rest] = word.split(' ');
+  const stem = first.length > 3 ? first.replace(/(e|y)$/, '') : null;
+  const forms = [reEsc(first), first + 's', first + 'es', first + 'ing', first + first.slice(-1) + 'ing', first + 'ed', first + first.slice(-1) + 'ed', ...(IRREGULAR[first] || '').split('|').filter(Boolean)];
+  const head = stem ? `(?:${forms.join('|')}|${reEsc(stem)}\\p{L}{0,4})` : `(?:${forms.join('|')})`;
+  return new RegExp('(^|[^\\p{L}])(' + [head, ...rest.map(r => WILD[r] || reEsc(r))].join('\\s+') + ')(?![\\p{L}])', 'iu');
+}
+/* Kelimenin örnek cümledeki hâlini bulur (study → studies, deploy → deployed, get up → got up gibi). */
 function clozeOf(w) {
   const word = w.en.toLowerCase();
+  if (word.includes(' ')) {
+    const re = phraseRe(word);
+    for (const [e, t] of w.exs) { const m = e.match(re); if (m) return { e, t, i: m.index + m[1].length, ans: m[2] }; }
+    return null;
+  }
   for (const [e, t] of w.exs) {
     const m = e.match(new RegExp('(^|[^\\p{L}])(' + reEsc(word) + ')(?![\\p{L}])', 'iu'));
     if (m) { const i = m.index + m[1].length; return { e, t, i, ans: m[2] }; }
@@ -4798,7 +4950,7 @@ function tabTest() {
       <p>Bir kelimeyi hatırlamaya çalışmak, onu tekrar okumaktan daha kalıcı öğretir. Test üç tür sorudan oluşur:</p>
       <ul class="kinds"><li><b>Anlamı seç:</b> İngilizce kelimenin Türkçesini bul.</li><li><b>Kelimeyi seç:</b> Türkçesi verilen kelimenin İngilizcesini bul.</li><li><b>Boşluğu doldur:</b> Örnek cümlede eksik kelimeyi kendin yaz.</li></ul>
       <p class="mut">Yeni kelimeler kolay sorularla, iyi bildiklerin yazma sorusuyla gelir. Yanlış yaptığın kelimeler kartlarda daha sık karşına çıkar.</p>
-      <p class="mut">${grpName(grp())}: ${due} kelimenin tekrar zamanı geldi, ${fresh} kelime hiç çalışılmadı.</p>
+      <p class="mut">${grpName(grp())}: ${due} ${unit(grp())} için tekrar zamanı geldi, ${fresh} ${unit(grp())} hiç çalışılmadı.</p>
       <button class="primary" data-act="startTest">Teste başla</button></div>`;
     return;
   }
@@ -4811,7 +4963,7 @@ function tabTest() {
   else {
     const { e, t, i, ans } = q.cz;
     const gap = `<span class="gap" aria-label="boşluk">${esc(ans[0])}${'_'.repeat(Math.max(ans.length - 1, 2))}</span>`;
-    body = `<p class="ask">Cümledeki boşluğa uygun kelimeyi yaz.</p>
+    body = `<p class="ask">Cümledeki boşluğa uygun ${w.en.includes(' ') ? 'kalıbı' : 'kelimeyi'} yaz.</p>
       <div class="prompt cloze"><div class="en">${esc(e.slice(0, i))}${gap}${esc(e.slice(i + ans.length))}</div><div class="mut">${esc(t)}</div><div class="mut hint">İpucu: ${esc(w.tr)}</div></div>`;
   }
   const answerArea = q.kind === 'cloze'
@@ -5312,6 +5464,12 @@ const ACTIONS = {
     go('#' + page + (keep ? '/' + sub : ''));
   },
   nav: b => go(b.dataset.to),
+  kind: b => {
+    S.kind = b.dataset.kind; save();
+    search = ''; openWrite.clear(); current = null; deck = 'level';
+    const { sub } = route();
+    go('#kelime' + (sub ? '/' + sub : ''));
+  },
   cat: b => {
     S.cat = b.dataset.cat; save();
     search = ''; openWrite.clear(); current = null;
