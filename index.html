@@ -502,6 +502,8 @@ button.link.danger{color:var(--red)}
   .hard li{flex-wrap:wrap}
   .hard li>div{flex-basis:100%}
 }
+
+.legacy-note{margin-top:18px}
 </style>
 </head>
 <body>
@@ -4588,24 +4590,42 @@ function fixState(x) {
   return s;
 }
 
-/* Kişiler: her kişinin ilerlemesi ayrı anahtarda. İlk kişi eski anahtarı kullanır, böylece eski kayıt olduğu gibi kalır. */
-const PEOPLE_KEY = 'ingilizce-kisiler';
-const dataKey = id => id === 'p1' ? 'ingilizce-v1' : 'ingilizce-v1:' + id;
-let PEOPLE = { active: 'p1', list: [{ id: 'p1', name: '' }], asked: false };
-try {
-  const p = JSON.parse(localStorage.getItem(PEOPLE_KEY) || 'null');
-  if (isObj(p) && Array.isArray(p.list) && p.list.length && p.list.every(x => isObj(x) && typeof x.id === 'string' && typeof x.name === 'string')) PEOPLE = p;
-  if (!PEOPLE.list.some(x => x.id === PEOPLE.active)) PEOPLE.active = PEOPLE.list[0].id;
-} catch (e) {}
-const me = () => PEOPLE.list.find(x => x.id === PEOPLE.active);
+/* Kişiler: yalnızca Fırat ve Esma. Her birinin ilerlemesi ayrı anahtarda; cihaz seçilen kişiyi hatırlar.
+   Önceki sürümlerden kalan ilerleme bir kez, adı eşleşen kişiye ya da cihazda ilk seçilen kişiye kopyalanır (eski anahtar silinmez). */
+const PEOPLE_KEY = 'ingilizce-kisiler', LEGACY_KEY = 'ingilizce-v1';
+const FIXED = [{ id: 'firat', name: 'Fırat', to: "Fırat'a", of: "Fırat'ın" }, { id: 'esma', name: 'Esma', to: "Esma'ya", of: "Esma'nın" }];
+const dataKey = id => LEGACY_KEY + ':' + id;
+const fold = v => String(v || '').trim().toLocaleLowerCase('tr').replace(/ı/g, 'i');
+const personByName = n => FIXED.find(x => fold(x.name) === fold(n));
+const readJSON = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const hasProgress = d => isObj(d) && ((isObj(d.cards) && Object.keys(d.cards).length > 0) || (isObj(d.days) && Object.keys(d.days).length > 0));
+let PEOPLE = { active: '', claimed: false };
 function savePeople() { try { localStorage.setItem(PEOPLE_KEY, JSON.stringify(PEOPLE)); } catch (e) {} }
-const KEY = dataKey(PEOPLE.active);
+(function loadPeople() {
+  const p = readJSON(PEOPLE_KEY);
+  if (isObj(p) && !Array.isArray(p.list)) { PEOPLE = { active: FIXED.some(x => x.id === p.active) ? p.active : '', claimed: !!p.claimed }; return; }
+  // Eski kayıt defteri: adı Fırat ya da Esma olan kişinin ilerlemesi o kişiye geçer
+  if (isObj(p) && Array.isArray(p.list)) {
+    for (const old of p.list) {
+      const who = isObj(old) && personByName(old.name); if (!who) continue;
+      const from = old.id === 'p1' ? LEGACY_KEY : LEGACY_KEY + ':' + old.id, data = readJSON(from);
+      if (hasProgress(data) && !hasProgress(readJSON(dataKey(who.id)))) try { localStorage.setItem(dataKey(who.id), JSON.stringify(data)); } catch (e) {}
+      if (old.id === 'p1') PEOPLE.claimed = true;
+      if (old.id === p.active) PEOPLE.active = who.id;
+    }
+    savePeople();
+  }
+})();
+const me = () => FIXED.find(x => x.id === PEOPLE.active) || { id: '', name: '' };
+const other = () => FIXED.find(x => x.id !== PEOPLE.active) || FIXED[0];
+const KEY = PEOPLE.active ? dataKey(PEOPLE.active) : '';
 
 let S = blank();
 let canSave = true;
-try { S = fixState(JSON.parse(localStorage.getItem(KEY) || '{}')); savePeople(); }
+try { S = fixState(KEY ? JSON.parse(localStorage.getItem(KEY) || '{}') : {}); localStorage.setItem('ingilizce-deneme', '1'); localStorage.removeItem('ingilizce-deneme'); }
 catch (e) { canSave = false; }
 function save() {
+  if (!KEY) return;
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
   catch (e) { canSave = false; toast('İlerleme kaydedilemedi: tarayıcı depolamaya izin vermiyor.'); }
 }
@@ -4775,7 +4795,7 @@ function pageWords(sub) {
     ? `<div class="dir kind" role="group" aria-label="Çalışılacak liste">${[['w', 'Kelimeler'], ['k', 'Kalıplar']].map(([k, n]) => `<button class="${S.kind === k ? 'on' : ''}" data-act="kind" data-kind="${k}" aria-pressed="${S.kind === k}">${n}</button>`).join('')}</div>
        ${S.kind === 'k' && tab === 'liste' ? '<p class="mut kind-hint">Kalıplar birlikte kullanılan kelimelerdir: <b>get up</b> (kalkmak), <b>make a decision</b> (karar vermek). Tek tek kelimeler gibi değil, bir bütün olarak öğren.</p>' : ''}`
     : '';
-  view().innerHTML = `${nameAsk() || appHint()}<h1>Kelimeler</h1>${kinds}
+  view().innerHTML = `${appHint()}<h1>Kelimeler</h1>${kinds}
     <div class="tabs">${Object.keys(names).map(k => `<button class="${k === tab ? 'on' : ''}" data-act="nav" data-to="#kelime/${k}">${names[k]}</button>`).join('')}</div>
     <div id="body"></div>`;
   ({ liste: tabList, kartlar: tabCards, test: tabTest, listem: tabMine, cumlelerim: tabSentences })[tab]();
@@ -5397,7 +5417,6 @@ function pageGrammar(sub) {
 }
 
 /* ---------- Kişiler ve profil sayfası ---------- */
-const SESSION_KEY = 'ingilizce-secildi';
 const initial = p => p && p.name ? p.name.trim()[0].toLocaleUpperCase('tr') : '';
 const ICON_PERSON = svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>');
 function showMe(on) {
@@ -5407,35 +5426,31 @@ function showMe(on) {
   a.title = a.getAttribute('aria-label');
   a.classList.toggle('on', on);
 }
-function needChooser() {
-  if (PEOPLE.list.length < 2) return false;
-  try { return !sessionStorage.getItem(SESSION_KEY); } catch (e) { return false; }
-}
+const needChooser = () => !PEOPLE.active;
 function pageChooser() {
-  view().innerHTML = `<div class="chooser"><h1>Kim çalışıyor?</h1><p class="subtitle">Herkesin ilerlemesi ayrı kaydedilir.</p>
-    <div class="people">${PEOPLE.list.map(p => `<button class="person-pick" data-act="usePerson" data-id="${esc(p.id)}"><span class="avatar">${esc(initial(p)) || ICON_PERSON}</span><span>${esc(p.name || 'Adsız')}</span></button>`).join('')}</div></div>`;
+  const legacy = !PEOPLE.claimed && hasProgress(readJSON(LEGACY_KEY));
+  view().innerHTML = `<div class="chooser"><h1>Kim çalışıyor?</h1><p class="subtitle">Fırat ve Esma'nın ilerlemesi ayrı kaydedilir. Bu cihaz seçimini hatırlar.</p>
+    <div class="people">${FIXED.map(p => `<button class="person-pick" data-act="usePerson" data-id="${p.id}"><span class="avatar">${esc(initial(p))}</span><span>${esc(p.name)}</span></button>`).join('')}</div>
+    ${legacy ? '<p class="mut legacy-note">Bu cihazdaki önceki çalışmalar seçtiğin kişiye aktarılacak.</p>' : ''}</div>`;
 }
-/* İlk açılışta ad sorulur; boş geçilebilir. */
-const nameAsk = () => PEOPLE.asked || me().name ? '' : `<form class="card name-ask" data-form="name">
-  <label for="nameIn"><b>Adın ne?</b> İlerlemen bu adla kaydedilir. Aynı cihazı başka biri de kullanırsa kendi adıyla ayrı ilerler.</label>
-  <div class="row"><input class="field" id="nameIn" maxlength="24" autocomplete="given-name" placeholder="Adın"><button class="primary" type="submit">Kaydet</button><button class="link" type="button" data-act="skipName">Şimdi değil</button></div></form>`;
 function setPerson(id) {
-  try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+  if (!FIXED.some(x => x.id === id)) return;
   if (id === PEOPLE.active) { render(); return; }
+  if (!PEOPLE.claimed) {
+    const old = readJSON(LEGACY_KEY);
+    if (hasProgress(old) && !hasProgress(readJSON(dataKey(id)))) try { localStorage.setItem(dataKey(id), JSON.stringify(old)); } catch (e) {}
+    PEOPLE.claimed = true;
+  }
   PEOPLE.active = id; savePeople();
   location.reload();
 }
 function pageProfile() {
-  const p = me();
-  view().innerHTML = `<div class="profile-head"><span class="avatar big">${esc(initial(p)) || ICON_PERSON}</span><div><h1>${esc(p.name || 'Profil')}</h1><p class="subtitle">İlerlemen bu cihazda, bu tarayıcıda saklanır.</p></div></div>
+  const p = me(), o = other();
+  view().innerHTML = `<div class="profile-head"><span class="avatar big">${esc(initial(p))}</span><div><h1>${esc(p.name)}</h1><p class="subtitle">İlerlemen bu cihazda, bu tarayıcıda saklanır.</p></div></div>
     <div id="profBody"></div>
-    <section class="card people-card"><h2>Kişiler</h2>
-      <p class="mut">Bu cihazı birden fazla kişi kullanıyorsa herkes kendi adıyla çalışır; ilerlemeler birbirine karışmaz.</p>
-      <ul class="people-list">${PEOPLE.list.map(x => `<li><span class="avatar">${esc(initial(x)) || ICON_PERSON}</span><span class="pname">${esc(x.name || 'Adsız')}</span>${x.id === p.id
-        ? '<span class="tag known">şu an</span>'
-        : `<button class="small" data-act="usePerson" data-id="${esc(x.id)}">Bu kişiye geç</button><button class="link danger" data-act="delPerson" data-id="${esc(x.id)}">Sil</button>`}</li>`).join('')}</ul>
-      <form class="row" data-form="name"><label class="sr" for="nameIn">Adın</label><input class="field" id="nameIn" maxlength="24" value="${esc(p.name)}" placeholder="Adın"><button type="submit">Adımı kaydet</button></form>
-      <form class="row" data-form="addPerson"><label class="sr" for="newIn">Yeni kişinin adı</label><input class="field" id="newIn" maxlength="24" placeholder="Yeni kişinin adı"><button type="submit">Kişi ekle</button></form>
+    <section class="card people-card"><h2>Kişi</h2>
+      <p class="mut">Bu cihaz ${esc(p.name)} olarak açılıyor. Fırat ve Esma'nın ilerlemesi birbirine karışmaz.</p>
+      <button data-act="usePerson" data-id="${o.id}">${esc(o.to)} geç</button>
     </section>`;
   profileExtras();
 }
@@ -5582,8 +5597,7 @@ async function readBackup(file) {
   $('#restoreCard').scrollIntoView({ block: 'nearest' });
 }
 function backupSection() {
-  const p = me(), r = pendingRestore;
-  const other = r && r.name && p.name && r.name.toLocaleLowerCase('tr') !== p.name.toLocaleLowerCase('tr');
+  const p = me(), r = pendingRestore, who = r && personByName(r.name);
   return `<section class="card backup" id="backup"><h2>Yedekle ve taşı</h2>
     <p class="mut">İlerlemen yalnızca bu tarayıcıda durur. Telefondan bilgisayara geçerken ya da siteyi ana ekrana ekleyince ilerlemeni yedek dosyasıyla taşı.</p>
     <ol class="steps"><li>Burada <b>Yedeği indir</b>'e dokun. iPhone'da “Dosyalar'a kaydet” de.</li><li>Öbür cihazda ya da uygulamada bu sayfayı aç, <b>Yedekten geri yükle</b> ile dosyayı seç.</li></ol>
@@ -5591,8 +5605,11 @@ function backupSection() {
     ${S.lastBackup ? `<p class="mut">Son yedek: ${esc(fmtDate(S.lastBackup))}</p>` : ''}
     ${r ? `<div class="restore" id="restoreCard"><h3>Seçilen yedek</h3>
       <p><b>${esc(r.name || 'Adsız')}</b>${r.exported ? `, ${esc(fmtDate(r.exported))}` : ''}<br><span class="mut">${esc(summary(r.data))}</span></p>
-      ${other ? `<p class="warn">Bu yedek ${esc(r.name)} adına. Sen şu an ${esc(p.name)} olarak açıksın. Başkasının yedeğiyse “Yeni kişi olarak ekle”yi seç.</p>` : ''}
-      <div class="row"><button class="${other ? '' : 'primary'}" data-act="restoreReplace">Şu anki ilerlemenin yerine koy</button><button class="${other ? 'primary' : ''}" data-act="restoreNew">Yeni kişi olarak ekle</button><button class="link" data-act="restoreCancel">Vazgeç</button></div></div>` : ''}
+      ${who && who.id !== p.id
+        ? `<p class="warn">Bu yedek ${esc(who.of)}. Sen şu an ${esc(p.name)} olarak açıksın.</p>
+           <div class="row"><button class="primary" data-act="restoreSwitch">${esc(who.to)} geç ve yükle</button><button class="link" data-act="restoreCancel">Vazgeç</button></div>`
+        : `${who ? '' : `<p class="warn">Bu yedekte Fırat ya da Esma adı yok. Yüklersen ${esc(p.of)} ilerlemesi olur.</p>`}
+           <div class="row"><button class="primary" data-act="restoreReplace">Şu anki ilerlemenin yerine koy</button><button class="link" data-act="restoreCancel">Vazgeç</button></div>`}</div>` : ''}
   </section>`;
 }
 PROFILE_SECTIONS.push(backupSection);
@@ -5737,35 +5754,22 @@ const ACTIONS = {
   placeUse: () => { if (!S.placement) return; S.level = S.placement.level; save(); go('#kelime'); toast(`Seviye ${S.level} oldu.`); },
   backup: () => exportBackup(),
   install: async () => { if (!installPrompt) return; installPrompt.prompt(); await installPrompt.userChoice.catch(() => {}); installPrompt = null; profileExtras(); },
+  restoreSwitch: () => {
+    const r = pendingRestore, who = r && personByName(r.name);
+    if (!who) return;
+    if (hasProgress(readJSON(dataKey(who.id))) && !confirm(`${who.of} bu cihazdaki ilerlemesi yedektekiyle değiştirilecek. Devam edilsin mi?`)) return;
+    try { localStorage.setItem(dataKey(who.id), JSON.stringify(r.data)); } catch (e) { toast('Kaydedilemedi: tarayıcı depolamaya izin vermiyor.'); return; }
+    pendingRestore = null; setPerson(who.id);
+  },
   restoreCancel: () => { pendingRestore = null; profileExtras(); },
   restoreReplace: () => {
     const r = pendingRestore;
     if (!r || !confirm('Şu anki ilerlemen silinip yedektekiyle değiştirilecek. Devam edilsin mi?')) return;
     S = r.data; save();
-    if (!me().name && r.name) { me().name = r.name; PEOPLE.asked = true; savePeople(); }
     pendingRestore = null; drill = null; dict = null; current = null;
     toast('Yedek geri yüklendi.'); render();
   },
-  restoreNew: () => {
-    const r = pendingRestore;
-    if (!r) return;
-    let name = r.name || 'Yedek', n = 2;
-    const taken = v => PEOPLE.list.some(p => p.name.toLocaleLowerCase('tr') === v.toLocaleLowerCase('tr'));
-    while (taken(name)) name = (r.name || 'Yedek') + ' ' + n++;
-    const id = 'p' + Date.now().toString(36);
-    try { localStorage.setItem(dataKey(id), JSON.stringify(r.data)); } catch (e) { toast('Kaydedilemedi: tarayıcı depolamaya izin vermiyor.'); return; }
-    PEOPLE.list.push({ id, name }); savePeople(); pendingRestore = null;
-    if (confirm(`${name} eklendi. Şimdi ${name} olarak çalışmaya geçilsin mi?`)) setPerson(id); else render();
-  },
   appHintOk: () => { try { localStorage.setItem(APP_HINT_KEY, '1'); } catch (e) {} render(); },
-  skipName: () => { PEOPLE.asked = true; savePeople(); render(); },
-  delPerson: b => {
-    const x = PEOPLE.list.find(p => p.id === b.dataset.id);
-    if (!x || x.id === PEOPLE.active || !confirm(`${x.name || 'Adsız'} ve tüm ilerlemesi bu cihazdan silinsin mi?`)) return;
-    PEOPLE.list = PEOPLE.list.filter(p => p !== x); savePeople();
-    try { localStorage.removeItem(dataKey(x.id)); } catch (e) {}
-    toast(`${x.name || 'Adsız'} silindi.`); render();
-  },
   shadowStart: () => { talkRun++; stopSpeech(); talk = { mode: 'shadow', i: 0, show: false, paused: false }; shadowStep(); $('#talk').scrollIntoView({ block: 'nearest' }); },
   shadowPause: () => {
     if (!talk) return;
@@ -5788,19 +5792,6 @@ document.addEventListener('submit', e => {
   const f = e.target.dataset.form;
   if (!f) return;
   e.preventDefault();
-  if (f === 'name') {
-    const v = $('#nameIn').value.trim().slice(0, 24);
-    if (!v) { toast('Önce adını yaz.'); return; }
-    me().name = v; PEOPLE.asked = true; savePeople(); toast('Kaydedildi.'); render();
-  }
-  if (f === 'addPerson') {
-    const v = $('#newIn').value.trim().slice(0, 24);
-    if (!v) { toast('Önce yeni kişinin adını yaz.'); return; }
-    if (PEOPLE.list.some(p => p.name.toLocaleLowerCase('tr') === v.toLocaleLowerCase('tr'))) { toast('Bu adla bir kişi zaten var.'); return; }
-    const id = 'p' + Date.now().toString(36);
-    PEOPLE.list.push({ id, name: v }); savePeople();
-    if (confirm(`${v} eklendi. Şimdi ${v} olarak çalışmaya geçilsin mi?`)) setPerson(id); else render();
-  }
   if (f === 'cloze') { const v = $('#clozeIn').value.trim(); if (!v) { toast('Önce cevabını yaz.'); return; } drillAnswer(v); }
   if (f === 'dict') { const v = $('#dictIn').value.trim(); if (!v) { toast('Önce duyduğunu yaz.'); return; } dictCheck(v); }
 });
