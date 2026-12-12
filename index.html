@@ -592,6 +592,12 @@ button.link.danger{color:var(--red)}
   .uses .use{padding-left:18px}
   .tense-head h2{font-size:1.35rem}
 }
+
+/* ---------- Zıt anlamlılar ---------- */
+.ant{gap:8px;flex-wrap:wrap;align-items:center;margin:2px 0 8px}
+.ant-l{font-size:.78rem;font-weight:650;color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:1px 9px}
+.ant .icon{width:34px;height:34px}
+.face.back .ant{justify-content:center}
 </style>
 </head>
 <body>
@@ -2793,6 +2799,454 @@ wake|woke|woken|uyanmak
 wear|wore|worn|giymek
 win|won|won|kazanmak
 write|wrote|written|yazmak`;
+
+/* Zıt anlamlılar: kelime|zıt anlamlısı|Türkçesi. Anahtar kelimenin İngilizcesidir; aynı kelime her listede aynı karşıtı gösterir.
+   Gerçek bir karşıtı olmayan kelimeler (aile, masa, bilgisayar...) bilerek yazılmaz. */
+DATA.ant = `
+mother|father|baba
+father|mother|anne
+brother|sister|kız kardeş
+sister|brother|erkek kardeş
+friend|enemy|düşman
+teacher|student|öğrenci
+student|teacher|öğretmen
+breakfast|dinner|akşam yemeği
+dinner|breakfast|kahvaltı
+city|village|köy
+day|night|gece
+morning|evening|akşam
+night|day|gündüz
+go|come|gelmek
+come|go|gitmek
+speak|listen|dinlemek
+listen|speak|konuşmak
+work|rest|dinlenmek
+live|die|ölmek
+like|dislike|sevmemek
+buy|sell|satmak
+sleep|wake up|uyanmak
+big|small|küçük
+small|big|büyük
+new|old|eski
+old|new|yeni
+happy|sad|üzgün
+hungry|full|tok
+cold|hot|sıcak
+beautiful|ugly|çirkin
+early|late|geç
+always|never|asla
+today|yesterday|dün
+child|adult|yetişkin
+baby|adult|yetişkin
+man|woman|kadın
+woman|man|adam
+doctor|patient|hasta
+summer|winter|kış
+winter|summer|yaz
+sun|moon|ay
+open|close|kapatmak
+close|open|açmak
+sit|stand|ayakta durmak
+stand|sit|oturmak
+walk|run|koşmak
+help|harm|zarar vermek
+know|not know|bilmemek
+love|hate|nefret etmek
+give|take|almak
+take|give|vermek
+ask|answer|cevaplamak
+learn|teach|öğretmek
+start|finish|bitirmek
+finish|start|başlamak
+good|bad|kötü
+bad|good|iyi
+hot|cold|soğuk
+tired|rested|dinç
+sad|happy|mutlu
+tall|short|kısa
+young|old|yaşlı
+easy|difficult|zor
+cheap|expensive|pahalı
+clean|dirty|kirli
+fast|slow|yavaş
+now|then|o zaman
+here|there|orada
+tomorrow|yesterday|dün
+question|answer|cevap
+answer|question|soru
+arrive|leave|ayrılmak
+borrow|lend|ödünç vermek
+lend|borrow|ödünç almak
+forget|remember|hatırlamak
+remember|forget|unutmak
+spend|save|biriktirmek
+save|spend|harcamak
+improve|worsen|kötüleşmek
+expensive|cheap|ucuz
+crowded|empty|boş
+comfortable|uncomfortable|rahatsız
+dangerous|safe|güvenli
+healthy|unhealthy|sağlıksız
+busy|free|boş, müsait
+free|busy|meşgul
+quiet|loud|gürültülü
+different|same|aynı
+usually|rarely|nadiren
+never|always|her zaman
+suddenly|gradually|yavaş yavaş
+together|apart|ayrı
+problem|solution|çözüm
+agree|disagree|katılmamak
+believe|doubt|şüphe etmek
+break|repair|tamir etmek
+repair|break|kırmak, bozmak
+bring|take|götürmek
+catch|miss|kaçırmak
+enjoy|hate|nefret etmek
+fall|rise|yükselmek
+find|lose|kaybetmek
+lose|win|kazanmak
+win|lose|kaybetmek
+follow|lead|yönetmek, öncülük etmek
+grow|shrink|küçülmek
+laugh|cry|ağlamak
+miss|catch|yakalamak
+pay|earn|kazanmak
+send|receive|almak (teslim)
+sell|buy|satın almak
+smile|frown|kaşlarını çatmak
+teach|learn|öğrenmek
+worry|relax|rahatlamak
+angry|calm|sakin
+boring|interesting|ilginç
+interesting|boring|sıkıcı
+careful|careless|dikkatsiz
+empty|full|dolu
+full|empty|boş
+famous|unknown|bilinmeyen
+friendly|unfriendly|soğuk, cana yakın olmayan
+heavy|light|hafif
+lazy|hardworking|çalışkan
+loud|quiet|sessiz
+lucky|unlucky|şanssız
+polite|rude|kaba
+ready|unready|hazır olmayan
+rich|poor|fakir
+safe|dangerous|tehlikeli
+strange|normal|normal
+terrible|wonderful|harika
+wet|dry|kuru
+finally|first|ilk önce
+soon|later|daha sonra
+still|no longer|artık değil
+recently|long ago|uzun zaman önce
+advantage|disadvantage|dezavantaj
+success|failure|başarısızlık
+achieve|fail|başaramamak
+admit|deny|inkâr etmek
+avoid|face|yüzleşmek
+complain|praise|övmek
+encourage|discourage|cesaretini kırmak
+increase|decrease|azalmak
+prefer|dislike|sevmemek
+prevent|allow|izin vermek
+reduce|increase|artırmak
+refuse|accept|kabul etmek
+support|oppose|karşı çıkmak
+ancient|modern|modern
+available|unavailable|mevcut olmayan
+confident|insecure|güvensiz
+curious|indifferent|ilgisiz
+disappointed|satisfied|memnun
+efficient|inefficient|verimsiz
+familiar|unfamiliar|yabancı
+generous|mean|cimri
+necessary|unnecessary|gereksiz
+reliable|unreliable|güvenilmez
+responsible|irresponsible|sorumsuz
+gradually|suddenly|aniden
+ability|inability|yetersizlik
+benefit|harm|zarar
+damage|repair|onarım
+effort|ease|kolaylık
+emergency|routine|olağan durum
+knowledge|ignorance|cehalet
+risk|safety|güvenlik
+stress|relaxation|rahatlama
+accept|reject|reddetmek
+attract|repel|itmek
+behave|misbehave|yaramazlık yapmak
+connect|disconnect|bağlantıyı kesmek
+deny|admit|kabul etmek
+discover|cover up|örtbas etmek
+earn|spend|harcamak
+expect|be surprised|şaşırmak
+ignore|notice|fark etmek
+include|exclude|hariç tutmak
+protect|attack|saldırmak
+recover|relapse|yeniden hastalanmak
+solve|complicate|karmaşıklaştırmak
+succeed|fail|başarısız olmak
+anxious|calm|sakin
+aware|unaware|habersiz
+brief|long|uzun
+certain|uncertain|emin olmayan
+convenient|inconvenient|elverişsiz
+creative|unimaginative|hayal gücü kıt
+essential|unnecessary|gereksiz
+flexible|rigid|katı
+honest|dishonest|sahtekâr
+independent|dependent|bağımlı
+obvious|hidden|gizli
+patient|impatient|sabırsız
+positive|negative|olumsuz
+practical|impractical|kullanışsız
+previous|next|sonraki
+rare|common|yaygın
+recent|old|eski
+suitable|unsuitable|uygunsuz
+valuable|worthless|değersiz
+nearly|exactly|tam olarak
+probably|unlikely|pek olası değil
+accomplishment|failure|başarısızlık
+awareness|ignorance|bilgisizlik
+bias|fairness|tarafsızlık
+consequence|cause|sebep
+drawback|advantage|avantaj
+evidence|assumption|varsayım
+threat|protection|koruma
+acknowledge|deny|inkâr etmek
+collapse|stand firm|sağlam kalmak
+contribute|withhold|esirgemek
+emphasise|downplay|önemsizleştirmek
+enhance|weaken|zayıflatmak
+exaggerate|understate|olduğundan az göstermek
+justify|condemn|kınamak
+obtain|lose|kaybetmek
+overcome|give in|teslim olmak
+postpone|bring forward|öne almak
+pursue|abandon|vazgeçmek
+sustain|abandon|bırakmak
+undermine|strengthen|güçlendirmek
+accurate|inaccurate|hatalı
+ambitious|unambitious|hırssız
+crucial|minor|önemsiz
+deliberate|accidental|kazara
+inevitable|avoidable|önlenebilir
+reluctant|willing|istekli
+remarkable|ordinary|sıradan
+scarce|plentiful|bol
+subtle|obvious|belirgin
+thorough|superficial|yüzeysel
+vulnerable|protected|korunaklı
+deliberately|accidentally|kazara
+seemingly|actually|aslında
+burden|relief|rahatlama
+commitment|indifference|ilgisizlik
+criticism|praise|övgü
+expertise|inexperience|deneyimsizlik
+integrity|dishonesty|sahtekârlık
+motivation|apathy|isteksizlik
+obstacle|help|yardım
+outcome|cause|sebep
+setback|progress|ilerleme
+shortage|surplus|fazlalık
+welfare|hardship|sıkıntı
+breakthrough|setback|aksilik
+advocate|oppose|karşı çıkmak
+alter|keep|korumak
+assert|deny|inkâr etmek
+cease|continue|devam etmek
+clarify|confuse|kafa karıştırmak
+comply|disobey|uymamak
+contradict|confirm|doğrulamak
+deteriorate|improve|iyileşmek
+diminish|increase|artmak
+discourage|encourage|cesaretlendirmek
+distinguish|confuse|karıştırmak
+endorse|reject|reddetmek
+exceed|fall short|altında kalmak
+facilitate|hinder|engellemek
+foster|suppress|bastırmak
+hinder|help|yardım etmek
+maintain|neglect|ihmal etmek
+neglect|look after|ilgilenmek
+reinforce|weaken|zayıflatmak
+retain|lose|kaybetmek
+thrive|decline|gerilemek
+withdraw|deposit|yatırmak
+adequate|inadequate|yetersiz
+apparent|hidden|gizli
+arbitrary|reasoned|gerekçeli
+beneficial|harmful|zararlı
+coherent|incoherent|tutarsız
+comprehensive|limited|sınırlı
+considerable|negligible|önemsiz
+controversial|uncontroversial|tartışmasız
+credible|unbelievable|inanılmaz
+diverse|uniform|tek tip
+explicit|implicit|örtük
+feasible|impossible|imkânsız
+genuine|fake|sahte
+inherent|acquired|sonradan kazanılmış
+legitimate|illegal|yasa dışı
+notable|unremarkable|sıradan
+plausible|implausible|inandırıcı olmayan
+profound|shallow|sığ
+sceptical|convinced|ikna olmuş
+substantial|minor|küçük
+get up|go to bed|yatmak
+wake up|fall asleep|uykuya dalmak
+sit down|stand up|ayağa kalkmak
+stand up|sit down|oturmak
+turn on|turn off|kapatmak
+turn off|turn on|açmak
+put on|take off|çıkarmak
+take off|put on|giymek
+come in|go out|dışarı çıkmak
+go out|come in|içeri girmek
+come back|go away|gitmek, uzaklaşmak
+pick up|put down|yere bırakmak
+give up|keep going|devam etmek
+get on|get off|inmek
+get off|get on|binmek
+check in|check out|çıkış yapmak
+hurry up|slow down|yavaşlamak
+slow down|speed up|hızlanmak
+calm down|get angry|sinirlenmek
+eat out|eat in|evde yemek
+miss the bus|catch the bus|otobüse yetişmek
+tell the truth|tell a lie|yalan söylemek
+save money|spend money|para harcamak
+set up|shut down|kapatmak
+carry on|stop|durmak
+turn down|accept|kabul etmek
+fall behind|catch up with|yetişmek
+catch up with|fall behind|geride kalmak
+make progress|fall behind|geride kalmak
+make sense|make no sense|anlamsız olmak
+take on|turn down|reddetmek
+back up|let down|yarı yolda bırakmak
+cut down on|increase|artırmak
+stand out|blend in|göze batmamak
+call off|go ahead with|devam ettirmek
+hold up|speed up|hızlandırmak
+take a risk|play it safe|riske girmemek
+dear|best regards|saygılarımla
+attach|detach|ayırmak
+delay|hurry|acele
+confirm|cancel|iptal etmek
+urgent|non-urgent|acil olmayan
+reply all|reply|yalnız göndereni yanıtla
+approve|reject|reddetmek
+kick off|wrap up|toparlamak, bitirmek
+wrap up|kick off|başlatmak
+disagree|agree|katılmak
+decrease|increase|artmak
+mute|unmute|sesi açmak
+pass|fail|başarısız olmak
+fail|pass|geçmek
+deprecated|supported|desteklenen
+out of date|up to date|güncel
+unused|used|kullanılan
+readability|obscurity|anlaşılmazlık
+interviewer|interviewee|mülakat yapılan kişi
+strength|weakness|zayıf yön
+weakness|strength|güçlü yön
+full-time|part-time|yarı zamanlı
+hire|fire|kovmak
+qualified|unqualified|vasıfsız
+generative|discriminative|ayırt edici
+harmless|harmful|zararlı
+helpful|unhelpful|faydasız
+capable|incapable|yetersiz
+autonomous|supervised|denetimli
+relevant|irrelevant|ilgisiz
+supervised learning|unsupervised learning|denetimsiz öğrenme
+unsupervised learning|supervised learning|denetimli öğrenme
+overfitting|underfitting|yetersiz öğrenme
+biased|unbiased|tarafsız
+generalize|specialize|özelleşmek
+representative|unrepresentative|temsil etmeyen
+skewed|balanced|dengeli
+abstract|concrete|somut
+hand-crafted|learned|öğrenilmiş
+loss|gain|kazanç
+reward|penalty|ceza
+push|pull|çekmek
+pull|push|itmek
+local|remote|uzak
+remote|local|yerel
+public|private|özel, gizli
+private|public|herkese açık
+distributed|centralized|merkezî
+lightweight|heavyweight|ağır
+download|upload|yüklemek
+upload|download|indirmek
+revert|apply|uygulamak
+open source|proprietary|kapalı kaynak
+compile|decompile|kaynak koda geri çevirmek
+readable|unreadable|okunaksız
+automated|manual|elle yapılan
+wireless|wired|kablolu
+client|server|sunucu
+server|client|istemci
+online|offline|çevrim dışı
+offline|online|çevrim içi
+local area network|wide area network|geniş alan ağı
+wide area network|local area network|yerel ağ
+insert|delete|silmek
+delete|insert|eklemek
+backup|restore|geri yükleme
+duplicate|unique|benzersiz
+unique|duplicate|kopya
+encrypt|decrypt|şifresini çözmek
+decrypt|encrypt|şifrelemek
+encryption|decryption|şifre çözme
+plaintext|ciphertext|şifreli metin
+secure|insecure|güvensiz
+privacy|exposure|ifşa
+confidentiality|disclosure|ifşa
+uptime|downtime|kesinti süresi
+downtime|uptime|çalışma süresi
+scale|shrink|küçültmek
+staging|production|canlı ortam
+production|development|geliştirme ortamı
+elastic|fixed|sabit
+front-end|back-end|arka yüz
+back-end|front-end|ön yüz
+request|response|yanıt
+response|request|istek
+static|dynamic|dinamik
+dynamic|static|statik
+log in|log out|çıkış yapmak
+log out|log in|giriş yapmak
+sign up|unsubscribe|aboneliği bitirmek
+install|uninstall|kaldırmak
+uninstall|install|kurmak
+restart|shut down|kapatmak
+shut down|start up|açmak
+background|foreground|ön plan
+mobile|desktop|masaüstü
+desktop|mobile|mobil
+quantitative|qualitative|nitel
+qualitative|quantitative|nicel
+random|systematic|sistematik
+significant|insignificant|önemsiz
+mean|median|ortanca
+input|output|çıktı
+output|input|girdi
+legacy|modern|modern
+conductor|insulator|yalıtkan
+insulator|conductor|iletken
+alternating current|direct current|doğru akım
+direct current|alternating current|alternatif akım
+charge|discharge|deşarj
+renewable|non-renewable|yenilenemez
+heat|cold|soğuk
+cooling|heating|ısıtma
+friction|lubrication|yağlama
+`;
 
 /* A1 metinleri: mevcut metinlerin devamı ve yeni metinler */
 (() => {
@@ -5529,6 +5983,15 @@ for (const lv of GROUPS) {
     if (i > 0) DICT[lv][pair.slice(0, i).trim().toLowerCase()] = pair.slice(i + 1).trim();
   }
 }
+/* Zıt anlamlılar: İngilizce kelimeye göre; karşıtı olmayan kelimelerde boş. */
+const ANT = {};
+for (const line of (DATA.ant || '').trim().split('\n')) { const [k, en, tr] = line.split('|'); if (k && en) ANT[k.trim().toLowerCase()] = { en: en.trim(), tr: (tr || '').trim() }; }
+const antOf = w => ANT[w.en.toLowerCase()];
+function antLine(w) {
+  const a = antOf(w); if (!a) return '';
+  const inList = route().page !== 'profil' && WORDS[w.level] && WORDS[w.level].some(o => o.en.toLowerCase() === a.en.toLowerCase());
+  return `<div class="ant row"><span class="ant-l">Zıt anlamlısı</span><span><b class="en">${esc(a.en)}</b> <span class="mut">(${esc(a.tr)})</span></span>${speakBtn(a.en, 'Zıt anlamlısını oku')}${inList ? `<button class="link" data-act="antShow" data-en="${esc(a.en)}">Listede göster</button>` : ''}</div>`;
+}
 const lookup = (lv, k) => (DICT[lv] && DICT[lv][k]) || GROUPS.map(l => DICT[l][k]).find(Boolean) || '';
 const TOKEN = /\p{L}+(?:['’-]\p{L}+)*/gu;
 const norm = w => w.toLowerCase().replace(/’/g, "'");
@@ -5777,6 +6240,7 @@ function wordCard(w, extra = '') {
   return `<article class="card" data-word="${esc(w.id)}">
     <div class="row between"><div class="row"><span class="word">${esc(w.en)}</span><span class="type">${esc(w.type)}</span>${known ? '<span class="tag known">biliyorum</span>' : ''}</div>${speakBtn(w.en, 'Kelimeyi oku')}</div>
     <div class="meaning">${esc(w.tr)}</div>
+    ${antLine(w)}
     ${w.exs.map(([e, t]) => `<div class="ex row between"><div><div class="ex-en">${esc(e)}</div><div class="mut">${esc(t)}</div></div>${speakBtn(e, 'Örnek cümleyi oku')}</div>`).join('')}
     <div class="row actions"><button class="link" data-act="toggleWrite" data-id="${esc(w.id)}">${ICON.pen}Cümle yaz${n ? ` (${n})` : ''}</button>${extra}</div>
     ${openWrite.has(w.id) ? writeBox(w) : ''}
@@ -5891,6 +6355,7 @@ function tabCards() {
         <div class="face back" ${flipped ? '' : 'aria-hidden="true"'}>
           <div class="row" style="justify-content:center"><div class="word">${esc(w.en)}</div>${speakBtn(w.en, 'Kelimeyi oku')}</div>
           <strong><span class="hl">${esc(w.tr)}</span></strong>
+          ${antLine(w)}
           ${SR ? `<div class="say-check"><button class="small" data-act="cardMic">${ICON.mic}Söyle</button><span id="cardMicFb" class="mut" aria-live="polite">Kelimeyi sesli söyle, telaffuzunu dene.</span></div>` : ''}
           <div class="exs">${w.exs.map(([e, t]) => `<div class="row between"><div><div class="ex-en">${esc(e)}</div><div class="mut">${esc(t)}</div></div>${speakBtn(e, 'Örnek cümleyi oku')}</div>`).join('')}</div>
         </div>
@@ -5965,6 +6430,12 @@ function makeDrill() {
     let kind = box < 0 ? 'mean' : box === 0 ? (Math.random() < .5 ? 'mean' : 'pick') : box === 1 ? (Math.random() < .5 ? 'pick' : 'cloze') : 'cloze';
     const cz = kind === 'cloze' ? clozeOf(w) : null;
     if (kind === 'cloze' && !cz) kind = 'pick';
+    const ant = antOf(w);
+    if (ant && kind !== 'cloze' && Math.random() < .3) {
+      const pool = [...new Set(Object.values(ANT).map(x => x.en))].filter(x => x.toLowerCase() !== ant.en.toLowerCase() && x.toLowerCase() !== w.en.toLowerCase());
+      const all = [ant.en, ...pickRandom(pool, 3)], opts = shuffled(all.length).map(i => all[i]);
+      return { w, kind: 'ant', ant, opts, ans: ant.en, done: false, ok: false, given: '' };
+    }
     const field = kind === 'mean' ? 'tr' : 'en';
     const others = items.filter(o => o !== w && o[field].toLowerCase() !== w[field].toLowerCase());
     const sameType = others.filter(o => o.type === w.type);
@@ -5981,8 +6452,8 @@ function tabTest() {
   if (!drill || drill.g !== grp()) {
     $('#body').innerHTML = todayBar() + `<div class="card drill-start">
       <h2>Kendini sına: ${TEST_LEN} soru</h2>
-      <p>Bir kelimeyi hatırlamaya çalışmak, onu tekrar okumaktan daha kalıcı öğretir. Test üç tür sorudan oluşur:</p>
-      <ul class="kinds"><li><b>Anlamı seç:</b> İngilizce kelimenin Türkçesini bul.</li><li><b>Kelimeyi seç:</b> Türkçesi verilen kelimenin İngilizcesini bul.</li><li><b>Boşluğu doldur:</b> Örnek cümlede eksik kelimeyi kendin yaz.</li></ul>
+      <p>Bir kelimeyi hatırlamaya çalışmak, onu tekrar okumaktan daha kalıcı öğretir. Test şu sorulardan oluşur:</p>
+      <ul class="kinds"><li><b>Anlamı seç:</b> İngilizce kelimenin Türkçesini bul.</li><li><b>Kelimeyi seç:</b> Türkçesi verilen kelimenin İngilizcesini bul.</li><li><b>Boşluğu doldur:</b> Örnek cümlede eksik kelimeyi kendin yaz.</li><li><b>Zıt anlamlısını seç:</b> Karşıtı olan kelimelerde zaman zaman sorulur.</li></ul>
       <p class="mut">Yeni kelimeler kolay sorularla, iyi bildiklerin yazma sorusuyla gelir. Yanlış yaptığın kelimeler kartlarda daha sık karşına çıkar.</p>
       <p class="mut">${grpName(grp())}: ${due} ${unit(grp())} için tekrar zamanı geldi, ${fresh} ${unit(grp())} hiç çalışılmadı.</p>
       <button class="primary" data-act="startTest">Teste başla</button></div>`;
@@ -5990,9 +6461,10 @@ function tabTest() {
   }
   if (drill.i >= drill.qs.length) return testEnd();
   const q = drill.qs[drill.i], w = q.w, n = drill.qs.length;
-  const label = { mean: 'Anlamı seç', pick: 'Kelimeyi seç', cloze: 'Boşluğu doldur' }[q.kind];
+  const label = { mean: 'Anlamı seç', pick: 'Kelimeyi seç', cloze: 'Boşluğu doldur', ant: 'Zıt anlamlısını seç' }[q.kind];
   let body;
   if (q.kind === 'mean') body = `<p class="ask">Bu kelimenin Türkçesi hangisi?</p><div class="prompt"><span class="word">${esc(w.en)}</span>${speakBtn(w.en, 'Kelimeyi oku')}</div>`;
+  else if (q.kind === 'ant') body = `<p class="ask">Bu kelimenin zıt anlamlısı hangisi?</p><div class="prompt"><span class="word">${esc(w.en)}</span><span class="mut">(${esc(w.tr)})</span>${speakBtn(w.en, 'Kelimeyi oku')}</div>`;
   else if (q.kind === 'pick') body = `<p class="ask">Bu anlama gelen İngilizce kelime hangisi?</p><div class="prompt"><span class="tr-word">${esc(w.tr)}</span><span class="type">${esc(w.type)}</span></div>`;
   else {
     const { e, t, i, ans } = q.cz;
@@ -6007,7 +6479,7 @@ function tabTest() {
         return `<button class="opt ${cls}" data-act="drillPick" data-k="${k}" ${q.done ? 'disabled' : ''}><span>${esc(o)}</span></button>`;
       }).join('')}</div>`;
   const fb = q.done ? `<div class="drill-fb ${q.ok ? 'ok' : 'no'}">
-      <strong>${q.ok ? 'Doğru.' : 'Yanlış.'}</strong> ${esc(w.en)}: ${esc(w.tr)}
+      <strong>${q.ok ? 'Doğru.' : 'Yanlış.'}</strong> ${esc(w.en)}: ${esc(w.tr)}${q.kind === 'ant' ? ` · zıt anlamlısı: <b>${esc(q.ant.en)}</b> (${esc(q.ant.tr)})` : ''}
       ${w.exs[0] ? `<div class="row between ex"><div><div class="ex-en">${esc(w.exs[0][0])}</div><div class="mut">${esc(w.exs[0][1])}</div></div>${speakBtn(w.exs[0][0], 'Örnek cümleyi oku')}</div>` : ''}
       <button class="primary" data-act="drillNext" id="drillNext">${drill.i + 1 < n ? 'Sonraki soru' : 'Sonucu gör'}</button></div>` : '';
   $('#body').innerHTML = `<div class="card drill">
@@ -6804,6 +7276,7 @@ const ACTIONS = {
     go('#' + page + (keep ? '/' + sub : ''));
   },
   nav: b => go(b.dataset.to),
+  antShow: b => { search = b.dataset.en; const box = $('#search'); if (box) { box.value = search; fillList(); scrollTo(0, 0); } else go('#kelime'); },
   jump: b => { const el = document.getElementById(b.dataset.to); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.querySelector('h2, h3')?.focus?.(); } },
   kind: b => {
     S.kind = b.dataset.kind; save();
