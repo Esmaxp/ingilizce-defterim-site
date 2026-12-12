@@ -462,6 +462,46 @@ button.link.danger{color:var(--red)}
 .place-bar{height:8px;border-radius:99px;background:var(--rule);overflow:hidden}
 .place-bar i{display:block;height:100%;background:var(--red);border-radius:99px}
 .place-bar i.pass{background:var(--ok)}
+
+/* ---------- İlerlemem ---------- */
+.prog h3{font-size:1rem;margin:22px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.tile{border:1px solid var(--rule);border-radius:12px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-family:var(--serif);font-size:1.6rem;line-height:1.1;font-weight:650}
+.tile span{font-size:.85rem;color:var(--soft);line-height:1.3}
+.cal-wrap{max-width:330px}
+.cal-days,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-days span{font-size:.75rem;color:var(--soft);text-align:center}
+.cal{margin-top:4px}
+.cal i,.cal-key i{display:block;aspect-ratio:1;border-radius:4px;background:var(--rule)}
+.cal i.l1,.cal-key i.l1{background:color-mix(in srgb,var(--pen) 30%,var(--sheet))}
+.cal i.l2,.cal-key i.l2{background:color-mix(in srgb,var(--pen) 55%,var(--sheet))}
+.cal i.l3,.cal-key i.l3{background:color-mix(in srgb,var(--pen) 78%,var(--sheet))}
+.cal i.l4,.cal-key i.l4{background:var(--pen)}
+.cal i.now{outline:2px solid var(--ink);outline-offset:1px}
+.cal i.cal-out{background:none;border:1px dashed var(--rule)}
+.cal-key{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:.78rem;color:var(--soft)}
+.cal-key i{width:12px;height:12px;flex:none}
+.cal-key span:first-child{margin-right:2px}
+.cal-key span:last-child{margin-left:4px}
+.pg{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.pg li{display:grid;grid-template-columns:minmax(0,11.5em) 1fr 5.2em;align-items:center;gap:10px;font-size:.92rem}
+.pg-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pg-bar{height:8px;border-radius:99px;background:var(--rule);overflow:hidden}
+.pg-bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.pg-n{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.facts{margin:0;padding-left:20px;display:grid;gap:6px}
+.hard{list-style:none;padding:0;margin:0}
+.hard li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--rule)}
+.hard li>div{flex:1;min-width:0}
+.hard .hw{font-family:var(--serif);font-weight:650;font-size:1.05rem}
+.hard-n{font-size:.82rem;color:var(--red);white-space:nowrap}
+@media (max-width:640px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .pg li{grid-template-columns:minmax(0,8.5em) 1fr 4.6em;font-size:.88rem}
+  .hard li{flex-wrap:wrap}
+  .hard li>div{flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -4803,6 +4843,7 @@ function grade(id, known) {
   const c = S.cards[id] || { box: 0, due: 0 };
   S.step++;
   c.box = known ? Math.min(c.box + 1, GAPS.length - 1) : 0;
+  if (!known) c.miss = (c.miss || 0) + 1;
   c.due = S.step + (known ? GAPS[c.box] : 3);
   S.cards[id] = c;
   const d = today();
@@ -5402,6 +5443,57 @@ function pageProfile() {
 const PROFILE_SECTIONS = [];
 function profileExtras() { const b = $('#profBody'); if (b) b.innerHTML = PROFILE_SECTIONS.map(f => f()).join(''); }
 
+/* ---------- İlerlemem ----------
+   Sayılar, seviye ve konu çubukları, son 5 haftanın takvimi, en çok zorlanılan kelimeler. Hepsi kişinin kaydından hesaplanır. */
+const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const dayLabel = t => { const d = new Date(t); return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
+const avgOf = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : 0;
+function calendar() {
+  // 5 hafta, pazartesiden başlar; son hücre bugün
+  const now = new Date(), back = (now.getDay() + 6) % 7, start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 28 - back);
+  const cells = [];
+  for (let i = 0; i < 35; i++) {
+    const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i), k = dayKey(d), n = S.days[k] || 0;
+    const future = d > now, lvl = !n ? 0 : n >= GOAL ? 4 : Math.ceil(n / GOAL * 3);
+    cells.push(future ? '<i class="cal-out" aria-hidden="true"></i>' : `<i class="l${lvl}${k === today() ? ' now' : ''}" role="img" title="${dayLabel(d)}: ${n} tekrar" aria-label="${dayLabel(d)}: ${n} tekrar"></i>`);
+  }
+  return `<div class="cal-wrap"><div class="cal-days" aria-hidden="true">${['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="cal">${cells.join('')}</div>
+    <div class="cal-key"><span>Hiç</span>${[0, 1, 2, 3, 4].map(l => `<i class="l${l}" aria-hidden="true"></i>`).join('')}<span>Günlük hedef (${GOAL}) tamam</span></div></div>`;
+}
+function progressSection() {
+  const cards = Object.entries(S.cards), days = Object.keys(S.days).filter(k => S.days[k] > 0);
+  if (!cards.length && !days.length) return `<section class="card prog" id="progress"><h2>İlerlemem</h2>
+    <p class="empty">Henüz çalışma yok. Kelime kartlarını çevirdikçe ya da test çözdükçe burada günlerin, seviyelerin ve zorlandığın kelimeler görünür.</p>
+    <a class="btn primary" href="#kelime/kartlar">Kartlara başla</a></section>`;
+  const learned = cards.filter(([, c]) => c.box > 0).length, solid = cards.filter(([, c]) => c.box >= 4).length, n = S.days[today()] || 0;
+  const tiles = [[streak(), 'gün üst üste'], [Math.min(n, GOAL) + ' / ' + GOAL, 'bugünkü tekrar'], [learned, 'öğrenilen kelime ve kalıp'], [solid, 'iyice oturan']];
+  const bar = (name, list) => {
+    const k = list.filter(w => S.cards[w.id] && S.cards[w.id].box > 0).length;
+    return `<li><span class="pg-name">${esc(name)}</span><span class="pg-bar" title="${esc(name)}: ${k} / ${list.length} öğrenildi"><i style="width:${list.length ? k / list.length * 100 : 0}%"></i></span><span class="pg-n">${k} / ${list.length}</span></li>`;
+  };
+  const started = CATS.filter(c => WORDS[c].some(w => S.cards[w.id]));
+  const gTopics = LEVELS.flatMap(grammarOf), gDone = gTopics.filter(t => S.scores[t.id] != null);
+  const tKeys = Object.keys(S.scores).filter(k => k.startsWith('t:') && findText(k.slice(2)));
+  const hard = cards.filter(([, c]) => c.miss > 0).sort((a, b) => b[1].miss - a[1].miss || a[1].box - b[1].box).slice(0, 10).map(([id, c]) => [findWord(id), c]).filter(x => x[0]);
+  return `<section class="card prog" id="progress"><h2>İlerlemem</h2>
+    <div class="tiles">${tiles.map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+    <h3>Son 5 hafta</h3>${calendar()}
+    <h3>Seviyeler</h3>
+    <ul class="pg">${LEVELS.map(lv => bar(lv + ' kelimeleri', WORDS[lv]) + bar(lv + ' kalıpları', WORDS['K' + lv])).join('')}</ul>
+    ${started.length ? `<h3>Mühendislik ve iş İngilizcesi</h3><ul class="pg">${started.map(c => bar(CATNAME[c], WORDS[c])).join('')}</ul>` : ''}
+    <h3>Gramer ve okuma</h3>
+    <ul class="facts">
+      <li><b>${gDone.length} / ${gTopics.length}</b> gramer konusunun testini çözdün${gDone.length ? `, ortalama <b>%${avgOf(gDone.map(t => S.scores[t.id] / t.q.length * 100))}</b>` : ''}.</li>
+      <li>Hatalarım listesinde <b>${Object.keys(S.mistakes).length}</b> soru var.${Object.keys(S.mistakes).length ? ' <a href="#gramer/hatalar">Tekrar çöz</a>' : ''}</li>
+      <li><b>${tKeys.length}</b> metnin sorularını çözdün${tKeys.length ? `, ortalama <b>%${avgOf(tKeys.map(k => S.scores[k] / 3 * 100))}</b>` : ''}.</li>
+    </ul>
+    ${hard.length ? `<h3>En çok zorlandıkların</h3>
+    <ul class="hard">${hard.map(([w, c]) => `<li><div><span class="hw">${esc(w.en)}</span> <span class="mut">${esc(w.tr)}</span></div><span class="hard-n" title="${c.miss} kez yanlış">${c.miss} yanlış</span>${speakBtn(w.en, 'Kelimeyi oku')}<button class="small" data-act="studyWord" data-id="${esc(w.id)}">Kartta çalış</button></li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+PROFILE_SECTIONS.push(progressSection);
+
 /* ---------- Seviyemi bul ----------
    Her seviyeden 3 kelime ve 2 gramer sorusu, kolaydan zora. Bir seviyede ve altındakilerin hepsinde %70 ve üstü: o seviye uygun. */
 const PLACE_PASS = 70, PLACE_PER = 5;
@@ -5621,6 +5713,18 @@ const ACTIONS = {
   drillPick: b => { const q = drill.qs[drill.i]; drillAnswer(q.opts[+b.dataset.k]); },
   drillNext: () => { drill.i++; tabTest(); },
   usePerson: b => setPerson(b.dataset.id),
+  studyWord: b => {
+    const id = b.dataset.id, g = id.split(':')[0], w = findWord(id); if (!w) return;
+    let to = '#kelime/kartlar';
+    if (g === 'my') deck = 'my';
+    else {
+      deck = 'level';
+      if (LEVELS.includes(g)) { S.level = g; S.kind = 'w'; }
+      else if (isK(g)) { S.level = g.slice(1); S.kind = 'k'; }
+      else { S.cat = g; to = '#muhendislik/kartlar'; }
+    }
+    save(); current = w; flipped = false; go(to);
+  },
   placeStart: () => { place = makePlacement(); rePlace(true); $('#place').scrollIntoView({ block: 'start', behavior: 'smooth' }); },
   placeStop: () => { place = null; rePlace(); },
   placeAns: b => {
