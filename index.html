@@ -8198,15 +8198,25 @@ function dailySection() {
     <p class="mut">Listede Defterim yoksa: Scriptable'ı açıp betiğin kaydedildiğine bak (adı Untitled Script kalmış olabilir, o zaman onu seç). Widget'ı silip yeniden eklemek de listeyi yeniler.</p>
     <p class="mut">Widget kelimeleri her gün siteden alır, internet yokken son aldıklarını gösterir. Kilit ekranındaki widget her saat başı sıradaki kelimelere geçer. Seviyeyi değiştirmek için widget'ı düzenle, <b>Parameter</b> alanına A1, A2, B1 ya da B2 yaz.</p></section>`;
   const android = /Android/i.test(navigator.userAgent);
+  // Android'de web uygulaması widget koyamaz: widget için küçük bir Android uygulaması (gunun-kelimeleri.apk) kurulur
+  const apk = android ? `<h3>Ana ekran widget'ı</h3>
+    <p class="mut">Ana ekranda her gün 5 kelime gösteren küçük bir uygulama: <b>Günün Kelimeleri</b>. Play Store'da yok, buradan indirilir.</p>
+    <a class="btn primary" href="gunun-kelimeleri.apk" download>Widget uygulamasını indir</a>
+    <ol class="steps"><li>İndirme bitince çıkan bildirime ya da <b>Aç</b>'a dokun. Kaçırırsan <b>Dosyalarım → İndirilenler</b>'de <b>gunun-kelimeleri.apk</b>'ya dokun.</li>
+      <li>“Bu kaynaktan uygulama yüklenmesine izin verilmiyor” derse <b>Ayarlar</b>'a dokun, izni aç ve geri dön.</li>
+      <li><b>Yükle</b>'ye dokun. Play Protect “tanınmayan uygulama” derse <b>Ayrıntılar</b>'a, sonra <b>Yine de yükle</b>'ye dokun.</li>
+      <li><b>Günün Kelimeleri</b>'ni aç, seviyeni seç, <b>Widget'ı ana ekrana ekle</b>'ye dokun ve <b>Ekle</b> de.</li></ol>
+    <p class="mut">Widget her gün gece yarısından sonra yeni kelimelere geçer; dokununca bu site açılır. Seviyesi uygulamanın içinden değişir.</p>
+    <h3>Günlük bildirim</h3>` : '';
   if (!('Notification' in window) || !('serviceWorker' in navigator) || /SamsungBrowser|Firefox|OPR\//.test(navigator.userAgent))
-    return head + `<p class="mut">${android ? 'Bu tarayıcı günlük bildirim gönderemiyor. Siteyi <b>Google Chrome</b> ile aç, sonra bu bölüme yeniden gel.' : 'Bu bölüm telefon içindir: Android\'de Chrome ile günlük bildirim, iPhone\'da widget.'}</p></section>`;
-  if (!STANDALONE) return head + `<p class="mut">Günlük bildirim için site önce uygulama olarak kurulmalı ve uygulamanın içinden açılmalı. Şu an tarayıcının içindesin.</p>
+    return head + apk + `<p class="mut">${android ? 'Bu tarayıcı günlük bildirim gönderemiyor. Siteyi <b>Google Chrome</b> ile aç, sonra bu bölüme yeniden gel.' : 'Bu bölüm telefon içindir: Android\'de Chrome ile günlük bildirim, iPhone\'da widget.'}</p></section>`;
+  if (!STANDALONE) return head + apk + `<p class="mut">Günlük bildirim için site önce uygulama olarak kurulmalı ve uygulamanın içinden açılmalı. Şu an tarayıcının içindesin.</p>
     ${installPrompt ? '<button class="primary" data-act="install">Uygulamayı kur</button>' : ''}
     <ol class="steps">${installPrompt ? '' : '<li>Chrome\'da sağ üstteki <b>⋮</b> menüsüne dokun, <b>Uygulamayı yükle</b>\'yi (yoksa <b>Ana ekrana ekle</b>, sonra <b>Yükle</b>) seç.</li>'}
       <li>Ana ekrandaki <b>Defterim</b> simgesine dokunarak aç.</li>
       <li>Sağ üstteki harfli yuvarlak düğmeden Profil'e gir; bu bölümde <b>Günlük bildirimi aç</b> düğmesi çıkar.</li></ol>
     <p class="mut">Uygulama ilerlemeni tarayıcıdan ayrı tutar: kurmadan önce yukarıdan yedeği indir, uygulamada geri yükle.</p></section>`;
-  return head + (noteOn
+  return head + apk + (noteOn
     ? `<p><b>Açık.</b> Her gün bir kez bugünün 5 ${S.level} kelimesi bildirim olarak gelir, kilit ekranında da görünür.</p><div class="row"><button data-act="notifyTest">Şimdi göster</button><button class="link" data-act="notifyOff">Bildirimi kapat</button></div>`
     : `<p class="mut">Her gün bir kez bugünün 5 ${S.level} kelimesini bildirim olarak gönderir; bildirim kilit ekranında da görünür.</p><button class="primary" data-act="notifyOn">Günlük bildirimi aç</button>`)
     + '<p class="mut">Bildirimin saatini Android belirler; uygulamayı sık açtıkça daha düzenli gelir. Bildirim gelmezse telefonun Ayarlar → Uygulamalar → Defterim → Bildirimler kısmından izinlerin açık olduğuna bak.</p></section>';

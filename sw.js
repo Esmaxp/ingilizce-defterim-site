@@ -1,5 +1,5 @@
 // build.js üretir, elle düzenlemeyin.
-const CACHE = 'defterim-a8a072c428';
+const CACHE = 'defterim-62d8a9673e';
 const FILES = ["./","./pwa/apple-touch-icon.png","./pwa/icon-192.png","./pwa/icon-512.png","./pwa/manifest.webmanifest"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -10,7 +10,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  if (req.mode === 'navigate') {
+  // Yalnızca sayfanın kendisi (APK gibi indirmeler değil)
+  if (req.mode === 'navigate' && /\/(index\.html)?$/.test(new URL(req.url).pathname)) {
     // Önce ağ: internet varken her zaman en yeni sürüm gelir.
     // Ağ hata sayfası döndürürse (sunucu hatası gibi) yine kayıtlı kopya açılır.
     e.respondWith(fetch(req).then(r => {
