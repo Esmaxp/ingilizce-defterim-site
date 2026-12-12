@@ -523,6 +523,75 @@ button.link.danger{color:var(--red)}
 .res h2{font-size:1.05rem}
 .res-links{margin:6px 0 8px;padding-left:20px;display:grid;gap:6px}
 @media (max-width:640px){.g-nav{grid-template-columns:1fr}.g-nav .g-next{text-align:left;align-items:flex-start}}
+
+/* ---------- Zamanlar ---------- */
+.z-intro p{max-width:68ch}
+.zmap{display:grid;grid-template-columns:auto repeat(4,1fr);gap:8px;margin:16px 0 8px;align-items:stretch}
+.zh{display:flex;flex-direction:column;font-size:.9rem;line-height:1.25;padding:0 4px 2px}
+.zh small{color:var(--soft);font-size:.78rem}
+.zr{font-weight:650;color:var(--soft);font-size:.9rem;align-self:center;padding-right:4px}
+.zcell{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--sheet);font:inherit;color:inherit;cursor:pointer;line-height:1.3;min-height:0}
+.zcell:hover{border-color:var(--pen)}
+.zcell b{font-size:.95rem;font-weight:650}
+.zcell span{font-size:.82rem;color:var(--soft)}
+.zcell .z-ex{color:var(--ink);font-size:.9rem}
+.zcell.start{border-color:var(--pen);box-shadow:inset 4px 0 0 var(--pen)}
+.z-sc{position:absolute;top:8px;right:10px;color:var(--ok)!important;font-weight:650}
+.zgoing{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;max-width:340px}
+.z-start{display:flex;gap:10px;align-items:flex-start;margin-top:14px}
+.dotk{flex:none;width:14px;height:18px;border-radius:4px;border:1px solid var(--pen);box-shadow:inset 4px 0 0 var(--pen);margin-top:4px}
+.tense{scroll-margin-top:84px;margin:34px 0 0}
+.tense-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-top:2px solid var(--ink);padding-top:12px;margin-bottom:12px}
+.tense-head h2{font-size:1.55rem;margin:0}
+.tense-head p{margin:2px 0 0}
+.tag.lv{border:1.5px solid var(--pen);color:var(--pen);background:none;font-weight:700}
+.tense h3{font:650 1.12rem/1.3 var(--serif);margin:18px 0 8px}
+.tense .lesson h3:first-of-type{margin-top:10px}
+.tl{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 6px}
+.tl text{font:12px var(--sans);fill:var(--soft)}
+.tl .tl-m{fill:var(--red)}
+.form-t th{width:7.5em;vertical-align:top;color:var(--soft)}
+.f-ex{color:var(--soft);font-size:.95rem;margin-top:2px}
+.persons{margin:12px 0 4px}
+.persons summary{cursor:pointer;color:var(--pen);font-weight:600;padding:6px 0}
+.scroll-x{overflow-x:auto}
+.uses .use{padding:6px 18px 10px 48px;border-bottom:1px solid var(--rule)}
+.uses .use:last-child{border-bottom:0}
+.uses h4{display:flex;align-items:center;gap:10px;margin:10px 0 2px;font-size:1.02rem}
+.uses .tnum{width:26px;height:26px;font-size:.8rem}
+.uses .use p{margin:0 0 4px}
+.uses .ex-row{padding:8px 0;border-bottom:0}
+.signals{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;font-size:.92rem;background:var(--paper)}
+.mist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.mist li{border-left:3px solid var(--red);padding:4px 0 4px 12px}
+.mist s{color:var(--red);text-decoration-thickness:2px}
+.right-f{color:var(--ok);font-weight:600}
+.right-f::before{content:"✓ ";font-family:var(--sans)}
+.tense-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 0}
+.cmp h3{margin-top:0}
+.cmp-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp-cols>div{border:1px solid var(--rule);border-radius:12px;padding:10px 14px}
+.cmp-cols p{margin:2px 0 8px}
+.tip{background:var(--pen-soft);border-radius:10px;padding:8px 12px}
+.conj-ctl{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:8px}
+.conj-ctl label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--soft);font-weight:600}
+.conj-ctl select{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:9px 10px;min-height:44px}
+.conj-t th{width:46%;font-weight:600}
+.conj-t th .link{padding:0;text-align:left;font-weight:650}
+.conj-t th .mut{font-size:.82rem;font-weight:400}
+.conj-t td.en{font-size:1.05rem}
+.conj-t td:last-child{width:44px;padding:4px}
+.irr td,.irr th{white-space:nowrap}
+#vsearch{margin:6px 0}
+@media (max-width:640px){
+  .zmap{grid-template-columns:1fr 1fr;gap:8px}
+  .zmap .zh,.zmap>span:first-child{display:none}
+  .zr{grid-column:1/-1;padding:8px 0 0;border-bottom:1px solid var(--rule)}
+  .cmp-cols,.conj-ctl{grid-template-columns:1fr}
+  .uses .use{padding-left:18px}
+  .tense-head h2{font-size:1.35rem}
+}
 </style>
 </head>
 <body>
@@ -2258,6 +2327,472 @@ for (const [lv, ids] of Object.entries(ORDER)) DATA.grammar[lv] = ids.map(id => 
 DATA.grammarCheck.unused = Object.keys(all).filter(id => !used.has(id));
 delete DATA.grammarNew;
 })();
+
+/* Zamanlar sayfası: 12 zaman ve be going to, karışan zamanlar, fiil listesi.
+   Her zaman: yapı (formül satırları; kişilere göre tablo fiil çekiminden üretilir), kullanımlar, Türkçeyle fark, ipucu kelimeleri, sık hatalar, test.
+   tl: zaman çizgisinin türü (app.js içindeki timeline()). ep: EnglishPage'deki sayfa adı. */
+DATA.tenses = [
+{ id: 'z-ps', key: 'ps', name: 'Present Simple', tr: 'Geniş zaman', level: 'A1', row: 'present', col: 'simple', start: true, tl: 'habit', ep: 'simplepresent', rel: ['a1-ps', 'a1-freq'],
+  intro: "Her zaman, genellikle ya da düzenli olarak olan şeyleri ve değişmeyen gerçekleri anlatır. Türkçedeki <b>-ir / -ar</b> geniş zamanına en yakın zamandır: <i>I work</i> = çalışırım.",
+  form: [
+    ['Olumlu', "özne + fiil &nbsp;·&nbsp; <b>he / she / it</b> ile fiile <b>-s</b>", "I work. She works."],
+    ['Olumsuz', "özne + <b>don't / doesn't</b> + fiil (yalın)", "I don't work. She doesn't work."],
+    ['Soru', "<b>Do / Does</b> + özne + fiil (yalın)?", "Do you work? Does she work?"],
+    ['Kısa cevap', "Yes, I <b>do</b>. / No, she <b>doesn't</b>.", ""]],
+  spelling: "<p><b>-s ekinin yazımı:</b> çoğu fiil -s alır (work → works). <b>-s, -sh, -ch, -x, -o</b> ile bitenler <b>-es</b> alır (watch → watches, go → goes, do → does). Sessiz harf + <b>y</b> → <b>-ies</b> (study → studies), ama sesli + y değişmez (play → plays). <b>have → has</b>.</p><p>Olumsuz ve soruda -s, yardımcı fiile geçer; asıl fiil yalın kalır: <i>She <b>doesn't</b> work</i> (<s>doesn't works</s>).</p>",
+  uses: [
+    ['Alışkanlık ve rutinler', "Düzenli tekrarlanan işler. Genelde sıklık zarflarıyla gelir.", ["I get up at seven every day.", "Her gün yedide kalkarım."], ["She usually takes the bus to work.", "Genellikle işe otobüsle gider."]],
+    ['Genel ve bilimsel gerçekler', "Her zaman doğru olan bilgiler.", ["Water boils at 100 degrees.", "Su 100 derecede kaynar."], ["The sun rises in the east.", "Güneş doğudan doğar."]],
+    ['Kalıcı durumlar', "İş, yaşanan yer, kişisel bilgiler gibi uzun süreli durumlar.", ["My father works in a bank.", "Babam bir bankada çalışır."], ["They live in Izmir.", "İzmir'de yaşarlar."]],
+    ['Tarifeler ve programlar', "Saati belli resmî planlar; anlamı gelecek olsa da geniş zaman kullanılır.", ["The train leaves at 8:15.", "Tren 8.15'te kalkıyor."], ["The film starts at nine tonight.", "Film bu akşam dokuzda başlıyor."]],
+    ['Durum fiilleri', "know, like, want, need, believe, understand gibi fiiller “şu anda” anlamında bile genelde bu zamanla kullanılır.", ["I know the answer.", "Cevabı biliyorum."], ["Do you understand me?", "Beni anlıyor musun?"]]],
+  turkish: "<p>Türkçede “Her gün kahve <b>içiyorum</b>” deriz ama bu bir alışkanlıktır; İngilizcede <b>şimdiki zaman değil geniş zaman</b> kullanılır: <i>I drink coffee every day.</i> “Şu anda içiyorum” anlamı için Present Continuous gerekir.</p><p>Türkçede özne çoğu zaman düşer (Çalışırım). İngilizcede özne her zaman yazılır: <b>I</b> work.</p>",
+  signals: "always, usually, often, sometimes, rarely, never, every day / week / year, on Mondays, once a week, twice a month",
+  mistakes: [
+    ["She work in a hospital.", "She works in a hospital.", "he / she / it ile fiil -s alır."],
+    ["He doesn't likes tea.", "He doesn't like tea.", "doesn't'tan sonra fiil yalın olur; -s yardımcı fiildedir."],
+    ["I am agree with you.", "I agree with you.", "agree bir fiildir, önüne am gelmez."]],
+  q: [
+    ["My brother ___ in Ankara.", ["lives", "live", "is live"], 0, "he (my brother) → fiil -s alır."],
+    ["We ___ meat. We're vegetarian.", ["don't eat", "doesn't eat", "not eat"], 0, "we → don't + yalın fiil."],
+    ["___ your sister speak French?", ["Does", "Do", "Is"], 0, "she → Does."],
+    ["Water ___ at 0 degrees.", ["freezes", "is freezing", "freeze"], 0, "Bilimsel gerçek → geniş zaman, it → -es."],
+    ["The bus ___ at 7:30 every morning.", ["leaves", "is leaving", "leave"], 0, "Tarife → geniş zaman."],
+    ["She ___ TV in the evenings.", ["rarely watches", "watches rarely", "rarely watch"], 0, "Sıklık zarfı fiilden önce; she → watches."]] },
+
+{ id: 'z-pc', key: 'pc', name: 'Present Continuous', tr: 'Şimdiki zaman', level: 'A1', row: 'present', col: 'cont', start: true, tl: 'now', ep: 'presentcontinuous', rel: ['a2-cont'],
+  intro: "Şu anda, konuşma sırasında devam eden ya da bu aralar süren geçici işleri anlatır. Türkçedeki <b>-iyor</b> ekine karşılık gelir: <i>I am working</i> = çalışıyorum.",
+  form: [
+    ['Olumlu', "özne + <b>am / is / are</b> + fiil<b>-ing</b>", "I'm working. She's working."],
+    ['Olumsuz', "özne + <b>am not / isn't / aren't</b> + fiil-ing", "I'm not working. They aren't working."],
+    ['Soru', "<b>Am / Is / Are</b> + özne + fiil-ing?", "Are you working? Is he working?"],
+    ['Kısa cevap', "Yes, I <b>am</b>. / No, he <b>isn't</b>.", ""]],
+  spelling: "<p><b>-ing yazımı:</b> sondaki sessiz <b>e</b> düşer (make → making, write → writing). Tek heceli, sesli + sessiz ile biten fiillerde son harf ikilenir (run → running, sit → sitting, stop → stopping). <b>-ie</b> → <b>-ying</b> (lie → lying, die → dying).</p>",
+  uses: [
+    ['Şu anda olan', "Konuşma anında devam eden işler.", ["Be quiet! The baby is sleeping.", "Sessiz ol! Bebek uyuyor."], ["What are you doing right now?", "Şu anda ne yapıyorsun?"]],
+    ['Bu aralar, geçici olarak', "Tam şu an olmasa da bu günlerde süren geçici durumlar.", ["I'm reading a great book this week.", "Bu hafta harika bir kitap okuyorum."], ["She's staying with her aunt until Friday.", "Cumaya kadar teyzesinde kalıyor."]],
+    ['Değişen ve gelişen durumlar', "Yavaş yavaş değişen şeyler.", ["The city is getting more crowded.", "Şehir giderek kalabalıklaşıyor."], ["Your English is improving.", "İngilizcen gelişiyor."]],
+    ['Kararlaştırılmış gelecek planları', "Saati, yeri belli randevular ve düzenlemeler.", ["I'm meeting Ali at six tomorrow.", "Yarın altıda Ali'yle buluşuyorum."], ["We're flying to Antalya on Saturday.", "Cumartesi Antalya'ya uçuyoruz."]],
+    ['always ile şikâyet', "Can sıkıcı, sık tekrarlanan davranışlar.", ["He's always losing his keys!", "Sürekli anahtarlarını kaybediyor!"], ["You're always interrupting me.", "Sürekli sözümü kesiyorsun."]]],
+  turkish: "<p>Türkçede <b>-iyor</b> hem şu anı hem alışkanlığı anlatabilir (“Her sabah koşuyorum”). İngilizcede alışkanlık için Present Simple, yalnızca şu an ve geçici durumlar için Present Continuous kullanılır.</p><p><b>Durum fiilleri</b> (know, like, love, want, need, believe, own, understand) genelde -ing almaz: “Seni anlıyorum” = <i>I understand you</i> (<s>I am understanding you</s>).</p>",
+  signals: "now, right now, at the moment, today, this week, these days, currently, Look!, Listen!",
+  mistakes: [
+    ["I working now.", "I am working now.", "am / is / are unutulmamalı."],
+    ["I am knowing the answer.", "I know the answer.", "know durum fiilidir, -ing almaz."],
+    ["She is swiming.", "She is swimming.", "swim: tek hece, sesli + sessiz → m ikilenir."]],
+  q: [
+    ["Listen! Someone ___ at the door.", ["is knocking", "knocks", "knock"], 0, "Şu anda olan → is + -ing."],
+    ["I ___ a shower right now; can I call you back?", ["am having", "have", "having"], 0, "Şu an → am having."],
+    ["They ___ TV at the moment.", ["aren't watching", "don't watching", "isn't watching"], 0, "they → aren't."],
+    ["___ she working from home this week?", ["Is", "Does", "Are"], 0, "she → Is."],
+    ["I ___ what you mean.", ["understand", "am understanding", "understanding"], 0, "understand durum fiili → geniş zaman."],
+    ["We ___ my grandparents tomorrow evening; we've already planned it.", ["are visiting", "visit", "visits"], 0, "Kararlaştırılmış plan → Present Continuous."]] },
+
+{ id: 'z-pp', key: 'pp', name: 'Present Perfect', tr: 'Geçmişten bugüne', level: 'A2', row: 'present', col: 'perf', start: true, tl: 'pp', ep: 'presentperfect', rel: ['a2-pp', 'b1-pp'],
+  intro: "Geçmişte olan ama <b>şimdiyle bağlantısı</b> olan olayları anlatır: ne zaman olduğu önemli değildir ya da durum hâlâ sürmektedir. Türkçede tek bir karşılığı yoktur; bağlama göre <b>-di, -miş</b> ya da <b>-iyor</b> ile çevrilir.",
+  form: [
+    ['Olumlu', "özne + <b>have / has</b> + fiilin 3. hâli (V3)", "I've finished. She's finished."],
+    ['Olumsuz', "özne + <b>haven't / hasn't</b> + V3", "I haven't finished. He hasn't finished."],
+    ['Soru', "<b>Have / Has</b> + özne + V3?", "Have you finished? Has she finished?"],
+    ['Kısa cevap', "Yes, I <b>have</b>. / No, she <b>hasn't</b>.", ""]],
+  spelling: "<p>Düzenli fiillerde V3 = <b>-ed</b> (work → worked). Düzensiz fiillerin V3'ü ezberlenir: go → <b>gone</b>, see → <b>seen</b>, eat → <b>eaten</b>, write → <b>written</b>, do → <b>done</b>. Sayfanın altındaki düzensiz fiil tablosuna bak.</p><p><b>been / gone farkı:</b> <i>She has <b>gone</b> to Paris</i> (gitti, hâlâ orada) · <i>She has <b>been</b> to Paris</i> (gidip döndü, orada bulundu).</p>",
+  uses: [
+    ['Hayat deneyimi', "Ne zaman olduğu söylenmeyen deneyimler. ever (hiç) ve never ile.", ["Have you ever been to Japan?", "Hiç Japonya'da bulundun mu?"], ["I've never eaten sushi.", "Hiç suşi yemedim."]],
+    ['Sonucu şimdi görülen olay', "Olay geçmişte ama etkisi şu an ortada.", ["I've lost my keys, so I can't open the door.", "Anahtarlarımı kaybettim, kapıyı açamıyorum."], ["She has broken her arm.", "Kolunu kırdı (şu an kolu kırık)."]],
+    ['Geçmişte başlayıp hâlâ süren', "for (süre) ve since (başlangıç noktası) ile.", ["We have lived here for ten years.", "On yıldır burada yaşıyoruz."], ["I've known her since 2015.", "Onu 2015'ten beri tanıyorum."]],
+    ['Yeni olan haberler', "just (az önce), already (çoktan), yet (henüz) ile.", ["I've just had lunch.", "Az önce öğle yemeği yedim."], ["Have you finished yet? — Not yet.", "Bitirdin mi? — Henüz değil."]],
+    ['Henüz bitmemiş zaman dilimi', "today, this week, this year gibi süren dönemler.", ["I've drunk three coffees today.", "Bugün üç kahve içtim."], ["Has it rained much this month?", "Bu ay çok yağmur yağdı mı?"]]],
+  turkish: "<p>Türklerin en çok zorlandığı zamandır, çünkü Türkçede ayrı bir zamanı yoktur.</p><p>“Ankara'da 5 yıldır <b>yaşıyorum</b>” → Türkçede şimdiki zaman, İngilizcede <b>Present Perfect</b>: <i>I <b>have lived</b> in Ankara for five years.</i></p><p>“Anahtarımı <b>kaybettim</b>” → zaman belli değilse ve sonuç şimdi önemliyse <i>I've lost</i>; “Dün kaybettim” dersen zaman belli olduğu için <b>Past Simple</b>: <i>I lost it yesterday.</i></p>",
+  signals: "ever, never, just, already, yet, so far, recently, for, since, today, this week, How long...?",
+  mistakes: [
+    ["I have seen him yesterday.", "I saw him yesterday.", "Belli geçmiş zaman (yesterday) varsa Past Simple."],
+    ["I live here since 2019.", "I have lived here since 2019.", "since ile hâlâ süren durum → Present Perfect."],
+    ["Did you ever go to London?", "Have you ever been to London?", "Hayat deneyimi sorusu → Present Perfect."]],
+  q: [
+    ["I ___ this film three times.", ["have seen", "saw", "have saw"], 0, "Deneyim, zaman belli değil; see → seen."],
+    ["She ___ here since 2018.", ["has worked", "works", "worked"], 0, "since + hâlâ süren → has worked."],
+    ["___ you ever eaten Korean food?", ["Have", "Did", "Do"], 0, "ever ile deneyim sorusu."],
+    ["They ___ the house last year.", ["bought", "have bought", "has bought"], 0, "last year belli zaman → Past Simple."],
+    ["I haven't finished my homework ___.", ["yet", "already", "since"], 0, "Olumsuzda sonda yet."],
+    ["Ali isn't here. He ___ to the bank.", ["has gone", "has been", "is gone to"], 0, "Gitti ve hâlâ orada → has gone."]] },
+
+{ id: 'z-ppc', key: 'ppc', name: 'Present Perfect Continuous', tr: 'Bir süredir devam eden', level: 'B1', row: 'present', col: 'pcont', tl: 'ppc', ep: 'presentperfectcontinuous', rel: ['b1-ppc'],
+  intro: "Geçmişte başlayıp şimdiye kadar <b>süren</b> (ya da az önce biten) eylemleri anlatır; vurgu eylemin <b>ne kadar sürdüğündedir</b>. Türkçede genelde <b>“-dır ... -iyor”</b>: <i>I've been waiting for an hour</i> = bir saattir bekliyorum.",
+  form: [
+    ['Olumlu', "özne + <b>have / has been</b> + fiil-ing", "I've been working. She's been working."],
+    ['Olumsuz', "özne + <b>haven't / hasn't been</b> + fiil-ing", "I haven't been sleeping well."],
+    ['Soru', "<b>Have / Has</b> + özne + <b>been</b> + fiil-ing?", "Have you been waiting long?"],
+    ['Kısa cevap', "Yes, I <b>have</b>. / No, he <b>hasn't</b>.", ""]],
+  uses: [
+    ['Şimdiye kadar süren eylem', "for / since ile, eylem hâlâ sürüyor.", ["I've been learning English for two years.", "İki yıldır İngilizce öğreniyorum."], ["It has been raining since this morning.", "Sabahtan beri yağmur yağıyor."]],
+    ['Az önce bitmiş, izi görülen eylem', "Eylem bitmiş ama sonucu ortada (yorgunluk, ıslaklık...).", ["You look tired. Have you been running?", "Yorgun görünüyorsun. Koşuyor muydun?"], ["Her eyes are red; she's been crying.", "Gözleri kırmızı; ağlıyordu."]],
+    ['How long sorusu', "Süreyi sormak için.", ["How long have you been working here?", "Ne zamandır burada çalışıyorsun?"], ["How long has he been living abroad?", "Ne zamandır yurt dışında yaşıyor?"]],
+    ['Bu aralar tekrar eden eylem', "Son zamanlarda tekrar tekrar yapılan işler.", ["I've been going to the gym a lot recently.", "Son zamanlarda spor salonuna çok gidiyorum."], ["She's been calling me every day.", "Her gün beni arıyor."]]],
+  turkish: "<p>“İki saattir ders <b>çalışıyorum</b>” Türkçede şimdiki zamandır, ama İngilizcede Present Continuous <b>olmaz</b> (<s>I am studying for two hours</s>). Doğrusu: <i>I <b>have been studying</b> for two hours.</i></p><p><b>Present Perfect ile farkı:</b> sonuç ya da miktar söylenirse Present Perfect (<i>I've written three emails</i>), süreç ve süre vurgulanırsa continuous (<i>I've been writing emails all morning</i>).</p>",
+  signals: "for, since, all day, all morning, How long...?, lately, recently",
+  note: "<p>Durum fiilleri (know, like, own, believe) continuous olmaz: <i>I've known him for years</i> (<s>I've been knowing</s>).</p>",
+  mistakes: [
+    ["I am waiting here for an hour.", "I have been waiting here for an hour.", "Süre (for an hour) + şimdiye kadar → have been + -ing."],
+    ["I've been knowing her since school.", "I've known her since school.", "know durum fiilidir."],
+    ["She has been write three letters.", "She has written three letters.", "Sayı/sonuç → Present Perfect; ayrıca been'den sonra -ing gelir."]],
+  q: [
+    ["I ___ for you for forty minutes!", ["have been waiting", "am waiting", "wait"], 0, "Şimdiye kadar süren → have been waiting."],
+    ["How long ___ you been learning the guitar?", ["have", "are", "did"], 0, "How long have you been...?"],
+    ["The ground is wet. It ___.", ["has been raining", "is raining since", "rains"], 0, "Az önce biten, izi görülen."],
+    ["She ___ three books this month.", ["has read", "has been reading", "is reading"], 0, "Miktar → Present Perfect."],
+    ["They ___ each other since primary school.", ["have known", "have been knowing", "are knowing"], 0, "know durum fiili."],
+    ["We've been working on this project ___ March.", ["since", "for", "from"], 0, "Başlangıç noktası → since."]] },
+
+{ id: 'z-past', key: 'past', name: 'Past Simple', tr: 'Geçmiş zaman', level: 'A2', row: 'past', col: 'simple', start: true, tl: 'pastpoint', ep: 'simplepast', rel: ['a2-past'],
+  intro: "Geçmişte <b>başlayıp bitmiş</b>, zamanı belli olaylar için kullanılır. Türkçedeki <b>-di</b> geçmiş zamanına karşılık gelir: <i>I worked</i> = çalıştım.",
+  form: [
+    ['Olumlu', "özne + fiilin 2. hâli (V2): düzenlilerde <b>-ed</b>", "I worked. She went."],
+    ['Olumsuz', "özne + <b>didn't</b> + fiil (yalın)", "I didn't work. She didn't go."],
+    ['Soru', "<b>Did</b> + özne + fiil (yalın)?", "Did you work? Did she go?"],
+    ['Kısa cevap', "Yes, I <b>did</b>. / No, she <b>didn't</b>.", ""]],
+  spelling: "<p><b>-ed yazımı:</b> e ile bitene yalnız -d (live → lived); sessiz + y → <b>-ied</b> (study → studied); tek heceli sesli + sessiz → harf ikilenir (stop → stopped, plan → planned).</p><p><b>Düzensiz fiiller</b> ezberlenir: go → went, see → saw, buy → bought, take → took, have → had. “to be”: <b>was</b> (I, he, she, it) / <b>were</b> (you, we, they).</p><p>Olumsuz ve soruda asıl fiil yalın olur: <i>Did you <b>go</b>?</i> (<s>Did you went?</s>).</p>",
+  uses: [
+    ['Belli zamanda olup bitmiş olay', "yesterday, last week, in 2020, two days ago ile.", ["I visited my grandmother yesterday.", "Dün büyükannemi ziyaret ettim."], ["They moved to Bursa in 2019.", "2019'da Bursa'ya taşındılar."]],
+    ['Art arda olaylar', "Bir hikâyede sırayla olan olaylar.", ["She opened the door, turned on the light and sat down.", "Kapıyı açtı, ışığı yaktı ve oturdu."], ["We arrived, had dinner and went to bed.", "Vardık, yemek yedik ve yattık."]],
+    ['Geçmişteki alışkanlık ve durum', "Artık süren bir durum değilse.", ["I walked to school every day when I was a child.", "Çocukken her gün okula yürürdüm."], ["He lived in Germany for five years.", "Beş yıl Almanya'da yaşadı (artık yaşamıyor)."]],
+    ['Bitmiş bir sürenin içi', "for ile ama süre bitmişse.", ["I studied in Ankara for four years.", "Dört yıl Ankara'da okudum."], ["The meeting lasted two hours.", "Toplantı iki saat sürdü."]]],
+  turkish: "<p>Türkçede “<b>-di</b>” ile anlatılan her şey Past Simple değildir. Zaman söylenmiyorsa ve sonuç şimdi önemliyse Present Perfect gerekir: “Anahtarımı kaybettim (hâlâ yok)” → <i>I've lost my key.</i></p><p>Türkçedeki <b>-miş</b> (duyulan geçmiş) İngilizcede ayrı bir zaman değildir; genelde Past Simple + “apparently / I heard” kullanılır: <i>Apparently he <b>left</b>.</i> (Gitmiş.)</p>",
+  signals: "yesterday, last night / week / year, ago, in 2010, when I was..., then, after that",
+  mistakes: [
+    ["I goed to the cinema.", "I went to the cinema.", "go düzensizdir: went."],
+    ["Did you saw the film?", "Did you see the film?", "did'den sonra fiil yalın."],
+    ["I didn't went to school.", "I didn't go to school.", "didn't'ten sonra fiil yalın."]],
+  q: [
+    ["We ___ to Bodrum last summer.", ["went", "go", "have gone"], 0, "last summer → Past Simple; go → went."],
+    ["She ___ the answer.", ["didn't know", "didn't knew", "not knew"], 0, "didn't + yalın fiil."],
+    ["___ you call your mother yesterday?", ["Did", "Do", "Have"], 0, "Geçmiş soru → Did."],
+    ["I ___ my homework two hours ago.", ["finished", "have finished", "finish"], 0, "ago → Past Simple."],
+    ["They ___ at home last night.", ["were", "was", "did"], 0, "they → were."],
+    ["He ___ his car and walked home.", ["stopped", "stoped", "stopt"], 0, "stop → stopped (harf ikilenir)."]] },
+
+{ id: 'z-pastc', key: 'pastc', name: 'Past Continuous', tr: 'Geçmişte süren', level: 'A2', row: 'past', col: 'cont', tl: 'pastspan', ep: 'pastcontinuous', rel: ['b1-cont'],
+  intro: "Geçmişte belli bir anda <b>devam etmekte olan</b> eylemi anlatır. Türkçedeki <b>-iyordu</b> ekine karşılık gelir: <i>I was working</i> = çalışıyordum.",
+  form: [
+    ['Olumlu', "özne + <b>was / were</b> + fiil-ing", "I was working. They were working."],
+    ['Olumsuz', "özne + <b>wasn't / weren't</b> + fiil-ing", "She wasn't listening."],
+    ['Soru', "<b>Was / Were</b> + özne + fiil-ing?", "Were you sleeping?"],
+    ['Kısa cevap', "Yes, I <b>was</b>. / No, they <b>weren't</b>.", ""]],
+  uses: [
+    ['Geçmişte belli bir anda süren', "“Dün saat 8'de ne yapıyordun?”", ["At 8 p.m. yesterday I was having dinner.", "Dün akşam 8'de yemek yiyordum."], ["What were you doing at midnight?", "Gece yarısı ne yapıyordun?"]],
+    ['Araya giren olay (when)', "Uzun süren eylem Past Continuous, araya giren kısa olay Past Simple.", ["I was cooking when the phone rang.", "Telefon çaldığında yemek yapıyordum."], ["When I arrived, they were watching TV.", "Vardığımda televizyon izliyorlardı."]],
+    ['Aynı anda süren iki eylem (while)', "İki eylem birlikte sürüyordu.", ["While I was reading, my sister was playing the piano.", "Ben okurken kız kardeşim piyano çalıyordu."], ["They were talking while the teacher was writing.", "Öğretmen yazarken onlar konuşuyordu."]],
+    ['Hikâyede arka plan', "Olayların geçtiği ortamı anlatmak.", ["It was raining and people were hurrying home.", "Yağmur yağıyordu ve insanlar evlerine koşturuyordu."], ["The sun was shining and birds were singing.", "Güneş parlıyor, kuşlar ötüyordu."]]],
+  turkish: "<p>Türkçedeki <b>-iyordu</b> ile neredeyse birebir örtüşür. Fark: Türkçede “Çocukken her gün yüzüyordum” alışkanlık anlatabilir; İngilizcede geçmiş alışkanlık için Past Continuous değil <b>Past Simple</b> ya da <b>used to</b> kullanılır: <i>I swam / used to swim every day.</i></p>",
+  signals: "while, when, at 5 o'clock yesterday, at that moment, all evening",
+  mistakes: [
+    ["I was cook when you called.", "I was cooking when you called.", "was'tan sonra fiil -ing alır."],
+    ["When the phone was ringing, I had a shower.", "When the phone rang, I was having a shower.", "Kısa olay Past Simple, süren eylem Past Continuous."],
+    ["They was playing football.", "They were playing football.", "they → were."]],
+  q: [
+    ["I ___ TV when the lights went out.", ["was watching", "watched", "am watching"], 0, "Süren eylem → was watching."],
+    ["While we ___ dinner, the doorbell rang.", ["were having", "had", "have"], 0, "while + süren eylem."],
+    ["She was sleeping when I ___ home.", ["got", "was getting", "get"], 0, "Araya giren kısa olay → Past Simple."],
+    ["What ___ you doing at ten last night?", ["were", "was", "did"], 0, "you → were."],
+    ["It ___ heavily, so we stayed inside.", ["was raining", "rained was", "is raining"], 0, "Arka plan, süren durum."],
+    ["The children ___ when the teacher came in.", ["weren't listening", "didn't listening", "wasn't listening"], 0, "children = they → weren't."]] },
+
+{ id: 'z-pastp', key: 'pastp', name: 'Past Perfect', tr: 'Daha önceki geçmiş', level: 'B1', row: 'past', col: 'perf', tl: 'pastperf', ep: 'pastperfect', rel: ['b1-pastperf'],
+  intro: "Geçmişteki iki olaydan <b>önce olanı</b> gösterir: “geçmişin geçmişi”. Türkçede genelde <b>-mıştı</b>: <i>The train had left</i> = tren gitmişti.",
+  form: [
+    ['Olumlu', "özne + <b>had</b> + V3", "I had finished. She'd left."],
+    ['Olumsuz', "özne + <b>hadn't</b> + V3", "We hadn't eaten."],
+    ['Soru', "<b>Had</b> + özne + V3?", "Had you seen it before?"],
+    ['Kısa cevap', "Yes, I <b>had</b>. / No, I <b>hadn't</b>.", ""]],
+  uses: [
+    ['İki geçmiş olaydan öncesi', "Hangisinin önce olduğunu açıkça gösterir.", ["When I got to the station, the train had left.", "İstasyona vardığımda tren gitmişti."], ["She had already eaten when we arrived.", "Biz geldiğimizde çoktan yemişti."]],
+    ['Neden açıklama', "Geçmişteki bir durumun önceki sebebi.", ["I was hungry because I hadn't had breakfast.", "Açtım çünkü kahvaltı etmemiştim."], ["He failed because he hadn't studied.", "Çalışmadığı için kaldı."]],
+    ['Geçmişteki bir ana kadar deneyim', "never / before ile.", ["I had never seen snow before I moved to Kars.", "Kars'a taşınmadan önce hiç kar görmemiştim."], ["Had you met him before the party?", "Partiden önce onunla tanışmış mıydın?"]],
+    ['Dolaylı anlatım ve koşul', "Past Simple aktarılırken; Type 3 koşulda.", ["She said she had lost her phone.", "Telefonunu kaybettiğini söyledi."], ["If I had known, I would have come.", "Bilseydim gelirdim."]]],
+  turkish: "<p>Türkçedeki <b>-mıştı</b> ile çoğunlukla örtüşür. Sıra zaten belliyse (before, after) Past Simple da yeterlidir: <i>I left <b>after</b> she arrived.</i> Past Perfect, sırayı netleştirmek gerektiğinde kullanılır.</p>",
+  signals: "already, before, by the time, when, after, never ... before, until",
+  mistakes: [
+    ["When I arrived, the film already started.", "When I arrived, the film had already started.", "Daha önce olan → had started."],
+    ["I had went there before.", "I had gone there before.", "had + V3 (gone)."],
+    ["She told me she has finished.", "She told me she had finished.", "Aktarımda zaman bir adım geri gider."]],
+  q: [
+    ["By the time we got there, the shop ___.", ["had closed", "has closed", "closes"], 0, "Bizden önce olan → had closed."],
+    ["I didn't recognise him because I ___ him for years.", ["hadn't seen", "haven't seen", "didn't see"], 0, "Daha önceki süre → hadn't seen."],
+    ["She ___ never flown before that trip.", ["had", "has", "was"], 0, "Geçmişteki bir ana kadar deneyim."],
+    ["The guests left after they ___ dinner.", ["had eaten", "have eaten", "eat"], 0, "Önce yemek, sonra ayrılma."],
+    ["___ you finished the report before the meeting started?", ["Had", "Have", "Did had"], 0, "Soru: Had + özne + V3."],
+    ["He said he ___ the keys.", ["had lost", "has lost", "loses"], 0, "Aktarımda lost → had lost."]] },
+
+{ id: 'z-pastpc', key: 'pastpc', name: 'Past Perfect Continuous', tr: 'Geçmişte bir süredir süren', level: 'B2', row: 'past', col: 'pcont', tl: 'pastperfc', ep: 'pastperfectcontinuous', rel: ['b2-ppc'],
+  intro: "Geçmişteki bir ana kadar <b>bir süredir devam eden</b> eylemi anlatır. Türkçede <b>“-dır ... -iyordu”</b>: <i>I had been waiting for an hour</i> = bir saattir bekliyordum.",
+  form: [
+    ['Olumlu', "özne + <b>had been</b> + fiil-ing", "She had been working."],
+    ['Olumsuz', "özne + <b>hadn't been</b> + fiil-ing", "They hadn't been sleeping."],
+    ['Soru', "<b>Had</b> + özne + <b>been</b> + fiil-ing?", "Had you been waiting long?"],
+    ['Kısa cevap', "Yes, I <b>had</b>. / No, I <b>hadn't</b>.", ""]],
+  uses: [
+    ['Geçmişteki bir ana kadar süren', "for / since ile süre vurgusu.", ["We had been waiting for two hours when the bus came.", "Otobüs geldiğinde iki saattir bekliyorduk."], ["She had been living in Rome for a year before she met him.", "Onunla tanışmadan önce bir yıldır Roma'da yaşıyordu."]],
+    ['Geçmişteki bir sonucun nedeni', "O andaki görüntünün açıklaması.", ["The road was wet because it had been raining.", "Yol ıslaktı çünkü yağmur yağıyordu."], ["He was tired because he had been working all night.", "Bütün gece çalıştığı için yorgundu."]],
+    ['Dolaylı anlatım', "Present Perfect Continuous aktarılırken.", ["She said she had been studying all day.", "Bütün gün ders çalıştığını söyledi."], ["He told me he had been looking for a job.", "Bana iş aradığını söyledi."]]],
+  turkish: "<p>Present Perfect Continuous'un geçmişteki karşılığıdır: “Bir saattir bekliyorum” (şimdi) → <i>I have been waiting</i>; “Bir saattir bekliyordum” (o zaman) → <i>I <b>had been</b> waiting.</i></p>",
+  signals: "for, since, all day, before, when, by the time, How long had...?",
+  mistakes: [
+    ["I was waiting for two hours when she came.", "I had been waiting for two hours when she came.", "Süre + geçmişteki ana kadar → had been + -ing."],
+    ["She had been knew him for years.", "She had known him for years.", "know durum fiili; had + V3."],
+    ["They had been play all day.", "They had been playing all day.", "been'den sonra -ing."]],
+  q: [
+    ["His clothes were dirty because he ___ in the garden.", ["had been working", "has been working", "worked been"], 0, "O ana kadar süren, izi görülen."],
+    ["We ___ for an hour when the taxi finally arrived.", ["had been waiting", "have been waiting", "were wait"], 0, "Geçmişteki bir ana kadar süre."],
+    ["How long ___ she been living there before she moved?", ["had", "has", "was"], 0, "How long had... been."],
+    ["I ___ him for ten years before we became friends.", ["had known", "had been knowing", "have known"], 0, "know durum fiili."],
+    ["Her eyes were red. She ___.", ["had been crying", "has been crying", "cries"], 0, "Geçmişteki sonucun nedeni."],
+    ["They had been ___ for hours before they found the hotel.", ["walking", "walked", "walk"], 0, "had been + -ing."]] },
+
+{ id: 'z-will', key: 'will', name: 'Future Simple (will)', tr: 'Gelecek zaman', level: 'A2', row: 'future', col: 'simple', start: true, tl: 'futpoint', ep: 'simplefuture', rel: ['a2-fut'],
+  intro: "Gelecekle ilgili <b>tahminler</b>, konuşma anında verilen <b>kararlar</b>, sözler ve teklifler için kullanılır. Türkçedeki <b>-ecek / -acak</b>: <i>I will help</i> = yardım edeceğim.",
+  form: [
+    ['Olumlu', "özne + <b>will</b> + fiil (yalın), tüm kişilerle aynı", "I'll help. She'll help."],
+    ['Olumsuz', "özne + <b>won't</b> (will not) + fiil", "I won't tell anyone."],
+    ['Soru', "<b>Will</b> + özne + fiil?", "Will you help me?"],
+    ['Kısa cevap', "Yes, I <b>will</b>. / No, I <b>won't</b>.", ""]],
+  uses: [
+    ['Anlık karar', "Konuşurken o an verilen karar.", ["The phone's ringing. I'll answer it.", "Telefon çalıyor. Ben bakarım."], ["I'm thirsty. — I'll get you some water.", "Susadım. — Sana su getireyim."]],
+    ['Tahmin ve fikir', "Özellikle think, hope, probably, I'm sure ile.", ["I think it will rain tomorrow.", "Bence yarın yağmur yağacak."], ["You'll love this film.", "Bu filme bayılacaksın."]],
+    ['Söz, teklif, rica', "Promise, offer, request.", ["I promise I won't be late.", "Söz veriyorum geç kalmayacağım."], ["Will you open the window, please?", "Pencereyi açar mısın lütfen?"]],
+    ['Kesin gelecek bilgiler', "Planla ilgisi olmayan gerçekler.", ["I'll be thirty next year.", "Seneye otuz yaşında olacağım."], ["The shop will close at nine.", "Mağaza dokuzda kapanacak."]]],
+  turkish: "<p>Türkçede bütün gelecek anlamları <b>-ecek</b> ile anlatılır. İngilizcede seçim ne zaman karar verildiğine bağlıdır: önceden planlanmışsa <b>going to</b> ya da <b>Present Continuous</b>, o an karar veriliyorsa <b>will</b>.</p><p>Teklif sorusunda will değil <b>shall</b> kullanılır: <i>Shall I open the window?</i> (Pencereyi açayım mı?)</p>",
+  signals: "tomorrow, next week, soon, in 2030, I think, probably, I'm sure, perhaps",
+  mistakes: [
+    ["I will to call you.", "I will call you.", "will'den sonra to gelmez."],
+    ["She wills come.", "She will come.", "will her kişide aynıdır, -s almaz."],
+    ["If it will rain, we will stay home.", "If it rains, we will stay home.", "if bölümünde will kullanılmaz."]],
+  q: [
+    ["A: There's no milk. B: I ___ some.", ["will buy", "am going to buy", "buy"], 0, "Anlık karar → will."],
+    ["I think she ___ the job.", ["will get", "gets", "is getting"], 0, "Fikir/tahmin → will."],
+    ["I promise I ___ anyone.", ["won't tell", "don't tell", "am not telling"], 0, "Söz → won't."],
+    ["___ you help me with this box?", ["Will", "Do", "Are"], 0, "Rica → Will you...?"],
+    ["We'll go to the beach if it ___ sunny.", ["is", "will be", "would be"], 0, "if bölümünde geniş zaman."],
+    ["She ___ twenty next month.", ["will be", "will", "is going be"], 0, "Kesin gelecek bilgi → will be."]] },
+
+{ id: 'z-going', key: 'going', name: 'be going to', tr: 'Planlanmış gelecek', level: 'A2', row: 'future', col: 'going', start: true, tl: 'going', ep: 'simplefuture', rel: ['a2-fut'],
+  intro: "Önceden <b>planlanmış niyetler</b> ve şu anki <b>kanıta dayanan tahminler</b> için kullanılır: <i>I'm going to study medicine</i> = tıp okuyacağım (karar verdim).",
+  form: [
+    ['Olumlu', "özne + <b>am / is / are going to</b> + fiil", "I'm going to call her."],
+    ['Olumsuz', "özne + <b>am not / isn't / aren't going to</b> + fiil", "We aren't going to wait."],
+    ['Soru', "<b>Am / Is / Are</b> + özne + <b>going to</b> + fiil?", "Are you going to come?"],
+    ['Kısa cevap', "Yes, I <b>am</b>. / No, she <b>isn't</b>.", ""]],
+  uses: [
+    ['Önceden verilmiş karar, niyet', "Konuşmadan önce düşünülmüş planlar.", ["I'm going to visit my aunt this weekend.", "Bu hafta sonu teyzemi ziyaret edeceğim."], ["She's going to start a new job.", "Yeni bir işe başlayacak."]],
+    ['Kanıta dayalı tahmin', "Şu an gördüğümüz bir işarete göre.", ["Look at those clouds! It's going to rain.", "Şu bulutlara bak! Yağmur yağacak."], ["Be careful! You're going to fall.", "Dikkat et! Düşeceksin."]],
+    ['Geçmişteki niyet', "was / were going to: yapılacaktı (ama olmadı).", ["I was going to call you, but I forgot.", "Seni arayacaktım ama unuttum."], ["We were going to leave early.", "Erken çıkacaktık."]]],
+  turkish: "<p>Türkçede bu da <b>-ecek</b> ile söylenir. Ayırt etmek için sor: “Bu kararı az önce mi verdim?” Evetse <b>will</b>, önceden düşündüysem <b>going to</b>.</p><p><b>gonna</b> = going to'nun konuşma dilindeki hâlidir; yazıda kullanma.</p>",
+  signals: "tonight, this weekend, next year, Look!, Watch out!, I've decided...",
+  mistakes: [
+    ["I going to buy a car.", "I'm going to buy a car.", "am / is / are unutulmamalı."],
+    ["She is going to buys it.", "She is going to buy it.", "to'dan sonra yalın fiil."],
+    ["Look at the sky! It will rain.", "Look at the sky! It's going to rain.", "Görünen işaret → going to."]],
+  q: [
+    ["We've booked the tickets. We ___ to Paris in May.", ["are going to fly", "will fly", "fly going"], 0, "Önceden plan → going to."],
+    ["Watch out! That glass ___.", ["is going to fall", "will fall", "falls"], 0, "Görünen işaret → going to."],
+    ["___ she going to study abroad?", ["Is", "Does", "Will"], 0, "she → Is ... going to."],
+    ["I ___ going to wait any longer.", ["am not", "don't", "won't"], 0, "Olumsuz: am not going to."],
+    ["They are going to ___ a new house.", ["build", "builds", "building"], 0, "going to + yalın fiil."],
+    ["I ___ call you, but my phone died.", ["was going to", "am going to", "will"], 0, "Gerçekleşmeyen geçmiş niyet."]] },
+
+{ id: 'z-fc', key: 'fc', name: 'Future Continuous', tr: 'Gelecekte süren', level: 'B2', row: 'future', col: 'cont', tl: 'futspan', ep: 'futurecontinuous', rel: ['b2-perf'],
+  intro: "Gelecekte belli bir anda <b>devam ediyor olacak</b> eylemi anlatır: <i>This time tomorrow I'll be flying</i> = yarın bu saatte uçuyor olacağım.",
+  form: [
+    ['Olumlu', "özne + <b>will be</b> + fiil-ing", "I'll be working."],
+    ['Olumsuz', "özne + <b>won't be</b> + fiil-ing", "She won't be sleeping."],
+    ['Soru', "<b>Will</b> + özne + <b>be</b> + fiil-ing?", "Will you be using the car?"],
+    ['Kısa cevap', "Yes, I <b>will</b>. / No, I <b>won't</b>.", ""]],
+  uses: [
+    ['Gelecekte belli bir anda süren', "this time tomorrow, at 8 tonight ile.", ["At 9 a.m. tomorrow, I'll be sitting in a meeting.", "Yarın sabah 9'da toplantıda oturuyor olacağım."], ["Don't call at seven; we'll be having dinner.", "Yedide arama; yemek yiyor olacağız."]],
+    ['Doğal akışta olacak olan', "Plan gibi değil, “zaten olacak” anlamında.", ["I'll be passing the shop anyway, so I can buy bread.", "Zaten dükkânın önünden geçeceğim, ekmek alabilirim."], ["The team will be arriving at noon.", "Ekip öğlen varıyor olacak."]],
+    ['Kibar soru', "Birinin planını kibarca sormak.", ["Will you be using the car tonight?", "Bu akşam arabayı kullanacak mısın?"], ["Will you be staying for dinner?", "Akşam yemeğine kalacak mısınız?"]]],
+  turkish: "<p>Türkçedeki <b>“-iyor olacak”</b> yapısına karşılık gelir. Türkçede sık kullanılmadığı için atlanır, ama İngilizcede “o anda ne yapıyor olacaksın” sorularında doğal olan budur.</p>",
+  signals: "this time tomorrow, at 10 tonight, all day tomorrow, when you arrive",
+  mistakes: [
+    ["This time tomorrow I will lie on the beach.", "This time tomorrow I will be lying on the beach.", "O anda süren → will be + -ing."],
+    ["I will be work at nine.", "I will be working at nine.", "be'den sonra -ing."],
+    ["Will you being here?", "Will you be here?", "Süreç yoksa basit will be."]],
+  q: [
+    ["This time next week, we ___ in Rome.", ["will be walking", "walk", "will walked"], 0, "Gelecekte o anda süren."],
+    ["Don't call me at eight; I ___ my exam.", ["will be taking", "take", "am take"], 0, "O saatte süren eylem."],
+    ["___ you be working late tonight?", ["Will", "Are", "Do"], 0, "Will + özne + be + -ing."],
+    ["At midnight she ___ sleeping.", ["will be", "will", "is being"], 0, "will be + -ing."],
+    ["I won't be ___ the car tomorrow, so you can take it.", ["using", "use", "used"], 0, "won't be + -ing."],
+    ["When you arrive, I ___ for you at the gate.", ["will be waiting", "wait", "waited"], 0, "Varış anında süren bekleme."]] },
+
+{ id: 'z-fp', key: 'fp', name: 'Future Perfect', tr: 'Gelecekte tamamlanmış', level: 'B2', row: 'future', col: 'perf', tl: 'futperf', ep: 'futureperfect', rel: ['b2-perf'],
+  intro: "Gelecekte belli bir ana <b>kadar tamamlanmış olacak</b> eylemi anlatır: <i>By Friday, I will have finished</i> = cumaya kadar bitirmiş olacağım.",
+  form: [
+    ['Olumlu', "özne + <b>will have</b> + V3", "I'll have finished."],
+    ['Olumsuz', "özne + <b>won't have</b> + V3", "They won't have arrived."],
+    ['Soru', "<b>Will</b> + özne + <b>have</b> + V3?", "Will you have finished by six?"],
+    ['Kısa cevap', "Yes, I <b>will</b>. / No, I <b>won't</b>.", ""]],
+  uses: [
+    ['Bir son tarihe kadar bitecek', "by + zaman (en geç), by the time ile.", ["By June, I'll have finished the course.", "Hazirana kadar kursu bitirmiş olacağım."], ["The builders will have finished the roof by Friday.", "İnşaatçılar cumaya kadar çatıyı bitirmiş olacak."]],
+    ['Gelecekte geriye bakış', "Gelecekteki bir anda tamamlanmış miktar ya da deneyim.", ["Next month we'll have been married for ten years.", "Gelecek ay evliliğimizin onuncu yılı dolmuş olacak."], ["By the end of the year, she'll have visited 20 countries.", "Yıl sonuna kadar 20 ülke gezmiş olacak."]],
+    ['Tahmin (geçmişe dönük)', "Şu an olmuş olması muhtemel şey.", ["They'll have arrived by now.", "Şimdiye varmış olurlar."], ["You'll have heard the news.", "Haberi duymuşsundur."]]],
+  turkish: "<p>Türkçedeki <b>“-miş olacak”</b> yapısıdır. <b>by</b> (en geç ... -e kadar) ile <b>until</b> (... -e kadar boyunca) karışmamalı: <i>I'll have finished <b>by</b> six</i> (altıya kadar bitmiş olacak) · <i>I'll work <b>until</b> six</i> (altıya kadar çalışacağım).</p>",
+  signals: "by tomorrow, by the end of, by the time, in two years' time, before",
+  mistakes: [
+    ["By Monday I will finish the report.", "By Monday I will have finished the report.", "by + gelecek an → will have + V3 (daha doğal)."],
+    ["I will have went by then.", "I will have gone by then.", "have + V3 (gone)."],
+    ["I'll have finished until five.", "I'll have finished by five.", "Bitiş anı için by, until değil."]],
+  q: [
+    ["By 2030, they ___ the new bridge.", ["will have built", "will build have", "have built"], 0, "by + gelecek → will have + V3."],
+    ["Don't worry, I ___ the dishes by the time you come home.", ["will have done", "will be done", "do"], 0, "O ana kadar tamamlanmış."],
+    ["Will you have finished ___ Friday?", ["by", "until", "since"], 0, "Son tarih → by."],
+    ["She ___ have arrived by now.", ["will", "is", "has"], 0, "will have + V3 (tahmin)."],
+    ["By the end of this year, I ___ 500 pages.", ["will have written", "will have write", "am writing"], 0, "will have + V3."],
+    ["They won't ___ dinner by eight.", ["have eaten", "have eat", "eaten"], 0, "won't have + V3."]] },
+
+{ id: 'z-fpc', key: 'fpc', name: 'Future Perfect Continuous', tr: 'Gelecekte bir süredir süren', level: 'B2', row: 'future', col: 'pcont', tl: 'futperfc', ep: 'futureperfectcontinuous', rel: ['b2-perf'],
+  intro: "Gelecekteki bir ana gelindiğinde bir eylemin <b>ne kadar süredir</b> devam ediyor olacağını söyler: <i>By June, I'll have been working here for ten years</i> = haziranda burada on yıldır çalışıyor olacağım.",
+  form: [
+    ['Olumlu', "özne + <b>will have been</b> + fiil-ing", "I'll have been working."],
+    ['Olumsuz', "özne + <b>won't have been</b> + fiil-ing", "He won't have been waiting long."],
+    ['Soru', "<b>Will</b> + özne + <b>have been</b> + fiil-ing?", "Will you have been living here for a year?"],
+    ['Kısa cevap', "Yes, I <b>will</b>. / No, I <b>won't</b>.", ""]],
+  uses: [
+    ['Gelecekteki bir ana kadar süre', "for + süre ile, gelecekteki bir noktaya kadar.", ["By next month, I'll have been learning English for three years.", "Gelecek ay üç yıldır İngilizce öğreniyor olacağım."], ["In May she'll have been teaching for twenty years.", "Mayısta yirmi yıldır öğretmenlik yapıyor olacak."]],
+    ['Gelecekteki bir durumun nedeni', "O andaki yorgunluk vb. sebebi.", ["He'll be tired when he arrives; he'll have been driving all day.", "Vardığında yorgun olacak; bütün gün araba kullanıyor olacak."], ["The ground will be wet because it will have been raining all night.", "Bütün gece yağmur yağmış olacağı için yer ıslak olacak."]],
+    ['How long sorusu', "Gelecekteki bir ana kadar geçecek süreyi sormak.", ["How long will you have been studying by the time you graduate?", "Mezun olduğunda ne kadar süredir okuyor olacaksın?"], ["By 2030, how long will they have been living here?", "2030'da ne kadar süredir burada yaşıyor olacaklar?"]]],
+  turkish: "<p>Türkçede doğal bir karşılığı yoktur; “... -dır -iyor olacak” şeklinde çevrilir. Günlük konuşmada az kullanılır; daha çok yıl dönümü ve süre hesaplarında karşına çıkar.</p>",
+  signals: "for + süre, by + gelecek zaman, by the time, next month / year",
+  mistakes: [
+    ["By May I will be working here for a year.", "By May I will have been working here for a year.", "Gelecekteki ana kadar süre → will have been + -ing."],
+    ["I will have been knowing him for ten years.", "I will have known him for ten years.", "know durum fiili."],
+    ["She will have been work for hours.", "She will have been working for hours.", "been'den sonra -ing."]],
+  q: [
+    ["By December, I ___ here for five years.", ["will have been living", "will be living for", "have lived"], 0, "Gelecekteki ana kadar süre."],
+    ["When she retires, she ___ for forty years.", ["will have been working", "will work", "works"], 0, "Emekli olduğunda geriye dönük süre."],
+    ["They will have been ___ for six hours by the time they arrive.", ["driving", "drive", "drove"], 0, "have been + -ing."],
+    ["By next year, we ___ each other for twenty years.", ["will have known", "will have been knowing", "know"], 0, "know durum fiili."],
+    ["How long ___ you have been studying by the exam?", ["will", "do", "are"], 0, "Soru: How long will you have been...?"],
+    ["He'll be exhausted; he ___ all night.", ["will have been working", "works", "worked"], 0, "Gelecekteki durumun nedeni."]] }
+];
+
+/* Karışan zamanlar: iki sütunlu karşılaştırma ve 3 soru. */
+DATA.tenseCompare = [
+{ id: 'zc-1', title: 'Present Simple mı, Present Continuous mu?',
+  cols: [['Present Simple', "Alışkanlık, genel gerçek, kalıcı durum.", ["I work in a bank.", "Bir bankada çalışırım (işim bu)."]], ['Present Continuous', "Şu an olan, geçici durum, değişim.", ["I'm working from home this week.", "Bu hafta evden çalışıyorum."]]],
+  tip: "Kendine sor: “Her zaman mı, şimdilik mi?”",
+  q: [["She usually ___ tea, but today she ___ coffee.", ["drinks / is drinking", "is drinking / drinks", "drink / drinking"], 0, "usually → geniş zaman; today → şimdiki."],
+      ["Water ___ at 100°C.", ["boils", "is boiling", "boiling"], 0, "Bilimsel gerçek."],
+      ["Shh! I ___ to the news.", ["am listening", "listen", "listens"], 0, "Şu an."]] },
+{ id: 'zc-2', title: 'Past Simple mı, Present Perfect mi?',
+  cols: [['Past Simple', "Zamanı belli, bitmiş geçmiş.", ["I lost my phone yesterday.", "Dün telefonumu kaybettim."]], ['Present Perfect', "Zaman belli değil ya da şimdiyle bağlantılı.", ["I've lost my phone.", "Telefonumu kaybettim (hâlâ kayıp)."]]],
+  tip: "Cümlede yesterday, ago, last, in 2020 gibi bitmiş bir zaman varsa Past Simple.",
+  q: [["I ___ Paris twice, but I ___ there last year.", ["have visited / didn't go", "visited / haven't gone", "have visited / haven't gone"], 0, "Deneyim + belli zaman."],
+      ["She ___ here since 2020.", ["has lived", "lived", "lives"], 0, "since → Present Perfect."],
+      ["When ___ you arrive?", ["did", "have", "has"], 0, "When sorusu belli zaman ister → Past Simple."]] },
+{ id: 'zc-3', title: 'Past Simple mı, Past Continuous mu?',
+  cols: [['Past Simple', "Kısa, tamamlanmış olay; art arda olaylar.", ["The phone rang.", "Telefon çaldı."]], ['Past Continuous', "O anda süren uzun eylem, arka plan.", ["I was cooking.", "Yemek yapıyordum."]]],
+  tip: "Birlikte: <i>I <b>was cooking</b> when the phone <b>rang</b>.</i> Uzun eylem while ile, kısa olay when ile gelir.",
+  q: [["While I ___, I ___ my old teacher.", ["was shopping / saw", "shopped / was seeing", "was shopping / was seeing"], 0, "Süren eylem + araya giren olay."],
+      ["She ___ her leg when she was skiing.", ["broke", "was breaking", "breaks"], 0, "Kısa olay → Past Simple."],
+      ["At 9 p.m. we ___ dinner.", ["were having", "had", "have"], 0, "O anda süren."]] },
+{ id: 'zc-4', title: 'Gelecek: will mi, going to mu, -ing mi?',
+  cols: [['will', "Anlık karar, tahmin, söz.", ["I'll help you.", "Sana yardım ederim."]], ['going to / Present Continuous', "Önceden plan (going to), saati belli randevu (-ing), görünen işaret (going to).", ["I'm meeting Ece at six.", "Altıda Ece'yle buluşuyorum."]]],
+  tip: "Karar şimdi mi verildi? → will. Önceden mi? → going to. Takvime yazılı randevu mu? → Present Continuous.",
+  q: [["A: The bag is heavy. B: I ___ it for you.", ["'ll carry", "'m carrying", "carry"], 0, "Anlık teklif → will."],
+      ["I've bought the paint. I ___ my room this weekend.", ["am going to paint", "will paint", "paint"], 0, "Önceden plan → going to."],
+      ["My flight ___ at 6 a.m. tomorrow; I've got my ticket.", ["leaves", "will be leave", "is going leave"], 0, "Tarife → Present Simple."]] },
+{ id: 'zc-5', title: 'Present Perfect mi, Present Perfect Continuous mu?',
+  cols: [['Present Perfect', "Sonuç, miktar, kaç kez.", ["I've read three books this month.", "Bu ay üç kitap okudum."]], ['Present Perfect Continuous', "Süreç ve süre, ne kadar zamandır.", ["I've been reading all afternoon.", "Bütün öğleden sonra kitap okuyorum."]]],
+  tip: "“Kaç tane / bitti mi?” → Present Perfect. “Ne kadar süredir?” → continuous.",
+  q: [["I ___ five emails this morning.", ["have written", "have been writing", "am writing"], 0, "Miktar → Present Perfect."],
+      ["She ___ all day; she's exhausted.", ["has been cleaning", "has cleaned", "cleans"], 0, "Süreç → continuous."],
+      ["How many cups of coffee ___ today?", ["have you drunk", "have you been drinking", "do you drink"], 0, "How many → Present Perfect."]] }
+];
+
+/* Fiiller: yalın|geçmiş|3. hâl|Türkçe. Düzenli fiillerin hâlleri de yazılıdır. */
+DATA.verbs = `work|worked|worked|çalışmak
+play|played|played|oynamak
+study|studied|studied|ders çalışmak
+live|lived|lived|yaşamak
+watch|watched|watched|izlemek
+stop|stopped|stopped|durmak
+plan|planned|planned|planlamak
+try|tried|tried|denemek
+travel|travelled|travelled|seyahat etmek
+listen|listened|listened|dinlemek
+cook|cooked|cooked|yemek pişirmek
+die|died|died|ölmek
+help|helped|helped|yardım etmek
+open|opened|opened|açmak
+visit|visited|visited|ziyaret etmek
+wait|waited|waited|beklemek
+walk|walked|walked|yürümek
+want|wanted|wanted|istemek
+use|used|used|kullanmak
+start|started|started|başlamak
+finish|finished|finished|bitirmek
+be|was/were|been|olmak
+become|became|become|olmak, hâline gelmek
+begin|began|begun|başlamak
+break|broke|broken|kırmak
+bring|brought|brought|getirmek
+build|built|built|inşa etmek
+buy|bought|bought|satın almak
+catch|caught|caught|yakalamak
+choose|chose|chosen|seçmek
+come|came|come|gelmek
+cost|cost|cost|mal olmak
+cut|cut|cut|kesmek
+do|did|done|yapmak
+draw|drew|drawn|çizmek
+drink|drank|drunk|içmek
+drive|drove|driven|araba sürmek
+eat|ate|eaten|yemek
+fall|fell|fallen|düşmek
+feel|felt|felt|hissetmek
+find|found|found|bulmak
+fly|flew|flown|uçmak
+forget|forgot|forgotten|unutmak
+get|got|got|almak, olmak
+give|gave|given|vermek
+go|went|gone|gitmek
+grow|grew|grown|büyümek
+have|had|had|sahip olmak
+hear|heard|heard|duymak
+hold|held|held|tutmak
+keep|kept|kept|tutmak, saklamak
+know|knew|known|bilmek
+leave|left|left|ayrılmak, bırakmak
+lend|lent|lent|ödünç vermek
+lose|lost|lost|kaybetmek
+make|made|made|yapmak
+meet|met|met|tanışmak, buluşmak
+pay|paid|paid|ödemek
+put|put|put|koymak
+read|read|read|okumak
+ride|rode|ridden|binmek
+ring|rang|rung|çalmak (zil)
+run|ran|run|koşmak
+say|said|said|söylemek
+see|saw|seen|görmek
+sell|sold|sold|satmak
+send|sent|sent|göndermek
+sing|sang|sung|şarkı söylemek
+sit|sat|sat|oturmak
+sleep|slept|slept|uyumak
+speak|spoke|spoken|konuşmak
+spend|spent|spent|harcamak
+stand|stood|stood|ayakta durmak
+swim|swam|swum|yüzmek
+take|took|taken|almak, götürmek
+teach|taught|taught|öğretmek
+tell|told|told|anlatmak, söylemek
+think|thought|thought|düşünmek
+throw|threw|thrown|fırlatmak
+understand|understood|understood|anlamak
+wake|woke|woken|uyanmak
+wear|wore|worn|giymek
+win|won|won|kazanmak
+write|wrote|written|yazmak`;
 
 /* A1 metinleri: mevcut metinlerin devamı ve yeni metinler */
 (() => {
@@ -5813,9 +6348,11 @@ const pageLv = lv => lv === 'C1' ? 'B2' : lv;
 const topicsOn = lv => lv === 'B2' ? [...grammarOf('B2'), ...grammarOf('C1')] : grammarOf(lv);
 function findTopic(id) {
   for (const lv of G_LEVELS) { const t = grammarOf(lv).find(t => t.id === id); if (t) return { ...t, level: lv }; }
-  return null;
+  const z = [...DATA.tenses, ...DATA.tenseCompare].find(t => t.id === id);
+  return z ? { ...z, title: 'Zamanlar: ' + (z.name || z.title), level: 'Z' } : null;
 }
-const onPage = m => pageLv(m.t.level) === S.level;
+/* Zamanlar sayfasının hataları her seviyenin Hatalarım sekmesinde görünür. */
+const onPage = m => m.t.level === 'Z' || pageLv(m.t.level) === S.level;
 /* Ücretsiz kaynaklar: seviyenin British Council sayfası; zaman konularında EnglishPage'in zamanlar bölümü. */
 const BC = { A1: 'a1-a2', A2: 'a1-a2', B1: 'b1-b2', B2: 'b1-b2', C1: 'c1' };
 const TENSES = new Set(['a1-ps', 'a2-cont', 'a2-past', 'b1-cont', 'a2-fut', 'a2-pp', 'b1-pp', 'b1-ppc', 'b1-pastperf', 'b1-used', 'b2-perf', 'b2-ppc']);
@@ -5832,7 +6369,7 @@ function mistakeList() {
   }).filter(Boolean);
 }
 function pageGrammar(sub) {
-  const tabs = on => `<div class="tabs"><button class="${on === 'k' ? 'on' : ''}" data-act="nav" data-to="#gramer">Konular</button><button class="${on === 'h' ? 'on' : ''}" data-act="nav" data-to="#gramer/hatalar">Hatalarım (<span id="mcount">${mistakeList().filter(onPage).length}</span>)</button></div>`;
+  const tabs = on => `<div class="tabs"><button class="${on === 'k' ? 'on' : ''}" data-act="nav" data-to="#gramer">Konular</button><button class="${on === 'z' ? 'on' : ''}" data-act="nav" data-to="#gramer/zamanlar">Zamanlar</button><button class="${on === 'h' ? 'on' : ''}" data-act="nav" data-to="#gramer/hatalar">Hatalarım (<span id="mcount">${mistakeList().filter(onPage).length}</span>)</button></div>`;
   if (sub === 'hatalar') {
     const ms = mistakeList().filter(onPage);
     const other = mistakeList().length - ms.length;
@@ -5842,8 +6379,9 @@ function pageGrammar(sub) {
         : '<p class="empty">Bu seviyede hatalı sorun yok. Bir konunun testini çözdüğünde yanlışların burada toplanır.</p>'}`;
     return;
   }
+  if (sub === 'zamanlar') { pageTenses(tabs); return; }
   const t = findTopic(sub);
-  if (!t) {
+  if (!t || t.level === 'Z') {
     const all = topicsOn(S.level), done = all.filter(x => S.scores[x.id] != null).length, next = all.find(x => S.scores[x.id] == null);
     const row = (x, n) => `<a class="card topic${x === next ? ' next' : ''}" href="#gramer/${x.id}"><span class="tnum">${n}</span><div class="tmain"><h2>${esc(x.title)}</h2><div class="mut">${esc(x.sub)}</div>${x === next ? '<span class="tag next-tag">Sıradaki konu</span>' : ''}</div>${S.scores[x.id] != null ? `<span class="score-badge" title="Son test sonucu">${S.scores[x.id]}/5</span>` : ''}</a>`;
     view().innerHTML = `<h1>Gramer</h1>${tabs('k')}
@@ -5871,6 +6409,169 @@ function pageGrammar(sub) {
     <div class="card quiz" data-kind="grammar" data-id="${t.id}"><h2>Test: 5 soru</h2>${t.q.map((q, i) => question(q, t.id + '#' + i, i + 1)).join('')}<div class="score"></div></div>
     ${nav}
     <section class="card res"><h2>Daha fazla çalış</h2>${grammarLinks(t.level, t.id)}</section>`;
+}
+
+/* ---------- Zamanlar sayfası ---------- */
+/* Fiil çekimi: DATA.verbs listesinden kurallarla üretilir. Olumsuzlar kısaltılır (I am not hariç). */
+const VERBS = DATA.verbs.trim().split('\n').map(l => { const [v, v2, v3, tr] = l.split('|'); return { v, v2, v3, tr }; });
+const PERSONS = [['I', 'I'], ['you', 'you'], ['he', 'he'], ['she', 'she'], ['it', 'it'], ['we', 'we'], ['they', 'they']];
+const third = p => p === 'he' || p === 'she' || p === 'it';
+function sForm(v) {
+  if (v === 'have') return 'has';
+  if (/(s|sh|ch|x|z|o)$/.test(v)) return v + 'es';
+  if (/[^aeiou]y$/.test(v)) return v.slice(0, -1) + 'ies';
+  return v + 's';
+}
+const DOUBLE = new Set(['begin', 'forget', 'travel']);
+function ingForm(v) {
+  if (v === 'be') return 'being';
+  if (/ie$/.test(v)) return v.slice(0, -2) + 'ying';
+  if (/[^aeiouy]e$/.test(v) && v !== 'be') return v.slice(0, -1) + 'ing';
+  if (DOUBLE.has(v) || ((v.match(/[aeiou]+/g) || []).length === 1 && /[^aeiou][aeiou][^aeiouwxy]$/.test(v))) return v + v.slice(-1) + 'ing';
+  return v + 'ing';
+}
+const beNow = p => p === 'I' ? 'am' : third(p) ? 'is' : 'are';
+const bePast = p => p === 'I' || third(p) ? 'was' : 'were';
+const NEG = { am: 'am not', is: "isn't", are: "aren't", was: "wasn't", were: "weren't", have: "haven't", has: "hasn't", had: "hadn't", will: "won't", do: "don't", does: "doesn't", did: "didn't" };
+/* Bir zamanın yardımcı fiilleri ve asıl fiil. Yardımcısı olmayan olumlu biçim (works, worked) ayrı ele alınır. */
+function tenseParts(key, p, vb) {
+  const { v, v3 } = vb, ing = ingForm(v), has = third(p) ? 'has' : 'have';
+  switch (key) {
+    case 'ps': return v === 'be' ? [[beNow(p)], ''] : [[third(p) ? 'does' : 'do'], v, third(p) ? sForm(v) : v];
+    case 'past': return v === 'be' ? [[bePast(p)], ''] : [['did'], v, vb.v2];
+    case 'pc': return [[beNow(p)], ing];
+    case 'pastc': return [[bePast(p)], ing];
+    case 'pp': return [[has], v3];
+    case 'ppc': return [[has, 'been'], ing];
+    case 'pastp': return [['had'], v3];
+    case 'pastpc': return [['had', 'been'], ing];
+    case 'will': return [['will'], v];
+    case 'going': return [[beNow(p), 'going', 'to'], v];
+    case 'fc': return [['will', 'be'], ing];
+    case 'fp': return [['will', 'have'], v3];
+    case 'fpc': return [['will', 'have', 'been'], ing];
+  }
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function conjugate(vb, p, key, mode) {
+  const [aux, main, plain] = tenseParts(key, p, vb), words = x => x.filter(Boolean).join(' ');
+  if (mode === 'q') return cap(words([aux[0], p, ...aux.slice(1), main])) + '?';
+  if (mode === 'neg') return cap(words([p, NEG[aux[0]], ...aux.slice(1), main])) + '.';
+  return cap(plain ? words([p, plain]) : words([p, ...aux, main])) + '.';
+}
+const tenseByKey = k => DATA.tenses.find(t => t.key === k);
+
+/* Zaman çizgisi: geçmiş, şimdi, gelecek ekseninde nokta, süre ya da ok. */
+const TL_TEXT = { habit: 'Her zaman tekrar eden olay', now: 'Şu anda süren eylem', pp: 'Geçmişte başlayıp şimdiye bağlanan olay', ppc: 'Geçmişten şimdiye kadar süren eylem', pastpoint: 'Geçmişte bir anda olup bitmiş olay', pastspan: 'Geçmişte bir anda sürmekte olan eylem', pastperf: 'Geçmişteki bir olaydan daha önce olan olay', pastperfc: 'Geçmişteki bir ana kadar süren eylem', futpoint: 'Gelecekte olacak olay', going: 'Şimdiden planlanmış gelecek olay', futspan: 'Gelecekte bir anda sürüyor olacak eylem', futperf: 'Gelecekteki bir ana kadar tamamlanmış olay', futperfc: 'Gelecekteki bir ana kadar süren eylem' };
+function timeline(kind) {
+  const dot = (x, c = 'var(--pen)') => `<circle cx="${x}" cy="36" r="6" fill="${c}"/>`;
+  const bar = (a, b) => `<rect x="${a}" y="30" width="${b - a}" height="12" rx="6" fill="var(--pen)" opacity=".85"/>`;
+  const arrow = (a, b) => `<path d="M${a} 22 Q${(a + b) / 2} 2 ${b} 22" fill="none" stroke="var(--pen)" stroke-width="2.5"/><path d="M${b - 7} 14 L${b} 22 L${b - 9} 24" fill="none" stroke="var(--pen)" stroke-width="2.5"/>`;
+  const mark = (x, label) => `<line x1="${x}" y1="24" x2="${x}" y2="48" stroke="var(--red)" stroke-width="2" stroke-dasharray="3 3"/><text x="${x}" y="16" text-anchor="middle" class="tl-m">${label}</text>`;
+  const shapes = {
+    habit: [70, 105, 140, 175, 210, 245, 280].map(x => dot(x)).join(''),
+    now: bar(140, 180),
+    pp: dot(70) + arrow(70, 160),
+    ppc: bar(70, 162),
+    pastpoint: dot(85),
+    pastspan: bar(50, 120) + mark(85, 'o an'),
+    pastperf: dot(45, 'var(--ok)') + dot(110) + arrow(45, 110),
+    pastperfc: bar(30, 110) + mark(110, 'o an'),
+    futpoint: dot(240),
+    going: arrow(160, 240) + dot(240),
+    futspan: bar(205, 275) + mark(240, 'o an'),
+    futperf: dot(215) + mark(270, 'o an'),
+    futperfc: bar(195, 270) + mark(270, 'o an')
+  };
+  return `<svg class="tl" viewBox="0 0 320 72" role="img" aria-label="Zaman çizgisi: ${TL_TEXT[kind]}">
+    <line x1="10" y1="36" x2="310" y2="36" stroke="var(--rule)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="160" y1="20" x2="160" y2="52" stroke="var(--soft)" stroke-width="2"/>
+    <text x="12" y="68" class="tl-l">geçmiş</text><text x="160" y="68" text-anchor="middle" class="tl-l">şimdi</text><text x="308" y="68" text-anchor="end" class="tl-l">gelecek</text>
+    ${shapes[kind] || ''}</svg>`;
+}
+
+const ROWS = [['past', 'Geçmiş'], ['present', 'Şimdi'], ['future', 'Gelecek']];
+const COLS = [['simple', 'Simple', 'olay, alışkanlık'], ['cont', 'Continuous', 'süren eylem'], ['perf', 'Perfect', 'öncesi, tamamlanmış'], ['pcont', 'Perfect Continuous', 'bir süredir süren']];
+const WORK = VERBS.find(x => x.v === 'work');
+function tenseSection(t) {
+  const people = [['I', 'I'], ['you', 'you'], ['he', 'he / she / it'], ['we', 'we'], ['they', 'they']];
+  const ex = ([en, tr]) => `<div class="ex-row row between"><div><div class="en">${esc(en)}</div><div class="mut">${esc(tr)}</div></div>${speakBtn(en)}</div>`;
+  const rel = (t.rel || []).map(findTopic).filter(Boolean);
+  return `<section class="tense" id="${t.id}">
+    <div class="tense-head"><div><h2 class="en">${esc(t.name)}</h2><p class="mut">${esc(t.tr)}</p></div><span class="tag lv">${t.level}</span></div>
+    <div class="card lesson">
+      ${timeline(t.tl)}
+      <p>${t.intro}</p>
+      <h3>Yapı</h3>
+      <table class="g form-t"><tbody>${t.form.map(([k, f, e]) => `<tr><th>${k}</th><td>${f}${e ? `<div class="en f-ex">${esc(e)}</div>` : ''}</td></tr>`).join('')}</tbody></table>
+      <details class="persons"><summary>Bütün kişilerle çekim (work)</summary>
+        <div class="scroll-x"><table class="g"><thead><tr><th>Kişi</th><th>Olumlu</th><th>Olumsuz</th><th>Soru</th></tr></thead><tbody>
+        ${people.map(([p, l]) => `<tr><th>${l}</th>${['pos', 'neg', 'q'].map(m => `<td class="en">${esc(conjugate(WORK, p, t.key, m))}</td>`).join('')}</tr>`).join('')}
+        </tbody></table></div></details>
+      ${t.spelling ? `<h3>Yazım kuralları</h3>${t.spelling}` : ''}
+    </div>
+    <div class="sheet uses"><h3 class="sheet-title">Ne zaman kullanılır?</h3>
+      ${t.uses.map(([h, d, ...exs], i) => `<div class="use"><h4><span class="tnum">${i + 1}</span>${esc(h)}</h4><p class="mut">${esc(d)}</p>${exs.map(ex).join('')}</div>`).join('')}
+    </div>
+    <div class="card lesson"><h3>Türkçeyle farkı</h3>${t.turkish}${t.note || ''}
+      <h3>İpucu kelimeleri</h3><p class="signals">${t.signals.split(', ').map(s => `<span class="chip en">${esc(s)}</span>`).join('')}</p>
+      <h3>Sık yapılan hatalar</h3>
+      <ul class="mist">${t.mistakes.map(([w, r, n]) => `<li><div><s class="en">${esc(w)}</s></div><div class="right-f en">${esc(r)}</div><div class="mut">${esc(n)}</div></li>`).join('')}</ul>
+    </div>
+    <div class="card quiz" data-kind="grammar" data-id="${t.id}"><h3>Test: ${t.q.length} soru</h3>${t.q.map((q, i) => question(q, t.id + '#' + i, i + 1)).join('')}<div class="score"></div></div>
+    <p class="tense-links">${rel.map(r => `<a href="#gramer/${r.id}">${esc(r.level === 'C1' ? 'İleri (C1)' : r.level)} konusu: ${esc(r.title)}</a>`).join('')}<a href="https://www.englishpage.com/verbpage/${t.ep}.html" target="_blank" rel="noopener">EnglishPage: ${esc(t.name)}</a><button class="link" data-act="jump" data-to="z-map">Zaman tablosuna dön</button></p>
+  </section>`;
+}
+function pageTenses(tabs) {
+  const cell = (r, c) => { const t = DATA.tenses.find(x => x.row === r && x.col === c); return t ? `<button class="zcell${t.start ? ' start' : ''}" data-act="jump" data-to="${t.id}"><b class="en">${esc(t.name)}</b><span>${esc(t.tr)}</span><span class="en z-ex">${esc(conjugate(WORK, 'I', t.key, 'pos'))}</span>${S.scores[t.id] != null ? `<span class="z-sc">${S.scores[t.id]}/${t.q.length}</span>` : ''}</button>` : ''; };
+  const going = tenseByKey('going');
+  const vOpt = VERBS.map((x, i) => `<option value="${i}"${x.v === 'go' ? ' selected' : ''}>${esc(x.v)} (${esc(x.tr)})</option>`).join('');
+  const irregular = VERBS.filter(x => !/ed$/.test(x.v2));
+  view().innerHTML = `<h1>Gramer</h1>${tabs('z')}
+    <div class="card lesson z-intro" id="z-map">
+      <p>İngilizcede her zaman iki sorunun cevabıdır: <b>ne zaman?</b> (geçmiş, şimdi, gelecek) ve <b>nasıl?</b> Olay tek seferlik ya da alışkanlık mı (<b>Simple</b>), o anda sürüyor mu (<b>Continuous</b>), bir andan önce tamamlanmış mı (<b>Perfect</b>), yoksa bir ana kadar bir süredir mi sürüyor (<b>Perfect Continuous</b>)? 3 × 4 = 12 zaman bu ikisinin birleşimidir.</p>
+      <p>Bir zamana dokun: yapısı, ne zaman kullanıldığı, Türkçeden farkı, sık yapılan hatalar ve testi açılır. Örnekler hep <i>work</i> (çalışmak) fiiliyle.</p>
+      <div class="zmap" role="group" aria-label="Zaman tablosu">
+        <span></span>${COLS.map(([, n, d]) => `<span class="zh"><b>${n}</b><small>${d}</small></span>`).join('')}
+        ${ROWS.map(([r, n]) => `<span class="zr">${n}</span>${COLS.map(([c]) => cell(r, c)).join('')}`).join('')}
+      </div>
+      <div class="zgoing">${going ? `<span class="zr">Gelecek planı</span>${cell('future', 'going')}` : ''}</div>
+      <p class="mut z-start"><span class="dotk"></span>Yeni başlıyorsan önce işaretli 6 zamanı öğren: Present Simple, Present Continuous, Past Simple, Present Perfect, will ve going to. Günlük konuşmanın çoğu bunlarla yapılır.</p>
+    </div>
+    ${DATA.tenses.map(tenseSection).join('')}
+    <section class="tense" id="z-cmp"><div class="tense-head"><div><h2>Karışan zamanlar</h2><p class="mut">En sık karıştırılan ikililer ve aralarındaki fark.</p></div></div>
+      ${DATA.tenseCompare.map(c => `<div class="card cmp"><h3>${esc(c.title)}</h3><div class="cmp-cols">${c.cols.map(([n, d, [en, tr]]) => `<div><b class="en">${esc(n)}</b><p class="mut">${esc(d)}</p><div class="row between"><div><div class="en">${esc(en)}</div><div class="mut">${esc(tr)}</div></div>${speakBtn(en)}</div></div>`).join('')}</div>
+        <p class="tip">${c.tip}</p>
+        <div class="quiz" data-kind="grammar" data-id="${c.id}">${c.q.map((q, i) => question(q, c.id + '#' + i, i + 1)).join('')}<div class="score"></div></div></div>`).join('')}
+    </section>
+    <section class="tense" id="z-conj"><div class="tense-head"><div><h2>Fiil çekimi</h2><p class="mut">Bir fiil ve kişi seç; 13 biçimin hepsini gör ve dinle.</p></div></div>
+      <div class="card conj">
+        <div class="conj-ctl">
+          <label>Fiil<select id="conjVerb">${vOpt}</select></label>
+          <label>Kişi<select id="conjPerson">${PERSONS.map(([p, l]) => `<option value="${p}"${p === 'she' ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+          <label>Biçim<select id="conjMode"><option value="pos">Olumlu</option><option value="neg">Olumsuz</option><option value="q">Soru</option></select></label>
+        </div>
+        <div id="conjOut"></div>
+      </div>
+      <div class="card"><h3>Düzensiz fiiller (${irregular.length})</h3><p class="mut">Geçmiş (V2) ve 3. hâli (V3) -ed ile yapılmayan fiiller. Ezberlemenin en iyi yolu yüksek sesle üçünü birden söylemek: <i>go, went, gone</i>.</p>
+        <input type="search" id="vsearch" placeholder="Fiil ara: go, went, gitmek..." aria-label="Düzensiz fiil ara">
+        <div class="scroll-x"><table class="g irr"><thead><tr><th>Yalın (V1)</th><th>Geçmiş (V2)</th><th>3. hâl (V3)</th><th>Türkçe</th></tr></thead><tbody>
+        ${irregular.map(x => `<tr data-s="${esc((x.v + ' ' + x.v2 + ' ' + x.v3 + ' ' + x.tr).toLocaleLowerCase('tr'))}"><td class="en"><b>${esc(x.v)}</b></td><td class="en">${esc(x.v2)}</td><td class="en">${esc(x.v3)}</td><td>${esc(x.tr)}</td></tr>`).join('')}
+        </tbody></table></div><p class="empty" id="vnone" hidden>Bu listede yok. Düzenli fiiller -ed alır: worked, played.</p></div>
+      <section class="card res"><h2>Daha fazla çalış</h2><ul class="res-links"><li><a href="https://www.englishpage.com/verbpage/verbtenseintro.html" target="_blank" rel="noopener">EnglishPage: bütün zamanlar, anlatım ve alıştırmalar (Verb Tenses)</a></li><li><a href="https://learnenglish.britishcouncil.org/grammar/english-grammar-reference" target="_blank" rel="noopener">British Council: gramer başvuru kitabı</a></li></ul></section>
+    </section>`;
+  fillConj();
+}
+function fillConj() {
+  const out = $('#conjOut'); if (!out) return;
+  const vb = VERBS[+$('#conjVerb').value], p = $('#conjPerson').value, m = $('#conjMode').value;
+  const order = ['ps', 'pc', 'pp', 'ppc', 'past', 'pastc', 'pastp', 'pastpc', 'will', 'going', 'fc', 'fp', 'fpc'];
+  out.innerHTML = `<table class="g conj-t"><tbody>${order.map(k => { const t = tenseByKey(k), s = conjugate(vb, p, k, m); return `<tr data-k="${k}"><th><button class="link" data-act="jump" data-to="${t.id}">${esc(t.name)}</button><div class="mut">${esc(t.tr)}</div></th><td class="en">${esc(s)}</td><td>${speakBtn(s)}</td></tr>`; }).join('')}</tbody></table>`;
+}
+function filterVerbs(q) {
+  q = q.trim().toLocaleLowerCase('tr'); let n = 0;
+  document.querySelectorAll('.irr tbody tr').forEach(r => { const on = !q || r.dataset.s.includes(q); r.hidden = !on; n += on; });
+  $('#vnone').hidden = n > 0;
 }
 
 /* ---------- Kişiler ve profil sayfası ---------- */
@@ -5957,6 +6658,7 @@ function progressSection() {
     <h3>Gramer ve okuma</h3>
     <ul class="facts">
       <li><b>${gDone.length} / ${gTopics.length}</b> gramer konusunun testini çözdün${gDone.length ? `, ortalama <b>%${avgOf(gDone.map(t => S.scores[t.id] / t.q.length * 100))}</b>` : ''}.</li>
+      <li><b>${DATA.tenses.filter(t => S.scores[t.id] != null).length} / ${DATA.tenses.length}</b> zamanın testini çözdün (Gramer, Zamanlar sekmesi).</li>
       <li>Hatalarım listesinde <b>${Object.keys(S.mistakes).length}</b> soru var.${Object.keys(S.mistakes).length ? ' <a href="#gramer/hatalar">Tekrar çöz</a>' : ''}</li>
       <li><b>${tKeys.length}</b> metnin sorularını çözdün${tKeys.length ? `, ortalama <b>%${avgOf(tKeys.map(k => S.scores[k] / 3 * 100))}</b>` : ''}.</li>
     </ul>
@@ -6098,10 +6800,11 @@ const ACTIONS = {
     S.level = b.dataset.level; save();
     search = ''; openWrite.clear(); current = null;
     const { page, sub } = route();
-    const keep = (page === 'kelime' && sub) || (page === 'gramer' && sub === 'hatalar') || page === 'muhendislik';
+    const keep = (page === 'kelime' && sub) || (page === 'gramer' && (sub === 'hatalar' || sub === 'zamanlar')) || page === 'muhendislik';
     go('#' + page + (keep ? '/' + sub : ''));
   },
   nav: b => go(b.dataset.to),
+  jump: b => { const el = document.getElementById(b.dataset.to); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.querySelector('h2, h3')?.focus?.(); } },
   kind: b => {
     S.kind = b.dataset.kind; save();
     search = ''; openWrite.clear(); current = null; deck = 'level';
@@ -6263,9 +6966,11 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'restoreIn' && e.target.files[0]) { readBackup(e.target.files[0]); e.target.value = ''; }
+  if (/^conj(Verb|Person|Mode)$/.test(e.target.id)) fillConj();
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'search') { search = e.target.value; fillList(); }
+  if (e.target.id === 'vsearch') filterVerbs(e.target.value);
 });
 // Tema: seçilmediyse cihazın ayarına uyar; düğme açık ve koyu arasında geçer, seçim kaydedilir.
 const THEME_KEY = 'ingilizce-tema', darkMQ = matchMedia('(prefers-color-scheme: dark)');
