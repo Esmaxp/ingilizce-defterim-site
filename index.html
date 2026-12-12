@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>İngilizce Defterim</title>
+<meta name="description" content="A1–B2 ve mühendislik İngilizcesi: kelime, okuma, dinleme, gramer.">
+<meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1626" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="pwa/manifest.webmanifest">
+<link rel="icon" type="image/png" href="pwa/icon-192.png">
+<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Defterim">
 <script>try{var t=localStorage.getItem('ingilizce-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* Çalışma defteri: mavi-beyaz kâğıt, lacivert mürekkep, fosforlu kalem.
@@ -4717,7 +4726,7 @@ function pageProfile() {
 }
 /* Profil sayfasının bölümleri sırayla: her biri HTML döndürür. */
 const PROFILE_SECTIONS = [];
-function profileExtras() { $('#profBody').innerHTML = PROFILE_SECTIONS.map(f => f()).join(''); }
+function profileExtras() { const b = $('#profBody'); if (b) b.innerHTML = PROFILE_SECTIONS.map(f => f()).join(''); }
 
 /* ---------- Yedekleme ----------
    İlerleme bir JSON dosyasına indirilir; başka cihazda ya da ana ekran uygulamasında geri yüklenir. */
@@ -4761,9 +4770,20 @@ function backupSection() {
   </section>`;
 }
 PROFILE_SECTIONS.push(backupSection);
+function appSection() {
+  if (STANDALONE) return `<section class="card"><h2>Uygulama</h2><p class="mut">Şu an uygulama olarak açıksın. İnternet yokken de çalışır; yalnızca konuşma tanıma için internet gerekir.</p></section>`;
+  return `<section class="card install"><h2>Telefona uygulama olarak kur</h2>
+    <p class="mut">Ana ekrana eklersen site kendi simgesiyle, tam ekran açılır ve internet yokken de çalışır.</p>
+    ${installPrompt ? '<button class="primary" data-act="install">Uygulamayı kur</button>' : IOS
+      ? `<ol class="steps"><li>Safari'de alttaki <b>Paylaş</b> düğmesine dokun (yukarı oklu kare).</li><li><b>Ana Ekrana Ekle</b>'yi seç, sonra <b>Ekle</b>'ye dokun.</li></ol>`
+      : `<ol class="steps"><li>Tarayıcı menüsünü aç (⋮).</li><li><b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>'yi seç.</li></ol>`}
+    ${IOS ? '<p class="mut">iPhone, uygulamanın ilerlemesini Safari\'dekinden ayrı tutar. Kurduktan sonra ilerlemeni yukarıdaki yedekle taşı.</p>' : ''}</section>`;
+}
+PROFILE_SECTIONS.push(appSection);
 /* Ana ekrana eklenmiş uygulama Safari'den ayrı depolama kullanır: boşsa yedekten getirmeyi hatırlat. */
 const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const APP_HINT_KEY = 'ingilizce-uygulama-ipucu';
+let installPrompt = null; // Chrome/Android'in kurulum isteği (beforeinstallprompt)
 function appHint() {
   let seen = true;
   try { seen = !!localStorage.getItem(APP_HINT_KEY); } catch (e) {}
@@ -4862,6 +4882,7 @@ const ACTIONS = {
   drillNext: () => { drill.i++; tabTest(); },
   usePerson: b => setPerson(b.dataset.id),
   backup: () => exportBackup(),
+  install: async () => { if (!installPrompt) return; installPrompt.prompt(); await installPrompt.userChoice.catch(() => {}); installPrompt = null; profileExtras(); },
   restoreCancel: () => { pendingRestore = null; profileExtras(); },
   restoreReplace: () => {
     const r = pendingRestore;
@@ -4939,6 +4960,8 @@ function showTheme() {
   document.documentElement.toggleAttribute('data-dark', dark);
   b.setAttribute('aria-label', dark ? 'Açık temaya geç' : 'Koyu temaya geç');
   b.title = b.getAttribute('aria-label');
+  // Telefonun durum çubuğu rengi seçilen temaya uysun.
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.content = dark ? '#0F1626' : '#F4F7FB'; });
 }
 $('#theme').addEventListener('click', () => {
   const t = isDark() ? 'light' : 'dark';
@@ -4952,6 +4975,12 @@ window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); }
 window.addEventListener('resize', hidePop);
 window.addEventListener('pagehide', stopSpeech);
 render();
+/* Uygulama olarak kurulabilme ve çevrimdışı açılma (yalnızca http/https üzerinden). */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (route().page === 'profil') profileExtras(); });
+addEventListener('appinstalled', () => { installPrompt = null; toast('Uygulama kuruldu.'); });
 if (!canSave) toast('Tarayıcı depolamaya izin vermiyor; ilerleme kaydedilmeyecek.');
 </script>
 </body>
