@@ -608,6 +608,18 @@ button.link.danger{color:var(--red)}
 .g-note{border-left:4px solid var(--hl)}
 .z-link{width:100%;text-align:left;font:inherit;cursor:pointer;align-items:flex-start;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;border-left:4px solid var(--pen)}
 .z-link b{color:var(--pen)}
+/* Bugünün 5 kelimesi */
+.daily h2{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.daily-head{flex-wrap:wrap;gap:4px 12px}
+.daily-list{list-style:none;margin:8px 0 12px;padding:0}
+.daily-list li{padding:7px 0;border-top:1px solid var(--rule);align-items:flex-start}
+.daily-list li:first-child{border-top:0}
+.daily-ex{font-size:.88rem;margin-top:2px}
+.daily-acts{flex-wrap:wrap;gap:8px}
+.daily-show{margin:0 0 12px}
+.widget-code{margin-top:12px}
+.widget-code textarea{width:100%;margin-top:8px;font:12px/1.45 ui-monospace,Consolas,monospace}
+.daily .word{font-size:1.12rem}.daily .meaning{font-size:.95rem;margin:0}.daily .type{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -6756,6 +6768,22 @@ DATA.texts.WEB = [
 
 DATA.dict.WEB = `part=bölüm, parça|internet=internet|contains=içerir|websites=web siteleri|webpages=web sayfaları|invented=icat edildi|tim=Tim (erkek adı)|berners-lee=Berners-Lee (Web'in mucidi)|cern=CERN (araştırma merkezi)|geneva=Cenevre|switzerland=İsviçre|website=web sitesi|group=grup|pages=sayfalar|linked=bağlanmış|hypertext=hipermetin|written=yazılmış|html=HTML (işaretleme dili)|software=yazılım|see=görmek|browser=tarayıcı|access=erişmek|needs=ihtiyaç duyar|connection=bağlantı|wanted=istedi|help=yardım etmek|scientists=bilim insanları|share=paylaşmak|documents=belgeler|information=bilgi|easily=kolayca|suggested=önerdi|system=sistem|using=kullanan|people=insanlar|click=tıklamak|move=geçmek, gitmek|became=oldu|available=erişilebilir, açık|researchers=araştırmacılar|outside=dışında|consortium=konsorsiyum|mit=MIT (üniversite)|create=oluşturmak|standards=standartlar|open=açık; açmak|accessible=erişilebilir|everyone=herkes|someone=biri|opens=açar|sends=gönderir|request=istek|server=sunucu|asking=istemek|page=sayfa|content=içerik|usually=genellikle|describes=tanımlar|structure=yapı|connected=bağlı|hyperlinks=köprü bağlantılar|clicking=tıklamak|tells=söyler|modern=modern|dynamic=dinamik|update=güncellemek|needing=ihtiyaç duymak|reload=yeniden yüklemek|everything=her şey|development=geliştirme|process=süreç|designing=tasarlamak|developing=geliştirmek|maintaining=bakımını yapmak|front-end=ön yüz|act=iş, eylem|user=kullanıcı|interface=arayüz|client-side=istemci tarafı|code=kod|back-end=arka uç|focuses=odaklanır|infrastructure=altyapı|mainly=özellikle, başlıca|server-side=sunucu tarafı|released=yayımlandı|publicly=herkese açık olarak|evolved=gelişti|greatly=büyük ölçüde|changing=değişmek|collection=topluluk, koleksiyon|static=statik|complex=karmaşık|projects=projeler|frameworks=çatılar (framework)|servers=sunucular|databases=veritabanları|includes=içerir|individual=ayrı, bireysel|tasks=görevler|including=dahil|networking=ağ işleri|coding=kodlama|developers=geliştiriciler|turning=dönüştürmek|designs=tasarımlar|css=CSS (stil dili)|javascript=JavaScript (programlama dili)|consistently=tutarlı biçimde|browsers=tarayıcılar|devices=cihazlar|known=bilinen|apis=API'ler|database=veritabanı|management=yönetim|security=güvenlik|choose=seçmek|full-stack=tam yığın|years=yıllar|simply=yalnızca|files=dosyalar|limited=sınırlı|interactivity=etkileşim|introduction=ortaya çıkış|contain=içermek|logic=mantık|allowing=sağlayarak|greater=daha fazla|control=kontrol|styling=biçimlendirme|term=terim|coined=ortaya atıldı|darcy=Darcy (kadın adı)|dinucci=DiNucci (soyadı)|another=bir başka|shift=değişim|iphone=iPhone (akıllı telefon)|resulted=sonuçlandı|responsive=duyarlı|allows=sağlar|single=tek|appear=görünmek|different=farklı|device=cihaz|began=başladı|emerge=ortaya çıkmak|creating=yaratarak|ways=yollar|manipulate=değiştirmek, işlemek|wide=geniş|world=dünya`;
 
+/* Bugünün 5 kelimesi: seviyenin listesi seviye adına bağlı sabit bir karıştırmayla dizilir, her gün sıradaki 5 kelime alınır.
+   İlerlemeye bakmaz; böylece site, Android bildirimi ve iPhone widget'ı aynı gün aynı kelimeleri gösterir.
+   build.js bu dosyayı sayfaya ve service worker'a koyar; widget betiği işlevin metnini kendine kopyalar. */
+function pick5(list, level, date) {
+  let h = 2166136261;
+  for (let i = 0; i < level.length; i++) { h ^= level.charCodeAt(i); h = Math.imul(h, 16777619); }
+  let s = h >>> 0;
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const idx = list.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const x = idx[i]; idx[i] = idx[j]; idx[j] = x; }
+  const n = Math.round((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(2026, 0, 1)) / 864e5);
+  const out = [], len = list.length;
+  for (let k = 0; k < Math.min(5, len); k++) out.push(list[idx[(((n * 5 + k) % len) + len) % len]]);
+  return out;
+}
+
 'use strict';
 const LEVELS = ['A1','A2','B1','B2'];
 /* Mühendislik konuları, seviyeler gibi kendi kelime, metin ve sözlüğüne sahip. */
@@ -7004,6 +7032,7 @@ function render() {
   showMe(page === 'profil');
   if (needChooser()) pageChooser();
   else ({ kelime: pageWords, okuma: pageReading, dinleme: pageListening, gramer: pageGrammar, muhendislik: pageEng, profil: pageProfile })[page](sub);
+  syncDaily();
   const v = view(); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
 }
 
@@ -7047,7 +7076,7 @@ function wordCard(w, extra = '') {
   </article>`;
 }
 function tabList() {
-  $('#body').innerHTML = `<input type="search" id="search" class="search" placeholder="${isK(grp()) ? 'Kalıp' : 'Kelime'} ara (İngilizce veya Türkçe)" aria-label="${isK(grp()) ? 'Kalıp' : 'Kelime'} ara" value="${esc(search)}"><p class="mut" id="count"></p><div id="words"></div>`;
+  $('#body').innerHTML = dailyCard() + `<input type="search" id="search" class="search" placeholder="${isK(grp()) ? 'Kalıp' : 'Kelime'} ara (İngilizce veya Türkçe)" aria-label="${isK(grp()) ? 'Kalıp' : 'Kelime'} ara" value="${esc(search)}"><p class="mut" id="count"></p><div id="words"></div>`;
   fillList();
 }
 function fillList() {
@@ -7071,9 +7100,91 @@ function tabSentences() {
     : `<p class="empty">${S.level} seviyesinde henüz cümlen yok. Kelime listesinde “Cümle yaz”a dokun.</p>`;
 }
 
+/* ---------- Bugünün 5 kelimesi ----------
+   Seçili seviyeden her gün sıradaki 5 kelime (pick5). Android bildirimi ve iPhone widget'ı aynı kelimeleri gösterir. */
+const dailyItems = () => pick5(WORDS[S.level], S.level, new Date());
+function dailyCard() {
+  if (S.dailyHide === today()) return '<p class="daily-show"><button class="link" data-act="dailyShow">Bugünün 5 kelimesini göster</button></p>';
+  return `<section class="card daily" aria-labelledby="dailyH">
+    <div class="row between daily-head"><h2 id="dailyH">Bugünün 5 kelimesi <span class="type">${S.level}</span></h2><button class="link" data-act="dailyHide">Bugünlük gizle</button></div>
+    <ol class="daily-list">${dailyItems().map(w => {
+      const a = antOf(w), known = S.cards[w.id] && S.cards[w.id].box > 0;
+      return `<li class="row between"><div><div class="row"><span class="word">${esc(w.en)}</span><span class="type">${esc(w.type)}</span>${known ? '<span class="tag known">biliyorum</span>' : ''}</div>
+        <div class="meaning">${esc(w.tr)}${a ? ` <span class="mut">(zıt anlamlısı <b class="en">${esc(a.en)}</b>)</span>` : ''}</div>
+        ${w.exs[0] ? `<div class="mut daily-ex">${esc(w.exs[0][0])}</div>` : ''}</div>${speakBtn(w.en, 'Kelimeyi oku')}</li>`;
+    }).join('')}</ol>
+    <div class="row daily-acts"><button class="small primary" data-act="dailyCards">Kartlarda çalış</button><button class="small" data-act="dailyListen">${ICON.speak}Hepsini dinle</button><button class="link" data-act="dailyPhone">Telefon ekranında göster</button></div>
+  </section>`;
+}
+/* Android bildirimi için seçili seviye, service worker'ın okuyacağı önbelleğe yazılır. */
+const PSYNC = 'serviceWorker' in navigator && 'PeriodicSyncManager' in window && 'Notification' in window && /^https?:$/.test(location.protocol);
+let dailySynced = '', noteOn = false;
+function syncDaily(force) {
+  if (!PSYNC || !PEOPLE.active || (!force && dailySynced === S.level)) return Promise.resolve();
+  dailySynced = S.level;
+  return caches.open('gunluk-ayar').then(c => c.put('./ayar', new Response(JSON.stringify({ level: S.level })))).catch(() => {});
+}
+/* iPhone widget'ı (Scriptable): siteden gunluk.json'u alır, aynı pick5 ile bugünün kelimelerini gösterir. */
+const SITE_URL = 'https://esmaxp.github.io/ingilizce-defterim-site/';
+function widgetScript(level) {
+  return `// İngilizce Defterim: bugünün 5 kelimesi (Scriptable widget'ı)
+// Seviyeyi değiştirmek için widget'ı düzenle, Parameter alanına A1, A2, B1 ya da B2 yaz.
+const SITE = '${SITE_URL}';
+const p = String(args.widgetParameter || '').trim().toUpperCase();
+const LEVEL = ['A1', 'A2', 'B1', 'B2'].includes(p) ? p : '${level}';
+${pick5}
+async function load() {
+  const fm = FileManager.local(), file = fm.joinPath(fm.documentsDirectory(), 'defterim-gunluk.json');
+  try {
+    const r = new Request(SITE + 'gunluk.json'); r.timeoutInterval = 15;
+    const data = await r.loadJSON();
+    if (data && data.levels) { fm.writeString(file, JSON.stringify(data)); return data; }
+  } catch (e) {}
+  return fm.fileExists(file) ? JSON.parse(fm.readString(file)) : null;
+}
+const data = await load();
+const list = (data && data.levels[LEVEL]) || [];
+const words = list.length ? pick5(list, LEVEL, new Date()) : [];
+const fam = config.widgetFamily || 'medium';
+const hour = new Date().getHours();
+const at = k => words[(hour + k) % words.length];
+const ink = Color.dynamic(new Color('#17202E'), new Color('#E8EDF5'));
+const soft = Color.dynamic(new Color('#5B6577'), new Color('#A3AEC2'));
+const blue = Color.dynamic(new Color('#2F4FC9'), new Color('#9DB2FF'));
+const w = new ListWidget();
+w.url = SITE + '#kelime';
+const next = new Date(); next.setHours(next.getHours() + 1, 0, 5, 0); w.refreshAfterDate = next;
+if (!words.length) {
+  const t = w.addText('İnternete bağlanınca bugünün kelimeleri gelecek.'); t.font = Font.systemFont(12);
+} else if (fam === 'accessoryInline') {
+  w.addText(at(0)[0] + ' – ' + at(0)[1]);
+} else if (fam === 'accessoryCircular') {
+  w.addSpacer(); const t = w.addText(at(0)[0]); t.font = Font.boldSystemFont(12); t.minimumScaleFactor = 0.5; t.centerAlignText(); w.addSpacer();
+} else if (fam === 'accessoryRectangular') {
+  for (let k = 0; k < 3; k++) { const t = w.addText(at(k)[0] + ' – ' + at(k)[1]); t.font = k ? Font.systemFont(13) : Font.boldSystemFont(13); t.lineLimit = 1; t.minimumScaleFactor = 0.7; }
+} else {
+  const small = fam === 'small', large = fam === 'large' || fam === 'extraLarge';
+  w.backgroundColor = Color.dynamic(new Color('#FFFFFF'), new Color('#172033'));
+  w.setPadding(12, 16, 12, 16);
+  const h = w.addText(small ? 'Bugün, ' + LEVEL : 'Bugünün 5 kelimesi, ' + LEVEL); h.font = Font.semiboldSystemFont(12); h.textColor = blue;
+  w.addSpacer(6);
+  for (const x of words) {
+    const row = w.addStack(); row.centerAlignContent();
+    const en = row.addText(x[0]); en.font = Font.semiboldSystemFont(small ? 13 : 14); en.textColor = ink; en.lineLimit = 1; en.minimumScaleFactor = 0.7;
+    if (!small) { row.addSpacer(8); const tr = row.addText(x[1]); tr.font = Font.systemFont(12); tr.textColor = soft; tr.lineLimit = 1; tr.minimumScaleFactor = 0.7; }
+    row.addSpacer();
+    if (large && x[3]) { const ex = w.addText(x[3]); ex.font = Font.italicSystemFont(12); ex.textColor = soft; ex.lineLimit = 1; }
+    w.addSpacer(large ? 8 : 2);
+  }
+}
+if (config.runsInWidget || config.runsInAccessoryWidget) Script.setWidget(w); else await w.presentMedium();
+Script.complete();
+`;
+}
+
 /* Kart sıralaması: bilinen kart giderek uzayan aralıkla, bilinmeyen 3 kart sonra geri gelir. */
 const GAPS = [0, 12, 30, 70, 160, 400];
-const deckItems = () => deck === 'my' ? myItems() : WORDS[grp()];
+const deckItems = () => deck === 'my' ? myItems() : deck === 'daily' ? dailyItems() : WORDS[grp()];
 function pickCard() {
   const items = deckItems();
   if (!items.length) return null;
@@ -7134,7 +7245,7 @@ function tabCards() {
   const known = items.filter(w => S.cards[w.id] && S.cards[w.id].box > 0).length;
   const hard = items.filter(w => S.cards[w.id] && S.cards[w.id].box === 0).length;
   const fresh = items.length - known - hard, pct = n => items.length ? (n / items.length * 100) + '%' : '0%';
-  const head = todayBar() + `<div class="row deck-row">${[['level', isK(grp()) ? grpName(grp()) : grpName(grp()) + ' kelimeleri'], ['my', 'Listem']].map(([k, n]) => `<button class="small ${deck === k ? 'primary' : ''}" data-act="deck" data-deck="${k}" aria-pressed="${deck === k}">${n}</button>`).join('')}</div>
+  const head = todayBar() + `<div class="row deck-row">${[['level', isK(grp()) ? grpName(grp()) : grpName(grp()) + ' kelimeleri'], ['daily', 'Bugünün 5'], ['my', 'Listem']].map(([k, n]) => `<button class="small ${deck === k ? 'primary' : ''}" data-act="deck" data-deck="${k}" aria-pressed="${deck === k}">${n}</button>`).join('')}</div>
     <div class="dir" role="group" aria-label="Kart yönü"><span>Kartın ön yüzü</span>${[['en', 'İngilizce'], ['tr', 'Türkçe']].map(([k, n]) => `<button class="${S.dir === k ? 'on' : ''}" data-act="dir" data-dir="${k}" aria-pressed="${S.dir === k}">${n}</button>`).join('')}</div>
     ${S.dir === 'tr' ? '<p class="mut dir-hint">Türkçesini gör, İngilizcesini aklında söyle ya da yaz, sonra kartı çevir.</p>' : ''}`;
   if (!current) { $('#body').innerHTML = head + '<p class="empty">Listen boş. Önce okuma sayfasından kelime ekle.</p>'; return; }
@@ -8070,6 +8181,27 @@ function appSection() {
     ${IOS ? '<p class="mut">iPhone, uygulamanın ilerlemesini Safari\'dekinden ayrı tutar. Kurduktan sonra ilerlemeni yukarıdaki yedekle taşı.</p>' : ''}</section>`;
 }
 PROFILE_SECTIONS.push(appSection);
+/* Telefon ekranında bugünün kelimeleri: iPhone'da Scriptable widget'ı, Android'de günlük bildirim. */
+function dailySection() {
+  const head = '<section class="card" id="gunluk"><h2>Telefon ekranında bugünün 5 kelimesi</h2>';
+  if (IOS) return head + `<p class="mut">Ana ekranda ve kilit ekranında her gün 5 yeni ${S.level} kelimesi gösteren bir widget. Bunun için ücretsiz Scriptable uygulaması bir kez kurulur.</p>
+    <ol class="steps"><li>App Store'dan <b>Scriptable</b> uygulamasını indir.</li>
+      <li>Aşağıdaki <b>Betiği kopyala</b>'ya dokun.</li>
+      <li>Scriptable'ı aç, sağ üstteki <b>+</b>'ya dokun ve metni yapıştır. Üstteki adına dokunup <b>Defterim</b> yaz, <b>Bitti</b> de.</li>
+      <li>Ana ekranda boş bir yere basılı tut, sol üstteki <b>+</b>'ya dokun, <b>Scriptable</b>'ı seç ve orta boy widget'ı ekle.</li>
+      <li>Widget'a basılı tut, <b>Widget'ı Düzenle</b> de, <b>Script</b> olarak <b>Defterim</b>'i seç.</li>
+      <li>Kilit ekranı için: kilit ekranına basılı tut, <b>Özelleştir</b>, sonra <b>Kilit Ekranı</b>'nı seç. Saatin altındaki alana dokun, Scriptable'ın dikdörtgen widget'ını ekle, ona dokunup yine <b>Defterim</b>'i seç.</li></ol>
+    <div class="row"><button class="primary" data-act="widgetCopy">Betiği kopyala</button></div>
+    <details class="widget-code"><summary>Betiği göster</summary><textarea readonly id="widgetCode" rows="6" aria-label="Widget betiği">${esc(widgetScript(S.level))}</textarea></details>
+    <p class="mut">Widget kelimeleri her gün siteden alır; internet yokken son aldıklarını gösterir. Kilit ekranındaki widget her saat başı sıradaki kelimelere geçer. Seviyeyi değiştirmek için widget'ı düzenle, <b>Parameter</b> alanına A1, A2, B1 ya da B2 yaz.</p></section>`;
+  if (!PSYNC) return head + '<p class="mut">Bu tarayıcı günlük bildirim gönderemiyor. Android telefonda Chrome ile açıp uygulama olarak kurunca, iPhone\'da ise widget ile çalışır.</p></section>';
+  if (!STANDALONE) return head + '<p class="mut">Önce siteyi yukarıdaki bölümden uygulama olarak kur. Sonra uygulamayı ana ekrandan açıp buradan günlük bildirimi aç. Bildirim kilit ekranında da görünür.</p></section>';
+  return head + (noteOn
+    ? `<p><b>Açık.</b> Her gün bir kez bugünün 5 ${S.level} kelimesi bildirim olarak gelir, kilit ekranında da görünür.</p><div class="row"><button data-act="notifyTest">Şimdi göster</button><button class="link" data-act="notifyOff">Bildirimi kapat</button></div>`
+    : `<p class="mut">Her gün bir kez bugünün 5 ${S.level} kelimesini bildirim olarak gönderir; bildirim kilit ekranında da görünür.</p><button class="primary" data-act="notifyOn">Günlük bildirimi aç</button>`)
+    + '<p class="mut">Bildirimin saatini Android belirler; uygulamayı sık açtıkça daha düzenli gelir. Android\'de web uygulamaları ana ekrana widget koyamaz, bu yüzden bildirim kullanılıyor.</p></section>';
+}
+PROFILE_SECTIONS.push(dailySection);
 /* Ana ekrana eklenmiş uygulama Safari'den ayrı depolama kullanır: boşsa yedekten getirmeyi hatırlat. */
 const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const APP_HINT_KEY = 'ingilizce-uygulama-ipucu';
@@ -8092,6 +8224,31 @@ const ACTIONS = {
     go('#' + page + (keep ? '/' + sub : ''));
   },
   nav: b => go(b.dataset.to),
+  dailyShow: () => { delete S.dailyHide; save(); tabList(); },
+  dailyHide: () => { S.dailyHide = today(); save(); tabList(); },
+  dailyListen: () => speak(dailyItems().map(w => w.en), 0.85),
+  dailyCards: () => { deck = 'daily'; current = null; flipped = false; go('#kelime/kartlar'); },
+  dailyPhone: () => { go('#profil'); setTimeout(() => { const el = document.getElementById('gunluk'); if (el) el.scrollIntoView(); }, 30); },
+  widgetCopy: async () => {
+    try { await navigator.clipboard.writeText(widgetScript(S.level)); toast("Betik kopyalandı. Scriptable'da yapıştır."); }
+    catch (e) { const d = $('.widget-code'); if (d) { d.open = true; const a = $('#widgetCode'); a.focus(); a.select(); } toast('Kopyalanamadı. Açılan metni seçip kopyala.'); }
+  },
+  notifyOn: async () => {
+    try {
+      if (await Notification.requestPermission() !== 'granted') { toast('Bildirim izni verilmedi. Telefon ayarlarından bu uygulamaya bildirim izni ver.'); return; }
+      await syncDaily(true);
+      const reg = await navigator.serviceWorker.ready;
+      await reg.periodicSync.register('gunun-kelimeleri', { minInterval: 12 * 3600e3 });
+      noteOn = true; profileExtras();
+      if (reg.active) reg.active.postMessage('gunluk-goster');
+      toast('Günlük bildirim açıldı.');
+    } catch (e) { toast('Günlük bildirim açılamadı. Uygulamayı ana ekrandaki simgesinden açtığından emin ol.'); }
+  },
+  notifyOff: async () => {
+    try { await (await navigator.serviceWorker.ready).periodicSync.unregister('gunun-kelimeleri'); } catch (e) {}
+    noteOn = false; profileExtras(); toast('Günlük bildirim kapatıldı.');
+  },
+  notifyTest: async () => { await syncDaily(true); const reg = await navigator.serviceWorker.ready; if (reg.active) reg.active.postMessage('gunluk-goster'); },
   zgo: b => { zJump = b.dataset.z; go('#gramer/zamanlar'); },
   antShow: b => { search = b.dataset.en; const box = $('#search'); if (box) { box.value = search; fillList(); scrollTo(0, 0); } else go('#kelime'); },
   jump: b => { const el = document.getElementById(b.dataset.to); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.querySelector('h2, h3')?.focus?.(); } },
@@ -8288,6 +8445,7 @@ render();
 /* Uygulama olarak kurulabilme ve çevrimdışı açılma (yalnızca http/https üzerinden). */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  if (PSYNC) navigator.serviceWorker.ready.then(r => r.periodicSync.getTags()).then(t => { noteOn = t.includes('gunun-kelimeleri'); if (route().page === 'profil') profileExtras(); }).catch(() => {});
 }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (route().page === 'profil') profileExtras(); });
 addEventListener('appinstalled', () => { installPrompt = null; toast('Uygulama kuruldu.'); });
