@@ -555,7 +555,7 @@ button.link.danger{color:var(--red)}
 .persons{margin:12px 0 4px}
 .persons summary{cursor:pointer;color:var(--pen);font-weight:600;padding:6px 0}
 .scroll-x{overflow-x:auto}
-.uses .use{padding:6px 18px 10px 48px;border-bottom:1px solid var(--rule)}
+.uses .use{padding:6px 14px 10px 48px;border-bottom:1px solid var(--rule)}
 .uses .use:last-child{border-bottom:0}
 .uses h4{display:flex;align-items:center;gap:10px;margin:10px 0 2px;font-size:1.02rem}
 .uses .tnum{width:26px;height:26px;font-size:.8rem}
@@ -589,7 +589,6 @@ button.link.danger{color:var(--red)}
   .zmap .zh,.zmap>span:first-child{display:none}
   .zr{grid-column:1/-1;padding:8px 0 0;border-bottom:1px solid var(--rule)}
   .cmp-cols,.conj-ctl{grid-template-columns:1fr}
-  .uses .use{padding-left:18px}
   .tense-head h2{font-size:1.35rem}
 }
 
@@ -598,6 +597,17 @@ button.link.danger{color:var(--red)}
 .ant-l{font-size:.78rem;font-weight:650;color:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:1px 9px}
 .ant .icon{width:34px;height:34px}
 .face.back .ant{justify-content:center}
+
+/* ---------- Derin konu sayfası ---------- */
+.g-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.g-toc .chip{min-height:34px;cursor:pointer;color:var(--pen);font:500 .88rem var(--sans)}
+.g-part{scroll-margin-top:84px}
+.g-part>h2,.g-note>h2{font:650 1.2rem/1.3 var(--serif);margin:0 0 8px}
+.lesson p{max-width:70ch}
+.uses h3{display:flex;align-items:center;gap:10px;margin:10px 0 2px;font:650 1.02rem var(--sans)}
+.g-note{border-left:4px solid var(--hl)}
+.z-link{width:100%;text-align:left;font:inherit;cursor:pointer;align-items:flex-start;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;border-left:4px solid var(--pen)}
+.z-link b{color:var(--pen)}
 </style>
 </head>
 <body>
@@ -2333,6 +2343,796 @@ for (const [lv, ids] of Object.entries(ORDER)) DATA.grammar[lv] = ids.map(id => 
 DATA.grammarCheck.unused = Object.keys(all).filter(id => !used.has(id));
 delete DATA.grammarNew;
 })();
+
+/* Gramer konularının derin anlatımı: A1.
+   Alanlar: what (nedir), form (yapı tablosu), more (ek kural), uses ([başlık, açıklama, [en, tr], [en, tr]]),
+   tr (Türkçeyle farkı), mistakes ([yanlış, doğru, neden]), note (dikkat), z (Zamanlar sekmesindeki bölüm),
+   ex (ek örnekler, mevcut 3'ün sonuna), q (ek sorular, mevcut 5'in sonuna; eski hata kayıtları bozulmasın diye sıra korunur). */
+DATA.gDetail = Object.assign(DATA.gDetail || {}, {
+'a1-subj': {
+  what: "<p>Zamirler, bir ismi tekrar etmemek için onun yerine kullandığımız kısa kelimelerdir. “Ali geldi. <b>O</b> çok yorgun.” cümlesindeki “o” bir zamirdir.</p><p>İngilizcede zamirin biçimi cümledeki <b>görevine</b> göre değişir: işi yapan (özne) mı, işten etkilenen (nesne) mi? Türkçede bunu ekle yaparız (o → onu, ona); İngilizcede kelimenin kendisi değişir: <i>he → him</i>.</p>",
+  uses: [
+    ["Özne: işi yapan", "Fiilden önce gelir. Her cümlede bir özne olmalıdır.", ["She works in a hospital.", "(O) bir hastanede çalışıyor."], ["We are hungry.", "(Biz) açız."]],
+    ["Nesne: fiilden sonra", "İşten etkilenen kişi ya da şey. Türkçedeki -i, -e hâlleri.", ["I love her.", "Onu seviyorum."], ["Can you call me?", "Beni arayabilir misin?"]],
+    ["Nesne: edattan sonra", "with, for, to, about, at gibi edatlardan sonra hep nesne zamiri gelir.", ["This gift is for you.", "Bu hediye senin için."], ["Come with us!", "Bizimle gel!"]],
+    ["Kısa cevaplarda", "Konuşmada tek başına kalan zamir genelde nesne biçimindedir.", ["Who wants tea? — Me!", "Kim çay ister? — Ben!"], ["I'm tired. — Me too.", "Yorgunum. — Ben de."]]],
+  tr: "<p><b>1. Özne düşmez.</b> Türkçede fiil ekinden kişiyi anlarız (geliyor<b>um</b>), bu yüzden “ben”i söylemeyiz. İngilizcede fiil kişiyi göstermez; özne <b>her zaman</b> yazılır: <i><b>I</b> am coming</i>, <i><b>It</b> is raining</i> (yağmur yağıyor; “it” burada boş özne).</p><p><b>2. he / she / it ayrımı.</b> Türkçede tek bir “o” var. İngilizcede erkek için <b>he</b>, kadın için <b>she</b>, eşya, hayvan ve kavramlar için <b>it</b>.</p><p><b>3. “you” hem sen hem siz.</b> Tekil ve çoğul, samimi ve resmî hepsi <b>you</b>'dur.</p>",
+  mistakes: [["Is very cold today.", "It is very cold today.", "Özne boş bırakılamaz; hava, saat ve mesafede it kullanılır."], ["Me and Ali are friends.", "Ali and I are friends.", "Öznede I kullanılır; kibarlık için diğer kişi önce söylenir."], ["She gave the book to I.", "She gave the book to me.", "Edattan sonra nesne zamiri gelir."]],
+  ex: [["It is five o'clock.", "Saat beş."], ["Tell them the truth.", "Onlara doğruyu söyle."], ["We often visit her on Sundays.", "Pazarları onu sık sık ziyaret ederiz."]],
+  q: [["Look at that dog! ___ is so cute.", ["It", "He", "Its"], 0, "Hayvan ve eşya için it."], ["My parents and ___ live in Bursa.", ["I", "me", "my"], 0, "Özne konumunda I."], ["Which sentence is correct?", ["It's raining again.", "Is raining again.", "It raining again."], 0, "Hava durumunda boş özne it gerekir."]] },
+
+'a1-be': {
+  what: "<p><b>to be</b> İngilizcenin en önemli fiilidir. Türkçede “öğrenci<b>yim</b>, yorgun<b>sun</b>, evde<b>dir</b>” diye eklerle söylediğimiz şeyleri İngilizce ayrı bir fiille söyler: <i>I <b>am</b> a student</i>.</p><p>Kim olduğumuzu, nasıl olduğumuzu, nerede olduğumuzu, yaşımızı ve mesleğimizi hep bu fiille anlatırız.</p>",
+  form: [["Olumlu", "I <b>am</b> · he / she / it <b>is</b> · you / we / they <b>are</b>", "I'm tired. She's at work. They're students."], ["Olumsuz", "am not · <b>isn't</b> · <b>aren't</b>", "I'm not ready. He isn't here. We aren't late."], ["Soru", "<b>Am / Is / Are</b> + özne ...?", "Are you OK? Is it far?"], ["Kısa cevap", "Yes, I am. / No, he isn't. (Olumlu kısa cevapta kısaltma yapılmaz: <s>Yes, I'm.</s>)", ""]],
+  uses: [
+    ["Kimlik, meslek, milliyet", "Kim ya da ne olduğumuzu söyleriz.", ["I am a nurse.", "Hemşireyim."], ["They are Turkish.", "Onlar Türk."]],
+    ["Nitelik ve duygular", "Nasıl olduğumuzu ya da hissettiğimizi söyleriz.", ["The soup is hot.", "Çorba sıcak."], ["Are you angry?", "Kızgın mısın?"]],
+    ["Yer", "Nerede olduğumuzu söyleriz.", ["My keys are in my bag.", "Anahtarlarım çantamda."], ["Is Esma at home?", "Esma evde mi?"]],
+    ["Yaş, fiyat, saat, hava", "Türkçede “olmak” demediğimiz ama İngilizcede be kullandığımız durumlar.", ["I am twenty-five years old.", "Yirmi beş yaşındayım."], ["It is cold and windy.", "Hava soğuk ve rüzgârlı."]]],
+  tr: "<p><b>“Yaşındayım” → I am ... years old.</b> Türkçede “yaşım var” der gibi <s>I have 25 years</s> denmez.</p><p><b>“Acıktım, üşüdüm, korktum”</b> Türkçede geçmiş zaman gibi görünür ama şu anki durumdur. İngilizcede be + sıfat: <i>I'm hungry</i>, <i>I'm cold</i>, <i>I'm scared</i>.</p><p>Türkçede “-dir” çoğu zaman söylenmez (“Ali öğretmen”); İngilizcede <b>is</b> asla atlanmaz: <i>Ali <b>is</b> a teacher</i>.</p>",
+  mistakes: [["She very happy.", "She is very happy.", "be fiili atlanamaz."], ["I have 20 years old.", "I am 20 years old.", "Yaş be ile söylenir."], ["Are you student?", "Are you a student?", "Tekil meslek ve kimlikte a/an gerekir."]],
+  ex: [["I'm not hungry, thanks.", "Aç değilim, teşekkürler."], ["Is it far from here? — No, it isn't.", "Buradan uzak mı? — Hayır, değil."], ["We are in the kitchen.", "Mutfaktayız."]],
+  q: [["I ___ cold. Can you close the window?", ["am", "have", "do"], 0, "Üşümek: be + cold."], ["___ your brother at school today?", ["Is", "Are", "Does"], 0, "brother = he → Is."], ["Are you tired? — Yes, I ___.", ["am", "'m", "are"], 0, "Olumlu kısa cevapta kısaltma yapılmaz."]] },
+
+'a1-art': {
+  what: "<p>Türkçede “bir” kelimesi var ama “belirli olanı” gösteren ayrı bir kelime yok; bunu bağlamdan anlarız. İngilizce bunu küçük kelimelerle açıkça söyler: <b>a / an</b> (herhangi bir) ve <b>the</b> (o bildiğimiz).</p><p>Tekil ve sayılabilen bir isim <b>neredeyse hiçbir zaman yalnız kalmaz</b>: önünde a/an, the, my, this gibi bir kelime olur.</p>",
+  uses: [
+    ["a / an: ilk kez söz edilen", "Dinleyen henüz hangisi olduğunu bilmiyor.", ["I saw a cat in the garden.", "Bahçede bir kedi gördüm."], ["She has an idea.", "Bir fikri var."]],
+    ["a / an: meslek ve tanım", "Bir kişinin ne iş yaptığını ya da bir şeyin ne olduğunu söylerken.", ["My sister is an architect.", "Kız kardeşim mimar."], ["A tomato is a fruit.", "Domates bir meyvedir."]],
+    ["the: ikinci kez söz edilen", "Daha önce bahsettiğimiz için artık belirli.", ["I saw a cat. The cat was black.", "Bir kedi gördüm. Kedi siyahtı."], ["I bought a shirt and a hat. The hat is red.", "Bir gömlek ve bir şapka aldım. Şapka kırmızı."]],
+    ["the: tek olan ya da herkesin bildiği", "Dünyada ya da o ortamda bir tane olan şeyler.", ["The sun is very bright today.", "Güneş bugün çok parlak."], ["Can you open the window?", "Pencereyi açar mısın? (bu odadaki)"]],
+    ["Tanımlık yok: genel çoğul ve sayılamayan", "Genel olarak bir şeyden söz ederken.", ["I like dogs.", "Köpekleri severim (genel olarak)."], ["Water is important.", "Su önemlidir."]]],
+  tr: "<p>Türkçede “Doktorum” deriz; İngilizcede <b>a</b> şarttır: <i>I am <b>a</b> doctor</i>.</p><p>Türkçede “Kediyi besledim” derken -i eki o kedinin belirli olduğunu gösterir; İngilizcede bu görevi <b>the</b> yapar: <i>I fed <b>the</b> cat</i>.</p><p>Genel konuşurken Türkçede tekil kullanırız (“Kedi severim”), İngilizcede <b>çoğul ve tanımlıksız</b>: <i>I like cats</i>.</p>",
+  mistakes: [["He is engineer.", "He is an engineer.", "Meslekte a/an gerekir; engineer sesliyle başlar → an."], ["I like the music.", "I like music.", "Genel olarak müzik → tanımlık yok."], ["a hour / an university", "an hour / a university", "Harfe değil sese bakılır."]],
+  ex: [["There's a man at the door.", "Kapıda bir adam var."], ["The man wants to see you.", "Adam seni görmek istiyor."], ["I don't like coffee.", "Kahveyi sevmem (genel olarak)."]],
+  q: [["I have ___ idea!", ["an", "a", "the"], 0, "idea sesli ile başlar."], ["I like ___ cats, but I don't like ___ dogs.", ["- / -", "the / the", "a / a"], 0, "Genel çoğul → tanımlık yok."], ["We stayed at a hotel. ___ hotel was very clean.", ["The", "A", "An"], 0, "İkinci kez söz edilen → the."]] },
+
+'a1-plural': {
+  what: "<p>Bir şeyden birden fazla olduğunda isim çoğul olur. Türkçede tek bir ek var (-ler/-lar); İngilizcede genelde <b>-s</b> eklenir ama yazım kuralları ve ezberlenmesi gereken düzensiz isimler vardır.</p>",
+  uses: [
+    ["Sayılardan sonra", "Türkçenin aksine 1'den büyük sayılardan sonra isim çoğul olur.", ["I have two cats.", "İki kedim var."], ["It costs ten dollars.", "On dolar tutuyor."]],
+    ["many, a lot of, some ile", "Miktar kelimelerinden sonra sayılabilen isim çoğuldur.", ["There are many cars on the road.", "Yolda çok araba var."], ["I bought some apples.", "Biraz elma aldım."]],
+    ["Genel konuşurken", "Bir türden genel olarak söz ederken çoğul kullanılır.", ["Children love games.", "Çocuklar oyunları sever."], ["Books are expensive here.", "Burada kitaplar pahalı."]],
+    ["Hep çoğul olanlar", "İki parçalı eşyalar çoğuldur ve are ile kullanılır.", ["My glasses are on the table.", "Gözlüğüm masada."], ["These jeans are new.", "Bu kot pantolon yeni."]]],
+  more: "<p><b>Okunuş:</b> -s üç türlü okunur: /s/ (books), /z/ (dogs), /ız/ (buses, boxes, oranges).</p>",
+  tr: "<p>Türkçede sayıdan sonra isim tekil kalır (üç kitap); İngilizcede <b>çoğul</b>: <i>three book<b>s</b></i>. Bu, Türklerin en sık yaptığı hatadır.</p><p>“Gözlük, makas, pantolon” Türkçede tekil, İngilizcede çoğul: <i>glasses, scissors, trousers</i>. Tek tane demek için <i>a pair of</i>: <i>a pair of glasses</i>.</p><p><b>people</b> (insanlar) zaten çoğuldur: <s>peoples</s> denmez, fiil <b>are</b> olur.</p>",
+  mistakes: [["I have three brother.", "I have three brothers.", "Sayıdan sonra çoğul."], ["The people is friendly.", "The people are friendly.", "people çoğuldur."], ["two childs / two mans", "two children / two men", "Düzensiz çoğullar ezberlenir."]],
+  ex: [["My feet are cold.", "Ayaklarım üşüyor."], ["Those women are doctors.", "O kadınlar doktor."], ["Where are my glasses?", "Gözlüğüm nerede?"]],
+  q: [["How many ___ do you have? — Two.", ["children", "childs", "child"], 0, "child → children."], ["Brush your ___ twice a day.", ["teeth", "tooths", "tooth"], 0, "tooth → teeth."], ["My new jeans ___ too long.", ["are", "is", "be"], 0, "jeans hep çoğuldur."]] },
+
+'a1-this': {
+  what: "<p>Gösterme sözcükleri bir şeyi işaret ederek gösterir. İngilizcede iki soru önemlidir: Şey <b>yakın mı, uzak mı?</b> ve <b>tek mi, çok mu?</b> Bu ikisinin birleşimi dört kelime verir: this, that, these, those.</p>",
+  uses: [
+    ["Yakındaki şeyler: this / these", "Elimdeki, yanımdaki, üstümdeki şeyler.", ["This bag is heavy.", "Bu çanta ağır."], ["These apples are sweet.", "Bu elmalar tatlı."]],
+    ["Uzaktaki şeyler: that / those", "Karşıdaki, uzaktaki ya da işaret ettiğim şeyler.", ["Who is that girl?", "Şu kız kim?"], ["Those houses are old.", "Şu evler eski."]],
+    ["Tek başına (zamir olarak)", "İsim olmadan da kullanılır.", ["What is this?", "Bu ne?"], ["Are those yours?", "Şunlar senin mi?"]],
+    ["Zaman: şimdi ve geçmiş", "this şimdiki zaman dilimi, that geçmişteki an için.", ["I'm busy this week.", "Bu hafta meşgulüm."], ["That day was wonderful.", "O gün harikaydı."]],
+    ["Tanıştırma ve telefon", "Birini tanıştırırken ve telefonda kendini söylerken this kullanılır.", ["Mum, this is my friend Ece.", "Anne, bu arkadaşım Ece."], ["Hi, this is Fırat.", "Merhaba, ben Fırat."]]],
+  tr: "<p>Türkçede “bu, şu, o” vardır; İngilizcede iki derece yeter: yakın (<b>this</b>) ve uzak (<b>that</b>). “Şu” ve “o” çoğu zaman <b>that</b> olur.</p><p>Türkçede “bu elmalar” derken yalnız isim çoğul olur; İngilizcede gösterme sözcüğü de çoğul olur: <i><b>these</b> apples</i> (<s>this apples</s>).</p><p>Telefonda “Ben Fırat” → <i>This is Fırat</i> (<s>I am Fırat</s> da anlaşılır ama doğal değil).</p>",
+  mistakes: [["This books are mine.", "These books are mine.", "Çoğul isimle these."], ["That are my parents.", "Those are my parents.", "Çoğulda those + are."], ["These is my brother.", "This is my brother.", "Tek kişi → this is."]],
+  ex: [["Is this seat free?", "Bu koltuk boş mu?"], ["I love those shoes in the window.", "Vitrindeki şu ayakkabılara bayılıyorum."], ["That was a great film.", "Harika bir filmdi."]],
+  q: [["Mum, ___ is my teacher, Mr Brown.", ["this", "these", "those"], 0, "Tanıştırma → this is."], ["Look at ___ birds on the roof!", ["those", "that", "this"], 0, "Uzak + çoğul → those."], ["Which is correct?", ["These cakes are delicious.", "This cakes are delicious.", "These cakes is delicious."], 0, "Çoğul: these + are."]] },
+
+'a1-pron': {
+  what: "<p>Bir şeyin kime ait olduğunu söylemenin iki yolu vardır: <b>iyelik sıfatları</b> (my, your, his...) ve isimlerde <b>'s</b>. Türkçede ikisi de iyelik ekiyle yapılır (kitab<b>ım</b>, Ali'nin kitab<b>ı</b>).</p><p>Ayrıca bir de tek başına kullanılan <b>iyelik zamirleri</b> vardır: mine (benimki), yours (seninki)...</p>",
+  form: [["İyelik sıfatı (isimden önce)", "my · your · his · her · its · our · their", "my car, their house"], ["İyelik zamiri (tek başına)", "mine · yours · his · hers · ours · theirs", "The car is mine."], ["İsimde sahiplik", "isim + <b>'s</b> · çoğulda <b>s'</b>", "Ali's car, my parents' car"]],
+  uses: [
+    ["Sahibini söylemek", "İsimden önce iyelik sıfatı.", ["Our teacher is very kind.", "Öğretmenimiz çok nazik."], ["What's your name?", "Adın ne?"]],
+    ["İsmi tekrar etmemek", "“Benimki, seninki” demek için iyelik zamiri.", ["This pen isn't mine. It's yours.", "Bu kalem benim değil. Seninki."], ["Their house is bigger than ours.", "Onların evi bizimkinden büyük."]],
+    ["Kişilerde 's", "Bir kişinin bir şeye sahip olduğunu söylerken.", ["This is Esma's laptop.", "Bu Esma'nın dizüstü bilgisayarı."], ["My brother's wife is a teacher.", "Ağabeyimin eşi öğretmen."]],
+    ["Whose ...? sorusu", "Kimin olduğunu sormak.", ["Whose keys are these?", "Bunlar kimin anahtarları?"], ["Whose is this coat? — It's Ali's.", "Bu palto kimin? — Ali'nin."]]],
+  tr: "<p>Türkçede “onun” tek kelimedir; İngilizcede sahibine göre değişir: erkekse <b>his</b>, kadınsa <b>her</b>, eşya ya da hayvansa <b>its</b>. Dikkat: sahip olunan şeye değil, <b>sahibine</b> bakılır: <i>Ayşe and <b>her</b> brother</i> (Ayşe ve kardeşi).</p><p>Vücut parçalarında Türkçe ek kullanır, İngilizce <b>iyelik sıfatı</b>: <i>I washed <b>my</b> hands</i> (<s>I washed the hands</s>).</p>",
+  mistakes: [["Ali and her sister", "Ali and his sister", "Sahip erkek (Ali) → his."], ["The dog wagged it's tail.", "The dog wagged its tail.", "its = onun; it's = it is."], ["This is the car of my father.", "This is my father's car.", "Kişilerde 's kullanılır."]],
+  ex: [["Is this your phone or mine?", "Bu senin telefonun mu, benimki mi?"], ["The children's room is upstairs.", "Çocukların odası üst katta."], ["She broke her arm.", "Kolunu kırdı."]],
+  q: [["Mehmet loves ___ job.", ["his", "her", "its"], 0, "Sahip erkek → his."], ["That isn't your bag. It's ___.", ["mine", "my", "me"], 0, "Tek başına → mine."], ["The ___ toys are everywhere.", ["children's", "childrens'", "children"], 0, "Düzensiz çoğulda 's."]] },
+
+'a1-havegot': {
+  what: "<p><b>have got</b>, “sahip olmak, -si var” anlamına gelir ve özellikle İngiliz İngilizcesinde konuşmada çok yaygındır. <i>I have got a car</i> = <i>I have a car</i> = Bir arabam var.</p><p>Anlam aynıdır; fark soru ve olumsuzun nasıl yapıldığındadır.</p>",
+  form: [["have got", "I've got · She's got · Have you got...? · I haven't got", "Have you got a pen?"], ["have (fiil)", "I have · She has · Do you have...? · I don't have", "Do you have a pen?"]],
+  uses: [
+    ["Sahip olunan eşya", "Ev, araba, telefon gibi şeyler.", ["We've got a new car.", "Yeni bir arabamız var."], ["Have you got an umbrella?", "Şemsiyen var mı?"]],
+    ["Aile ve arkadaşlar", "Kardeş, çocuk gibi yakınlar.", ["She's got two sons.", "İki oğlu var."], ["I haven't got any cousins.", "Hiç kuzenim yok."]],
+    ["Görünüş", "Saç, göz gibi fiziksel özellikler.", ["He's got blue eyes.", "Mavi gözleri var."], ["My sister has got long hair.", "Kız kardeşimin uzun saçı var."]],
+    ["Hastalık ve sorun", "Bir rahatsızlığın olduğunu söylerken.", ["I've got a headache.", "Başım ağrıyor."], ["She's got a cold.", "Nezle olmuş."]]],
+  tr: "<p>Türkçede “var / yok” ile söylenen sahiplik İngilizcede fiille söylenir: “Arabam var” → <i>I <b>have got</b> a car</i>.</p><p>“Başım ağrıyor”, “ateşim var” gibi rahatsızlıklar da <b>have got</b> ile: <i>I've got a fever</i>.</p><p><b>Dikkat:</b> <i>She's got</i> içindeki <b>'s</b> = <b>has</b> (is değil).</p>",
+  mistakes: [["Do you have got a car?", "Have you got a car? / Do you have a car?", "İki yapı karıştırılmaz."], ["She have got a cat.", "She has got a cat.", "he/she/it → has got."], ["I haven't a car.", "I haven't got a car. / I don't have a car.", "got olmadan bu olumsuz eski ve resmîdir."]],
+  ex: [["Have you got any brothers or sisters?", "Erkek ya da kız kardeşin var mı?"], ["We haven't got much time.", "Fazla vaktimiz yok."], ["He's got a big smile.", "Kocaman bir gülüşü var."]],
+  q: [["I ___ a terrible headache.", ["'ve got", "'m got", "got have"], 0, "Rahatsızlık: have got."], ["___ your parents got a garden?", ["Have", "Do", "Are"], 0, "Soru: Have + özne + got."], ["She's got green eyes. 's = ?", ["has", "is", "was"], 0, "has got."]] },
+
+'a1-there': {
+  what: "<p><b>There is / There are</b>, Türkçedeki “<b>... var</b>” yapısının karşılığıdır. Bir yerde bir şeyin bulunduğunu ya da olduğunu söyler: <i>There is a café near my house</i> = Evimin yakınında bir kafe var.</p><p>Bir şeyin <b>kime ait</b> olduğunu değil, <b>orada bulunduğunu</b> anlatır; sahiplik için have got kullanılır.</p>",
+  form: [["Tekil / sayılamayan", "There <b>is</b> (There's) + a/an / sayılamayan", "There's a bank. There is some milk."], ["Çoğul", "There <b>are</b> + çoğul", "There are three chairs."], ["Olumsuz", "There <b>isn't</b> / There <b>aren't</b> (any)", "There aren't any eggs."], ["Soru", "<b>Is there / Are there</b> ...?", "Is there a toilet here?"], ["Geçmiş", "There <b>was</b> / There <b>were</b>", "There were many people."]],
+  uses: [
+    ["Bir yerde bulunan şey", "Odada, şehirde, çantada ne olduğunu söylemek.", ["There's a sofa in the living room.", "Oturma odasında bir kanepe var."], ["There are two parks in our town.", "Kasabamızda iki park var."]],
+    ["Yön sorma", "Yakında bir şey olup olmadığını sormak.", ["Is there a pharmacy near here?", "Yakında eczane var mı?"], ["Are there any buses to the airport?", "Havaalanına otobüs var mı?"]],
+    ["Olay ve durum", "Bir olayın gerçekleştiğini söylemek.", ["There's a concert tonight.", "Bu akşam bir konser var."], ["There was an accident on the highway.", "Otoyolda bir kaza oldu."]],
+    ["Miktar", "How many / how much ile.", ["How many students are there in your class?", "Sınıfında kaç öğrenci var?"], ["There's a lot of traffic today.", "Bugün çok trafik var."]]],
+  tr: "<p>“Masada bir kitap var” cümlesinde Türkçe yeri başa koyar. İngilizcede <b>There is</b> başa gelir, yer sona: <i>There is a book <b>on the table</b></i>.</p><p>“Benim bir kardeşim var” → there değil <b>have got</b>: <i>I have got a brother</i> (<s>There is my brother</s>).</p>",
+  mistakes: [["In my room has a desk.", "There is a desk in my room.", "“... var” → there is."], ["There is two cats.", "There are two cats.", "Çoğul → there are."], ["There are some water.", "There is some water.", "Sayılamayan → there is."]],
+  ex: [["There isn't any sugar left.", "Hiç şeker kalmamış."], ["Were there many people at the party?", "Partide çok insan var mıydı?"], ["There's someone at the door.", "Kapıda biri var."]],
+  q: [["___ a lot of noise outside last night.", ["There was", "There were", "It was"], 0, "Geçmiş + sayılamayan → there was."], ["How many rooms ___ in your flat?", ["are there", "there are", "is there"], 0, "Soru sırası: are there."], ["Which sentence is correct?", ["There's a good restaurant near here.", "Has a good restaurant near here.", "It is a good restaurant near here, it has."], 0, "“... var” → there is."]] },
+
+'a1-ps': {
+  z: 'z-ps',
+  what: "<p>Geniş zaman (Present Simple), her zaman ya da düzenli olarak olan şeyleri, değişmeyen gerçekleri ve kalıcı durumları anlatır. Günlük hayatı anlatmanın temel zamanıdır: işimiz, alışkanlıklarımız, sevdiklerimiz.</p><p>En kritik kural: <b>he / she / it</b> öznesinde fiil <b>-s</b> alır, olumsuz ve soruda <b>do / does</b> yardımcı olur.</p>",
+  form: [["Olumlu", "I / you / we / they <b>work</b> · he / she / it <b>works</b>", "She works at a bank."], ["Olumsuz", "<b>don't</b> / <b>doesn't</b> + yalın fiil", "He doesn't eat meat."], ["Soru", "<b>Do / Does</b> + özne + yalın fiil?", "Does she like jazz?"], ["Kısa cevap", "Yes, I do. / No, she doesn't.", ""]],
+  uses: [
+    ["Alışkanlık ve rutin", "Her gün, her hafta yaptıklarımız.", ["I take the bus every morning.", "Her sabah otobüse binerim."], ["We eat dinner at seven.", "Akşam yemeğini yedide yeriz."]],
+    ["Gerçekler", "Her zaman doğru olan bilgiler.", ["Cats don't like water.", "Kediler sudan hoşlanmaz."], ["The Earth goes round the Sun.", "Dünya güneşin etrafında döner."]],
+    ["Kalıcı durumlar ve sevgi", "İş, ev, sevdiklerimiz, düşüncelerimiz.", ["My brother lives in Germany.", "Kardeşim Almanya'da yaşıyor."], ["I love chocolate.", "Çikolataya bayılırım."]]],
+  tr: "<p>Türkçede alışkanlığı “-iyorum” ile de söyleriz (“Her gün koşuyorum”). İngilizcede alışkanlık hep <b>Present Simple</b>: <i>I run every day</i>.</p><p>Olumsuzda “-s” yardımcıya geçer: <i>She <b>doesn't</b> work</i> (<s>She doesn't works</s>).</p>",
+  mistakes: [["He go to work by car.", "He goes to work by car.", "he → -es."], ["Does she speaks French?", "Does she speak French?", "does'tan sonra yalın fiil."], ["I am go to school every day.", "I go to school every day.", "Geniş zamanda am/is/are kullanılmaz."]],
+  ex: [["My father doesn't watch TV.", "Babam televizyon izlemez."], ["What time do you get up?", "Kaçta kalkarsın?"], ["She studies English every evening.", "Her akşam İngilizce çalışır."]],
+  q: [["My sister ___ TV every evening.", ["watches", "watch", "watchs"], 0, "-ch → -es."], ["___ your father work on Saturdays?", ["Does", "Do", "Is"], 0, "he → Does."], ["Which sentence is correct?", ["He doesn't like rice.", "He don't like rice.", "He doesn't likes rice."], 0, "doesn't + yalın fiil."]] },
+
+'a1-freq': {
+  what: "<p>Sıklık zarfları bir şeyi <b>ne kadar sık</b> yaptığımızı söyler. Genelde geniş zamanla birlikte kullanılır, çünkü alışkanlıkları anlatırlar.</p><p>Yüzde ile düşünmek işe yarar: always (%100) → usually (%90) → often (%70) → sometimes (%50) → rarely / seldom (%10) → never (%0).</p>",
+  uses: [
+    ["Ana fiilden önce", "Normal fiillerde zarf, özne ile fiil arasına girer.", ["I usually walk to work.", "Genellikle işe yürüyerek giderim."], ["She never drinks coffee.", "Asla kahve içmez."]],
+    ["to be'den sonra", "am / is / are ile zarf fiilden sonra gelir.", ["He is always busy.", "O hep meşgul."], ["We are often late.", "Sık sık geç kalırız."]],
+    ["Yardımcı fiilden sonra", "can, have, don't gibi yardımcılardan sonra.", ["I can never remember his name.", "Adını asla hatırlayamıyorum."], ["I don't usually eat breakfast.", "Genellikle kahvaltı etmem."]],
+    ["Sıklık ifadeleri cümle sonunda", "every day, once a week, twice a month gibi kalıplar sona gelir.", ["I go swimming twice a week.", "Haftada iki kez yüzmeye giderim."], ["We see our cousins once a year.", "Kuzenlerimizi yılda bir görürüz."]]],
+  tr: "<p>Türkçede zarf genelde fiilden hemen önce, cümlenin ortasındadır; İngilizcede de öyle ama <b>be fiilinden sonra</b> gelir: <i>She is <b>always</b> happy</i> (Türkçe sırayla <s>She always is happy</s> denmez).</p><p><b>never</b> zaten olumsuzdur; yanına don't eklenmez: <i>I <b>never</b> eat meat</i> (<s>I don't never eat</s>). Türkçedeki “asla yemem” gibi çift olumsuzluk İngilizcede yoktur.</p>",
+  mistakes: [["I go always to the gym.", "I always go to the gym.", "Zarf ana fiilden önce."], ["She always is tired.", "She is always tired.", "be'den sonra."], ["I don't never smoke.", "I never smoke.", "never ile ikinci olumsuz kullanılmaz."]],
+  ex: [["I sometimes cook on Sundays.", "Pazarları bazen yemek yaparım."], ["They rarely go out during the week.", "Hafta içi nadiren dışarı çıkarlar."], ["Are you usually this tired?", "Genelde bu kadar yorgun musun?"]],
+  q: [["She ___ breakfast. She's always in a hurry.", ["never has", "has never", "doesn't never have"], 0, "Ana fiilden önce; tek olumsuz."], ["Which sentence is correct?", ["We are usually at home on Sundays.", "We usually are at home on Sundays.", "We are at home usually on Sundays."], 0, "be'den sonra."], ["I visit my grandmother ___.", ["once a week", "week once", "a once week"], 0, "Kalıp: once a week."]] },
+
+'a1-can': {
+  what: "<p><b>can</b>, Türkçedeki <b>-ebilmek</b> ekinin karşılığıdır. Bir yeteneği, bir şeyin mümkün olduğunu ya da izin istemeyi anlatır.</p><p>Bir <b>modal</b> fiildir: her kişide aynı kalır, -s almaz, ardından gelen fiil yalın olur ve soruyla olumsuzu kendi başına yapar.</p>",
+  form: [["Olumlu", "özne + <b>can</b> + yalın fiil", "She can drive."], ["Olumsuz", "<b>can't</b> (cannot) + yalın fiil", "I can't swim."], ["Soru", "<b>Can</b> + özne + yalın fiil?", "Can you hear me?"], ["Geçmiş", "<b>could / couldn't</b>", "I couldn't sleep last night."]],
+  uses: [
+    ["Yetenek", "Yapabildiğimiz ya da yapamadığımız şeyler.", ["My son can read.", "Oğlum okuyabiliyor."], ["I can't play the piano.", "Piyano çalamam."]],
+    ["İzin istemek ve vermek", "Bir şeyi yapıp yapamayacağımızı sormak.", ["Can I open the window?", "Pencereyi açabilir miyim?"], ["You can use my phone.", "Telefonumu kullanabilirsin."]],
+    ["Rica", "Birinden bir şey istemek (could daha kibar).", ["Can you help me?", "Bana yardım edebilir misin?"], ["Could you speak more slowly, please?", "Daha yavaş konuşabilir misiniz lütfen?"]],
+    ["Olasılık", "Bir şeyin mümkün olduğunu söylemek.", ["It can be very hot in July.", "Temmuzda çok sıcak olabiliyor."], ["You can buy tickets online.", "Biletleri internetten alabilirsin."]]],
+  tr: "<p>Türkçede “-ebil-” fiile eklenir; İngilizcede <b>can</b> ayrı bir kelimedir ve fiilden önce gelir: yüz<b>ebil</b>irim → I <b>can</b> swim.</p><p>“Yüzme bilirim” deriz ama İngilizcede know değil <b>can</b>: <i>I can swim</i> (<s>I know swimming</s>).</p><p>Söyleyişte dikkat: <i>can</i> cümlede /kın/ gibi kısa, <i>can't</i> /ka:nt/ uzun ve vurguludur.</p>",
+  mistakes: [["She cans speak English.", "She can speak English.", "can -s almaz."], ["I can to swim.", "I can swim.", "can'den sonra to gelmez."], ["Do you can help me?", "Can you help me?", "Soruda can başa gelir."]],
+  ex: [["Can you see the sea from your window?", "Pencerenden deniz görünüyor mu?"], ["I couldn't find my keys.", "Anahtarlarımı bulamadım."], ["We can meet tomorrow if you want.", "İstersen yarın buluşabiliriz."]],
+  q: [["When I was five, I ___ ride a bike.", ["could", "can", "could to"], 0, "Geçmiş yetenek → could."], ["___ I borrow your pen?", ["Can", "Do", "Am"], 0, "İzin → Can I...?"], ["My grandmother can't ___ well.", ["see", "sees", "to see"], 0, "can't + yalın fiil."]] },
+
+'a2-cont': {
+  z: 'z-pc',
+  what: "<p>Şimdiki zaman (Present Continuous), <b>şu anda</b> ya da <b>bu aralar</b> devam eden işleri anlatır. Türkçedeki <b>-iyor</b> ekine en yakın zamandır.</p><p>Yapı her zaman iki parçalıdır: <b>am / is / are</b> + fiil<b>-ing</b>. İkisinden biri unutulursa cümle yanlış olur.</p>",
+  form: [["Olumlu", "özne + am / is / are + fiil-ing", "I'm reading. She's sleeping."], ["Olumsuz", "am not / isn't / aren't + fiil-ing", "They aren't listening."], ["Soru", "Am / Is / Are + özne + fiil-ing?", "Is it raining?"]],
+  uses: [
+    ["Şu anda olan", "Konuşma sırasında devam eden işler.", ["Shh! The baby is sleeping.", "Şşş! Bebek uyuyor."], ["I'm cooking dinner right now.", "Şu anda akşam yemeği yapıyorum."]],
+    ["Bu aralar", "Geçici olarak süren durumlar.", ["She's working from home this month.", "Bu ay evden çalışıyor."], ["I'm learning to drive.", "Araba kullanmayı öğreniyorum."]],
+    ["Planlanmış gelecek", "Saati belli randevular.", ["We're having a party on Saturday.", "Cumartesi parti veriyoruz."], ["I'm seeing the doctor tomorrow.", "Yarın doktora gidiyorum."]]],
+  tr: "<p>Türkçede “-iyor” alışkanlık için de kullanılır; İngilizcede alışkanlık <b>geniş zamandır</b>: “Her gün koşuyorum” → <i>I run every day</i>.</p><p>Bazı fiiller (know, like, love, want, need, understand) “şu an” anlamında bile -ing almaz: “Seni anlıyorum” → <i>I understand you</i>.</p>",
+  mistakes: [["She cooking now.", "She is cooking now.", "is unutulmaz."], ["I am wanting a coffee.", "I want a coffee.", "want durum fiili."], ["Every day I am walking to school.", "Every day I walk to school.", "Alışkanlık → geniş zaman."]],
+  ex: [["Why are you laughing?", "Neden gülüyorsun?"], ["It isn't raining anymore.", "Artık yağmur yağmıyor."], ["My brother is staying with us this week.", "Kardeşim bu hafta bizde kalıyor."]],
+  q: [["Look! The bus ___.", ["is coming", "comes", "coming"], 0, "Şu an → is coming."], ["I ___ this song. It's great!", ["love", "am loving", "loving"], 0, "love durum fiili."], ["Which is correct?", ["They're sitting in the garden.", "They sitting in the garden.", "They're siting in the garden."], 0, "are + sitting (t ikilenir)."]] },
+
+'a1-imp': {
+  what: "<p>Emir cümleleri, birinden bir şeyi yapmasını ya da yapmamasını istemek için kullanılır: talimat, tavsiye, uyarı, davet. İngilizcede en basit cümle türüdür: <b>özne yoktur</b>, fiilin yalın hâli doğrudan başa gelir.</p>",
+  form: [["Olumlu", "yalın fiil + ...", "Sit down. Open your books."], ["Olumsuz", "<b>Don't</b> + yalın fiil", "Don't worry. Don't be late."], ["Birlikte öneri", "<b>Let's</b> + yalın fiil · olumsuz: Let's not", "Let's go! Let's not wait."], ["Kibar", "Please + emir · Could you ...?", "Please sit down."]],
+  uses: [
+    ["Talimat ve tarif", "Bir işin nasıl yapılacağını anlatmak.", ["Turn left at the traffic lights.", "Trafik ışıklarından sola dön."], ["Add the sugar and mix well.", "Şekeri ekle ve iyice karıştır."]],
+    ["Uyarı", "Tehlikeye karşı uyarmak.", ["Be careful! The floor is wet.", "Dikkat et! Yer ıslak."], ["Don't touch that, it's hot.", "Ona dokunma, sıcak."]],
+    ["Tavsiye ve davet", "Bir şey önermek, davet etmek.", ["Try this cake, it's delicious.", "Bu keki dene, çok lezzetli."], ["Come in and have a seat.", "İçeri gel, otur."]],
+    ["Birlikte öneri: Let's", "Konuşanın da dahil olduğu öneriler.", ["Let's take a break.", "Hadi mola verelim."], ["Let's not argue.", "Tartışmayalım."]]],
+  tr: "<p>Türkçede emrin sen/siz ayrımı vardır (otur / oturun); İngilizcede tek biçim vardır: <i>Sit down</i>. Kibarlığı <b>please</b> ve ses tonu sağlar.</p><p>Türkçe emirler bazen sert duyulmaz, ama İngilizcede çıplak emir kaba olabilir. Ricada <i>Could you ..., please?</i> daha doğaldır: <i>Could you close the door, please?</i></p>",
+  mistakes: [["Not touch it!", "Don't touch it!", "Olumsuz emir Don't ile."], ["Don't to run!", "Don't run!", "Don't'tan sonra yalın fiil."], ["Let's to go.", "Let's go.", "Let's + yalın fiil."]],
+  ex: [["Don't forget to call me.", "Beni aramayı unutma."], ["Have a nice day!", "İyi günler!"], ["Let's meet at six.", "Altıda buluşalım."]],
+  q: [["___ shy. Come and join us!", ["Don't be", "Not be", "Don't"], 0, "Olumsuz: Don't be + sıfat."], ["It's a nice day. Let's ___ for a walk.", ["go", "to go", "going"], 0, "Let's + yalın fiil."], ["Which is the most polite?", ["Could you pass the salt, please?", "Pass the salt.", "You pass the salt."], 0, "Could you..., please? kibar ricadır."]] },
+
+'a1-prep': {
+  what: "<p><b>in, on, at</b> İngilizcede en sık kullanılan edatlardır ve hem zaman hem yer için kullanılırlar. Türkçede bunların hepsini <b>-de / -da</b> ile söyleriz; bu yüzden hangi durumda hangisinin geldiğini bir kural olarak öğrenmek gerekir.</p><p>Akılda tutmak için bir üçgen düşün: <b>in</b> en geniş (ay, yıl, ülke), <b>on</b> orta (gün, yüzey), <b>at</b> en dar (saat, nokta).</p>",
+  uses: [
+    ["at: kesin an ve nokta", "Saat, belli anlar, bir adres ya da kurum noktası.", ["The film starts at 8:30.", "Film 8.30'da başlıyor."], ["I'll meet you at the station.", "Seninle istasyonda buluşurum."]],
+    ["on: gün ve yüzey", "Günler, tarihler; bir yüzeyin üstü.", ["We have a meeting on Tuesday.", "Salı günü toplantımız var."], ["There's a picture on the wall.", "Duvarda bir resim var."]],
+    ["in: geniş zaman ve iç", "Ay, yıl, mevsim; bir şeyin içi, şehir, ülke.", ["My birthday is in April.", "Doğum günüm nisanda."], ["The milk is in the fridge.", "Süt buzdolabında."]],
+    ["Kalıplar", "Ezberlenecek sabit ifadeler.", ["I'm at home / at work / at school.", "Evdeyim / işteyim / okuldayım."], ["She's on the bus / in the car.", "Otobüste / arabada."]]],
+  more: "<p><b>Edatsız:</b> this, next, last, every ile edat kullanılmaz: <i>next Monday</i>, <i>last year</i>, <i>every morning</i> (<s>on next Monday</s>).</p>",
+  tr: "<p>Türkçede tek ek (-de) vardır, İngilizcede üç edat. “Pazartesi<b>de</b>” → <b>on</b> Monday, “Nisan<b>da</b>” → <b>in</b> April, “Saat beş<b>te</b>” → <b>at</b> five.</p><p>Taşıtlarda dikkat: içinde ayakta durabildiğin büyük taşıtlarda <b>on</b> (on the bus, on the train, on the plane), küçük araçlarda <b>in</b> (in the car, in a taxi).</p>",
+  mistakes: [["I was born in 5 May.", "I was born on 5 May.", "Tarih → on."], ["See you on next Friday.", "See you next Friday.", "next ile edat yok."], ["at the morning", "in the morning", "Gün bölümleri in (ama at night)."]],
+  ex: [["I'm usually at home in the evening.", "Akşamları genelde evdeyim."], ["We met on a train in Italy.", "İtalya'da bir trende tanıştık."], ["The shop closes at midnight.", "Mağaza gece yarısı kapanıyor."]],
+  q: [["She's not here. She's ___ work.", ["at", "in", "on"], 0, "Kalıp: at work."], ["We're going to Izmir ___ next week.", ["- (edat yok)", "on", "in"], 0, "next ile edat kullanılmaz."], ["I read on the bus but I can't read ___ the car.", ["in", "on", "at"], 0, "Küçük araç → in."]] },
+
+'a1-countable': {
+  what: "<p>İngilizcede isimler ikiye ayrılır: <b>sayılabilenler</b> (an apple, two apples) ve <b>sayılamayanlar</b> (water, rice, money). Bu ayrım; a/an, çoğul, some/any, much/many gibi pek çok seçimi belirler.</p><p>Basit bir test: “bir, iki, üç ...” diye sayabiliyor musun? Elmaları sayarsın, suyu sayamazsın; suyu ancak bardakla ölçersin.</p>",
+  uses: [
+    ["Sayılabilen: tekil ve çoğul", "a/an alır, çoğul olur.", ["I need a chair.", "Bir sandalyeye ihtiyacım var."], ["We have three chairs.", "Üç sandalyemiz var."]],
+    ["Sayılamayan: tekil kalır", "a/an almaz, çoğul olmaz, fiil tekil.", ["The information is useful.", "Bilgi faydalı."], ["Rice is cheap here.", "Burada pirinç ucuz."]],
+    ["some ve any", "Olumluda some, olumsuz ve soruda any; ikram ve ricada some.", ["There's some cheese in the fridge.", "Buzdolabında biraz peynir var."], ["Would you like some tea?", "Biraz çay ister misin?"]],
+    ["Sayılamayanı ölçmek", "Bir kap ya da birim kullanılır.", ["Can I have a cup of coffee?", "Bir fincan kahve alabilir miyim?"], ["Buy two bottles of water.", "İki şişe su al."]]],
+  tr: "<p>Türkçede neredeyse her şey sayılabilir (“iki bilgi, üç tavsiye”); İngilizcede bazı isimler sayılamaz: <b>information, advice, news, furniture, homework, money, luggage</b>. “Bir tavsiye” → <i>a piece of advice</i> ya da <i>some advice</i>.</p><p><b>news</b> -s ile biter ama tekildir: <i>The news <b>is</b> good</i>.</p>",
+  mistakes: [["Can you give me an advice?", "Can you give me some advice?", "advice sayılamaz."], ["I have many homeworks.", "I have a lot of homework.", "homework sayılamaz, çoğul olmaz."], ["The news are bad.", "The news is bad.", "news tekildir."]],
+  ex: [["There isn't any coffee left.", "Hiç kahve kalmamış."], ["I bought a loaf of bread and some eggs.", "Bir somun ekmek ve biraz yumurta aldım."], ["Money isn't everything.", "Para her şey değildir."]],
+  q: [["The furniture in this room ___ very old.", ["is", "are", "be"], 0, "furniture sayılamaz → is."], ["Would you like ___ cake?", ["some", "any", "a"], 0, "İkramda some."], ["Which is correct?", ["I need some information.", "I need an information.", "I need some informations."], 0, "information sayılamaz."]] },
+
+'a1-wh': {
+  what: "<p>Soru kelimeleri (Wh- soruları), cevabı “evet / hayır” olmayan, bilgi isteyen soruları başlatır. Türkçede soru kelimesi cümlenin içinde kalabilir (“Nerede yaşıyorsun?”); İngilizcede <b>her zaman başa</b> gelir ve ardından <b>soru sırası</b> kullanılır.</p>",
+  form: [["be ile", "Soru kelimesi + am/is/are + özne", "Where is the station?"], ["Diğer fiiller", "Soru kelimesi + do/does/did + özne + yalın fiil", "What do you want?"], ["Yardımcı fiille", "Soru kelimesi + can/will/have + özne + fiil", "When can you come?"], ["Özne sorusu", "Who / What + fiil (do kullanılmaz)", "Who lives here? What happened?"]],
+  uses: [
+    ["Bilgi sormak", "Kişi, yer, zaman, sebep.", ["Where do your parents live?", "Ailen nerede yaşıyor?"], ["Why is she crying?", "Neden ağlıyor?"]],
+    ["how ile birleşik sorular", "Miktar, yaş, süre, sıklık, uzaklık.", ["How much is this jacket?", "Bu ceket ne kadar?"], ["How far is the airport?", "Havaalanı ne kadar uzak?"]],
+    ["what / which + isim", "Seçenek sınırlıysa which, açıksa what.", ["What time is it?", "Saat kaç?"], ["Which bus goes to the centre?", "Hangi otobüs merkeze gidiyor?"]],
+    ["Özneyi sormak", "Cevap özne ise do/does kullanılmaz.", ["Who called you?", "Seni kim aradı?"], ["What makes you happy?", "Seni ne mutlu eder?"]]],
+  tr: "<p>Türkçede soru kelimesi fiilden hemen önce gelir; İngilizcede <b>cümlenin başına</b> taşınır: “Sen <b>nerede</b> çalışıyorsun?” → <i><b>Where</b> do you work?</i></p><p>Türkçe sorularda yardımcı fiil yoktur; İngilizcede <b>do / does / did</b> eklenmesi şarttır (be ve modal fiiller hariç): <s>Where you work?</s></p>",
+  mistakes: [["Where you live?", "Where do you live?", "do yardımcı fiili gerekir."], ["What time the train leaves?", "What time does the train leave?", "does + yalın fiil."], ["Who did call you?", "Who called you?", "Özne sorusunda did kullanılmaz."]],
+  ex: [["What does this word mean?", "Bu kelime ne demek?"], ["How long does the journey take?", "Yolculuk ne kadar sürüyor?"], ["Which one do you prefer?", "Hangisini tercih edersin?"]],
+  q: [["___ often do you go to the gym? — Three times a week.", ["How", "What", "When"], 0, "Sıklık: How often."], ["Who ___ the window? — Ali did.", ["broke", "did break", "did broke"], 0, "Özne sorusu → do yok."], ["Which question is correct?", ["What time does the shop open?", "What time the shop opens?", "What time does the shop opens?"], 0, "does + yalın fiil, soru sırası."]] }
+});
+
+/* Gramer konularının derin anlatımı: A2. Alanların açıklaması g-d-a1.js'te. */
+DATA.gDetail = Object.assign(DATA.gDetail || {}, {
+'a2-past': {
+  z: 'z-past',
+  what: "<p>Geçmiş zaman (Past Simple), geçmişte <b>başlayıp bitmiş</b> ve zamanı belli olan olayları anlatır. Türkçedeki <b>-di</b> ekinin karşılığıdır: <i>I visited</i> = ziyaret ettim.</p><p>İki şeyi öğrenmek gerekir: düzenli fiillere <b>-ed</b> eklemek ve sık kullanılan <b>düzensiz fiilleri</b> ezberlemek. Olumsuz ve soruda <b>did</b> yardımcı olur ve asıl fiil yalın kalır.</p>",
+  form: [["Olumlu", "özne + V2 (worked, went)", "She went home."], ["Olumsuz", "<b>didn't</b> + yalın fiil", "She didn't go home."], ["Soru", "<b>Did</b> + özne + yalın fiil?", "Did she go home?"], ["be", "I / he / she / it <b>was</b> · you / we / they <b>were</b>", "We were tired."]],
+  uses: [
+    ["Zamanı belli olay", "yesterday, last ..., ago, in 2019 gibi ifadelerle.", ["I met him two years ago.", "Onunla iki yıl önce tanıştım."], ["We moved here in 2019.", "2019'da buraya taşındık."]],
+    ["Art arda olaylar", "Hikâye anlatırken.", ["I got up, had a shower and left.", "Kalktım, duş aldım ve çıktım."], ["He opened the box and smiled.", "Kutuyu açtı ve gülümsedi."]],
+    ["Geçmişteki durum ve alışkanlık", "Artık devam etmeyen.", ["She lived in Paris for three years.", "Üç yıl Paris'te yaşadı."], ["I played football every day as a child.", "Çocukken her gün futbol oynardım."]]],
+  tr: "<p>Türkçede <b>-di</b> ile söylenen her şey Past Simple olmaz: zaman belli değilse ve sonuç şimdi önemliyse Present Perfect gerekir (“Anahtarımı kaybettim, hâlâ yok” → <i>I've lost my key</i>).</p><p>Türkçede <b>-miş</b> (duyulan geçmiş) için ayrı bir zaman yoktur; Past Simple kullanılır.</p>",
+  mistakes: [["I didn't saw him.", "I didn't see him.", "didn't + yalın fiil."], ["Did you went out?", "Did you go out?", "Did + yalın fiil."], ["They was at home.", "They were at home.", "they → were."]],
+  ex: [["I was very tired last night.", "Dün gece çok yorgundum."], ["What did you have for lunch?", "Öğlen ne yedin?"], ["We didn't go out because it rained.", "Yağmur yağdığı için dışarı çıkmadık."]],
+  q: [["She ___ me a nice present for my birthday.", ["gave", "gived", "give"], 0, "give → gave."], ["___ they at the cinema yesterday?", ["Were", "Was", "Did"], 0, "they → were."], ["I ___ my homework last night, so I can't show it to you.", ["didn't do", "didn't did", "don't did"], 0, "didn't + yalın fiil."]] },
+
+'b1-cont': {
+  z: 'z-pastc',
+  what: "<p>Past Continuous, geçmişte belli bir anda <b>sürmekte olan</b> eylemi anlatır; Türkçedeki <b>-iyordu</b>. Çoğu zaman Past Simple ile birlikte kullanılır: uzun eylem continuous, araya giren kısa olay simple.</p><p>Bu ikili hikâye anlatmanın temelidir: arka plan (<i>It was raining...</i>) ve olaylar (<i>...when the bus arrived</i>).</p>",
+  form: [["Past Continuous", "was / were + fiil-ing", "I was reading."], ["Araya giren olay", "uzun eylem + <b>when</b> + Past Simple", "I was reading when he came."], ["Aynı anda iki eylem", "<b>while</b> + Past Continuous, Past Continuous", "While I was cooking, he was cleaning."]],
+  uses: [
+    ["Geçmişte belli bir anda", "O saatte ne yapıyordun?", ["At 10 p.m. I was watching a film.", "Gece 10'da film izliyordum."], ["This time last year we were living in Izmir.", "Geçen yıl bu zamanlar İzmir'de yaşıyorduk."]],
+    ["Araya giren olay", "Süren eylem sırasında bir şey oldu.", ["I was driving when my phone rang.", "Araba kullanıyordum ki telefonum çaldı."], ["She fell while she was running.", "Koşarken düştü."]],
+    ["Hikâyede arka plan", "Ortamı anlatmak.", ["The sun was shining and people were swimming.", "Güneş parlıyordu, insanlar yüzüyordu."], ["Everyone was talking when the teacher came in.", "Öğretmen girdiğinde herkes konuşuyordu."]]],
+  tr: "<p>“-iyordu” ile birebir örtüşür. Tek fark: Türkçede geçmiş alışkanlık için de “-iyordu” deriz (“Çocukken her yaz köye gidiyorduk”); İngilizcede alışkanlık <b>Past Simple</b> ya da <b>used to</b>: <i>We went / used to go to the village every summer.</i></p>",
+  mistakes: [["When I arrived, they ate dinner.", "When I arrived, they were eating dinner.", "Varış anında süren eylem → continuous."], ["While I cooked, the phone was ringing.", "While I was cooking, the phone rang.", "Uzun eylem continuous, kısa olay simple."], ["We was sleeping.", "We were sleeping.", "we → were."]],
+  ex: [["What were you doing when the earthquake happened?", "Deprem olduğunda ne yapıyordun?"], ["It was snowing when we left the house.", "Evden çıktığımızda kar yağıyordu."], ["I saw Ali while I was waiting for the bus.", "Otobüs beklerken Ali'yi gördüm."]],
+  q: [["The phone rang while I ___ a bath.", ["was having", "had", "have"], 0, "while + süren eylem."], ["When I opened the door, the cat ___ out.", ["ran", "was running", "runs"], 0, "Kısa olay → Past Simple."], ["Which is correct?", ["I was watching TV when you called.", "I watched TV when you were calling.", "I was watch TV when you called."], 0, "Süren eylem + araya giren olay."]] },
+
+'a2-fut': {
+  z: 'z-will',
+  what: "<p>İngilizcede geleceği anlatmanın tek bir yolu yoktur. Türkçede hepsine “-ecek” deriz; İngilizcede seçim, kararı <b>ne zaman</b> verdiğimize ve ne kadar <b>kesin</b> olduğuna bağlıdır.</p><p>Üç temel yapı: <b>will</b> (anlık karar, tahmin, söz), <b>be going to</b> (önceden plan, görünen işaret) ve <b>Present Continuous</b> (randevu, kesinleşmiş düzenleme).</p>",
+  form: [["will", "will / won't + yalın fiil", "I'll help you."], ["be going to", "am / is / are going to + yalın fiil", "I'm going to study medicine."], ["Present Continuous", "am / is / are + fiil-ing + gelecek zaman", "I'm flying to Rome on Monday."]],
+  uses: [
+    ["will: o an verilen karar", "Konuşurken karar veriyorsun.", ["It's cold. I'll close the window.", "Hava soğuk. Pencereyi kapatayım."], ["I'll have the soup, please.", "Ben çorba alayım lütfen."]],
+    ["will: tahmin ve söz", "Fikre dayalı tahmin, verilen sözler.", ["I think you'll like it.", "Bence beğeneceksin."], ["I won't forget, I promise.", "Unutmayacağım, söz."]],
+    ["going to: önceden plan", "Kararı daha önce verdin.", ["We're going to buy a house next year.", "Seneye ev alacağız."], ["She's going to learn German.", "Almanca öğrenecek."]],
+    ["going to: görünen işaret", "Şu anki bir kanıta göre tahmin.", ["Look at the sky! It's going to rain.", "Gökyüzüne bak! Yağmur yağacak."], ["He's going to fall!", "Düşecek!"]],
+    ["Present Continuous: randevu", "Takvime yazılı, ayarlanmış işler.", ["I'm meeting my boss at three.", "Saat üçte patronumla görüşüyorum."], ["They're getting married in June.", "Haziranda evleniyorlar."]]],
+  tr: "<p>Türkçenin “-ecek”i üç yapıya bölünür. Seçmek için kendine sor: <b>Kararı şimdi mi verdim?</b> → will. <b>Önceden mi?</b> → going to. <b>Başka biriyle ayarladık mı, saati belli mi?</b> → Present Continuous.</p><p>Teklif sorusunda “-eyim mi?” → <i><b>Shall I</b> open the window?</i></p>",
+  mistakes: [["I will to visit you.", "I will visit you.", "will + yalın fiil."], ["I'm going buy a car.", "I'm going to buy a car.", "going to: to unutulmaz."], ["The phone is ringing. I'm going to answer it.", "The phone is ringing. I'll answer it.", "Anlık karar → will."]],
+  ex: [["Shall I carry your bag?", "Çantanı taşıyayım mı?"], ["What are you doing this weekend?", "Bu hafta sonu ne yapıyorsun?"], ["I don't think it will be easy.", "Kolay olacağını sanmıyorum."]],
+  q: [["A: I've lost my pen. B: Don't worry, I ___ you mine.", ["'ll lend", "'m going to lend", "lend"], 0, "Anlık teklif → will."], ["I ___ dinner with Ece tonight; we booked a table.", ["'m having", "'ll have", "have"], 0, "Ayarlanmış randevu → Present Continuous."], ["___ I open the window? It's hot.", ["Shall", "Will", "Am"], 0, "Teklif: Shall I...?"]] },
+
+'a2-comp': {
+  what: "<p>Karşılaştırma sıfatları iki şeyi kıyaslar (<b>daha</b> uzun), en üstünlük sıfatları bir grubun içinde en uç olanı gösterir (<b>en</b> uzun). Türkçede “daha” ve “en” kelimelerini sıfatın önüne koyarız; İngilizcede sıfatın uzunluğuna göre iki yol vardır.</p>",
+  form: [["Tek heceli", "-er / the -est", "cheap → cheaper → the cheapest"], ["-e ile biten", "-r / -st", "nice → nicer → the nicest"], ["Sessiz + y", "-ier / -iest", "happy → happier → the happiest"], ["Kısa sesli + sessiz", "son harf ikilenir", "big → bigger → the biggest"], ["İki ve daha fazla heceli", "more / the most", "expensive → more expensive → the most expensive"], ["Düzensiz", "good → better → best · bad → worse → worst · far → further → furthest", ""]],
+  uses: [
+    ["İki şeyi kıyaslamak: than", "“-den daha” için than.", ["My car is older than yours.", "Arabam seninkinden daha eski."], ["Trains are more comfortable than buses.", "Trenler otobüslerden daha rahat."]],
+    ["En uç olan: the -est / the most", "Bir grup içinde; genelde in / of ile.", ["It's the tallest building in the city.", "Şehrin en yüksek binası."], ["She's the most patient person I know.", "Tanıdığım en sabırlı kişi."]],
+    ["Eşitlik: as ... as", "“... kadar” demek; olumsuzda not as ... as.", ["He's as tall as his brother.", "Ağabeyi kadar uzun."], ["This film isn't as good as the book.", "Bu film kitap kadar iyi değil."]],
+    ["Farkın büyüklüğü", "much, a lot, a bit, slightly ile.", ["This phone is much cheaper.", "Bu telefon çok daha ucuz."], ["I feel a bit better today.", "Bugün biraz daha iyiyim."]]],
+  tr: "<p>Türkçede her sıfatın önüne “daha” koyarız; İngilizcede ya <b>-er</b> ya <b>more</b> kullanılır, <b>ikisi birden asla</b>: <s>more cheaper</s>.</p><p>“-den” karşılığı <b>than</b>'dır (<s>from</s> değil): <i>taller <b>than</b> me</i>.</p><p>“Çok daha” için <b>very</b> değil <b>much</b>: <i><b>much</b> bigger</i> (<s>very bigger</s>).</p>",
+  mistakes: [["She is more taller than me.", "She is taller than me.", "-er ile more birlikte kullanılmaz."], ["Ankara is bigger from Bursa.", "Ankara is bigger than Bursa.", "-den → than."], ["This is the most good restaurant.", "This is the best restaurant.", "good → best."]],
+  ex: [["Today is hotter than yesterday.", "Bugün dünden daha sıcak."], ["This is the worst day of my life!", "Hayatımın en kötü günü!"], ["My English is getting better and better.", "İngilizcem gittikçe daha iyi oluyor."]],
+  q: [["This exercise is ___ than the first one.", ["easier", "more easy", "easyer"], 0, "Sessiz + y → -ier."], ["Today is ___ hotter than yesterday.", ["much", "very", "more"], 0, "Fark için much."], ["It was the ___ day of the year.", ["hottest", "hotest", "most hot"], 0, "hot → hottest (t ikilenir)."]] },
+
+'a2-count': {
+  what: "<p>Miktar sözcükleri bir şeyin ne kadar olduğunu söyler. Hangisini seçeceğin iki şeye bağlıdır: isim <b>sayılabilir mi</b> (books) yoksa <b>sayılamaz mı</b> (water)? Ve cümle <b>olumlu mu</b>, olumsuz/soru mu?</p><p>“Çok” için <b>many / much / a lot of</b>, “birkaç / biraz” için <b>a few / a little</b>, “çok az, yetersiz” için <b>few / little</b>.</p>",
+  form: [["Sayılabilen (çoğul)", "many · a few · few · a lot of · How many?", "many friends, a few days"], ["Sayılamayan", "much · a little · little · a lot of · How much?", "much time, a little milk"], ["İkisi de", "a lot of / lots of · some · any · no", "a lot of people, a lot of money"]],
+  uses: [
+    ["Olumluda a lot of", "Günlük dilde much/many olumluda resmî duyulur.", ["We've got a lot of time.", "Çok vaktimiz var."], ["She has lots of friends.", "Çok arkadaşı var."]],
+    ["Olumsuz ve soruda much / many", "En doğal kullanım.", ["I don't have much money.", "Fazla param yok."], ["Are there many hotels in your town?", "Kasabanda çok otel var mı?"]],
+    ["a few / a little: biraz, yeterli", "Olumlu bir anlamı vardır: az ama yeter.", ["I have a few minutes. Let's talk.", "Birkaç dakikam var. Konuşalım."], ["Add a little salt.", "Biraz tuz ekle."]],
+    ["few / little: çok az, yetersiz", "Olumsuz bir anlamı vardır: neredeyse hiç.", ["Few people came; it was a bit sad.", "Çok az kişi geldi; biraz hüzünlüydü."], ["There's little hope.", "Pek umut yok."]],
+    ["too much / too many / enough", "Fazla ya da yeterli.", ["There are too many cars in the city.", "Şehirde çok fazla araba var."], ["Do we have enough chairs?", "Yeterli sandalyemiz var mı?"]]],
+  tr: "<p>Türkçede “çok” tek kelimedir; İngilizcede isme göre değişir: çok <b>kitap</b> → many books, çok <b>su</b> → much water.</p><p>“<b>Az</b> param var ama yeter” → <i>a little money</i>; “<b>çok az</b> param var, yetmiyor” → <i>little money</i>. Tek harf (a) anlamı tamamen değiştirir.</p><p>“Biraz” sayılabilenle <b>a few</b> olur: <i>a few apples</i> (<s>a little apples</s>).</p>",
+  mistakes: [["How much people came?", "How many people came?", "people sayılabilir → many."], ["I have many homework.", "I have a lot of homework.", "homework sayılamaz."], ["I have a little friends.", "I have a few friends.", "Sayılabilen → a few."]],
+  ex: [["How much does it cost?", "Ne kadar tutuyor?"], ["There are only a few eggs left.", "Sadece birkaç yumurta kaldı."], ["I've eaten too much!", "Çok fazla yedim!"]],
+  q: [["There's too ___ traffic in the morning.", ["much", "many", "few"], 0, "traffic sayılamaz."], ["Only ___ students passed. Most failed.", ["a few", "a little", "much"], 0, "Sayılabilen, az ama var."], ["We don't have ___ eggs. Let's buy some.", ["enough", "much", "a little"], 0, "Yeterli değil → not enough."]] },
+
+'a2-manner': {
+  what: "<p>Durum zarfları bir işin <b>nasıl</b> yapıldığını anlatır: yavaşça, dikkatlice, iyi. Türkçede genelde sıfatı aynen kullanırız (“<b>Hızlı</b> konuşuyor”); İngilizcede sıfata çoğunlukla <b>-ly</b> eklenir: <i>She speaks <b>quickly</b></i>.</p><p>Temel kural: <b>sıfat ismi</b> (a quick answer), <b>zarf fiili</b> (answer quickly) niteler.</p>",
+  form: [["Çoğu sıfat", "+ ly", "slow → slowly, quiet → quietly"], ["-y ile biten", "y → ily", "easy → easily, happy → happily"], ["-le ile biten", "e → y", "gentle → gently, terrible → terribly"], ["Düzensiz", "good → <b>well</b> · fast → fast · hard → hard · late → late · early → early", ""]],
+  uses: [
+    ["Fiilin nasıl yapıldığı", "Zarf genelde fiilden ya da nesneden sonra gelir.", ["She closed the door quietly.", "Kapıyı sessizce kapattı."], ["Drive carefully!", "Dikkatli sür!"]],
+    ["Ne kadar iyi", "good değil well.", ["He plays the guitar well.", "Gitarı iyi çalıyor."], ["Did you sleep well?", "İyi uyudun mu?"]],
+    ["Sıfat mı, zarf mı?", "be, look, feel, smell, taste gibi duyu/durum fiillerinden sonra sıfat gelir.", ["You look happy.", "Mutlu görünüyorsun."], ["This soup tastes good.", "Bu çorbanın tadı güzel."]]],
+  more: "<p><b>Dikkat, anlam değişir:</b> <i>hard</i> (sıkı, çok) ↔ <i>hardly</i> (neredeyse hiç); <i>late</i> (geç) ↔ <i>lately</i> (son zamanlarda). <i>I work hard</i> = Çok çalışırım; <i>I hardly work</i> = Neredeyse hiç çalışmam.</p>",
+  tr: "<p>Türkçede “güzel konuşuyor, hızlı yürüyor” deriz; İngilizcede fiili niteleyen kelime zarf olmalı: <i>She speaks <b>beautifully</b></i>, <i>He walks <b>fast</b></i>.</p><p>“İyi” fiili niteliyorsa <b>well</b>: <i>She cooks <b>well</b></i> (<s>She cooks good</s>). Ama “iyiyim” (sağlık) da <b>well</b>: <i>I'm well, thanks.</i></p>",
+  mistakes: [["He speaks English very good.", "He speaks English very well.", "Fiili niteleyen → well."], ["Please drive slow.", "Please drive slowly.", "Fiil → zarf."], ["I worked hardly yesterday.", "I worked hard yesterday.", "hardly = neredeyse hiç."]],
+  ex: [["She answered the question correctly.", "Soruyu doğru cevapladı."], ["The time passed quickly.", "Zaman hızla geçti."], ["I can hardly hear you.", "Seni neredeyse hiç duyamıyorum."]],
+  q: [["The flowers smell ___.", ["lovely", "lovelily", "lovingly"], 0, "smell + sıfat."], ["I'm so tired. I could ___ keep my eyes open.", ["hardly", "hard", "hardy"], 0, "hardly = neredeyse hiç."], ["She is a ___ dancer. She dances ___.", ["beautiful / beautifully", "beautifully / beautiful", "beautiful / beautiful"], 0, "İsimden önce sıfat, fiilden sonra zarf."]] },
+
+'a2-pp': {
+  z: 'z-pp',
+  what: "<p>Present Perfect, geçmişi <b>şimdiye bağlar</b>. Olay geçmişte olmuştur ama ne zaman olduğu önemli değildir; önemli olan bugüne etkisi ya da deneyim olmasıdır.</p><p>Bu konuda en çok kullanılan beş kelimeyi öğren: <b>ever</b> (hiç, soruda), <b>never</b> (hiç ... -medim), <b>just</b> (az önce), <b>already</b> (çoktan, şimdiden), <b>yet</b> (henüz; olumsuz ve soruda, sonda).</p>",
+  form: [["Olumlu", "have / has + V3", "I've finished."], ["Olumsuz", "haven't / hasn't + V3", "She hasn't arrived."], ["Soru", "Have / Has + özne + V3?", "Have you eaten?"], ["Kelimelerin yeri", "ever, never, just, already: have ile V3 arasında · yet: sonda", "I've just eaten. Have you finished yet?"]],
+  uses: [
+    ["Deneyim: ever / never", "Hayatın boyunca, zaman belirtmeden.", ["Have you ever ridden a horse?", "Hiç ata bindin mi?"], ["I've never been to Spain.", "Hiç İspanya'ya gitmedim."]],
+    ["Az önce: just", "Çok kısa süre önce olmuş.", ["She's just left.", "Az önce çıktı."], ["I've just heard the news.", "Haberi şimdi duydum."]],
+    ["Beklenenden erken: already", "“Çoktan, şimdiden.”", ["I've already done it.", "Onu çoktan yaptım."], ["Has he already gone?", "Gitti mi bile?"]],
+    ["Henüz: yet", "Olumsuz ve soruda, cümle sonunda.", ["I haven't decided yet.", "Henüz karar vermedim."], ["Have you called her yet?", "Onu aradın mı?"]]],
+  tr: "<p>Türkçede bu cümleleri “-di” ile söyleriz (“Hiç Paris'e gittin mi?”), bu yüzden Past Simple'a kaçmak kolaydır. Kural: <b>zaman söylemiyorsan ve deneyim / sonuç anlatıyorsan</b> Present Perfect.</p><p>Zaman söylediğin anda Past Simple'a geçersin: <i>I've been to Paris. I <b>went</b> there <b>in 2019</b>.</i></p>",
+  mistakes: [["Did you ever see a ghost?", "Have you ever seen a ghost?", "Deneyim sorusu → Present Perfect."], ["I have finished it yesterday.", "I finished it yesterday.", "yesterday → Past Simple."], ["I haven't yet finished.", "I haven't finished yet.", "yet sonda."]],
+  ex: [["I've never seen snow.", "Hiç kar görmedim."], ["Have you finished your coffee yet?", "Kahveni bitirdin mi?"], ["We've already booked the hotel.", "Oteli çoktan ayırttık."]],
+  q: [["Have you ___ tried Thai food?", ["ever", "yet", "already"], 0, "Deneyim sorusu: ever."], ["I've ___ had lunch, so I'm not hungry.", ["just", "yet", "ever"], 0, "Az önce: just."], ["Which is correct?", ["She hasn't replied yet.", "She hasn't yet replied to.", "She didn't replied yet."], 0, "hasn't + V3 ... yet."]] },
+
+'a2-must': {
+  what: "<p>Bu modal fiiller bir şeyin <b>gerekli, zorunlu ya da tavsiye edilen</b> olduğunu söyler. Hepsi Türkçede “-meli” ya da “-mek zorunda” diye çevrilebilir ama güçleri ve anlamları farklıdır.</p><p>En önemli ayrım olumsuzlarda: <b>mustn't</b> = yasak (yapma!), <b>don't have to</b> = gerek yok (istersen yap).</p>",
+  form: [["should", "tavsiye: should / shouldn't + yalın fiil", "You should rest."], ["must", "güçlü zorunluluk, kural: must / mustn't + yalın fiil", "You must wear a seatbelt."], ["have to", "dışarıdan gelen zorunluluk: have to / has to / had to", "She has to work late."], ["don't have to", "gerek yok", "You don't have to come."]],
+  uses: [
+    ["Tavsiye: should", "Bir şeyin iyi bir fikir olduğunu söylemek.", ["You should drink more water.", "Daha çok su içmelisin."], ["You shouldn't eat so much sugar.", "Bu kadar şeker yememelisin."]],
+    ["Kural ve kendi kararın: must", "Yazılı kurallar ve konuşanın güçlü inancı.", ["Passengers must show their tickets.", "Yolcular biletlerini göstermelidir."], ["I must call my mum tonight.", "Bu akşam annemi mutlaka aramalıyım."]],
+    ["Dış zorunluluk: have to", "İş, okul, kanun gibi dışarıdan gelen zorunluluklar.", ["I have to wear a uniform at work.", "İşte üniforma giymek zorundayım."], ["Do you have to work on Saturdays?", "Cumartesi çalışmak zorunda mısın?"]],
+    ["Yasak ve gerek yok", "mustn't ile don't have to arasındaki büyük fark.", ["You mustn't smoke here.", "Burada sigara içmemelisin (yasak)."], ["You don't have to bring anything.", "Bir şey getirmene gerek yok."]],
+    ["Geçmiş", "must'ın geçmişi yoktur; had to kullanılır.", ["I had to wait for an hour.", "Bir saat beklemek zorunda kaldım."], ["We didn't have to pay.", "Ödemek zorunda kalmadık."]]],
+  tr: "<p>Türkçede “gelmek zorunda değilsin” ile “gelmemelisin” çok farklıdır; İngilizcede de öyle: <b>don't have to</b> (zorunda değilsin) ≠ <b>mustn't</b> (yapmamalısın, yasak).</p><p>“-meli” tavsiye anlamındaysa <b>should</b>, kural anlamındaysa <b>must</b>. Günlük tavsiyelerde must fazla serttir.</p>",
+  mistakes: [["You must to go.", "You must go.", "must + yalın fiil."], ["She have to work.", "She has to work.", "she → has to."], ["You mustn't pay; it's free.", "You don't have to pay; it's free.", "Gerek yok → don't have to."]],
+  ex: [["You should try this restaurant.", "Bu restoranı denemelisin."], ["Students must not use phones during the exam.", "Öğrenciler sınavda telefon kullanmamalıdır."], ["I had to leave early yesterday.", "Dün erken çıkmak zorunda kaldım."]],
+  q: [["It's a secret. You ___ tell anyone.", ["mustn't", "don't have to", "shouldn't to"], 0, "Yasak → mustn't."], ["Yesterday I ___ get up at five.", ["had to", "must", "have to"], 0, "Geçmiş zorunluluk → had to."], ["It's Saturday tomorrow. I ___ go to work.", ["don't have to", "mustn't", "haven't"], 0, "Gerek yok → don't have to."]] },
+
+'a2-ingto': {
+  what: "<p>İki fiil arka arkaya geldiğinde ikincisinin biçimini <b>birinci fiil</b> belirler: bazı fiillerden sonra <b>-ing</b>, bazılarından sonra <b>to + fiil</b> gelir. Türkçede bu ayrım yoktur (“yüzmeyi severim, yüzmek istiyorum”), bu yüzden en iyi yol fiilleri gruplarıyla öğrenmektir.</p>",
+  form: [["+ -ing", "enjoy, finish, mind, avoid, keep, stop, practise, suggest, miss", "I enjoy reading."], ["+ to + fiil", "want, need, decide, hope, plan, learn, agree, promise, refuse, would like", "I want to learn."], ["İkisi de (aynı anlam)", "like, love, hate, start, begin, prefer", "I like swimming / to swim."], ["Edattan sonra", "hep -ing: interested in, good at, afraid of, before, after, without", "I'm good at cooking."]],
+  uses: [
+    ["Zevk ve alışkanlık: -ing", "Yapmaktan hoşlandığın ya da bitirdiğin işler.", ["I don't mind waiting.", "Beklemek benim için sorun değil."], ["Have you finished cleaning?", "Temizlemeyi bitirdin mi?"]],
+    ["İstek, plan, karar: to", "Geleceğe dönük fiiller genelde to alır.", ["We decided to stay at home.", "Evde kalmaya karar verdik."], ["She hopes to find a job soon.", "Yakında iş bulmayı umuyor."]],
+    ["Edattan sonra: -ing", "Edattan sonra asla to + fiil gelmez.", ["Thanks for helping me.", "Yardım ettiğin için teşekkürler."], ["Wash your hands before eating.", "Yemekten önce ellerini yıka."]],
+    ["would like + to", "“İsterim” anlamında kibar istek.", ["I'd like to book a table.", "Bir masa ayırtmak istiyorum."], ["Would you like to join us?", "Bize katılmak ister misin?"]]],
+  more: "<p><b>stop</b> ile anlam değişir: <i>I stopped <b>smoking</b></i> (sigarayı bıraktım) · <i>I stopped <b>to smoke</b></i> (sigara içmek için durdum).</p>",
+  tr: "<p>Türkçede ikinci fiil hep “-mek/-meyi” olur; İngilizcede ilk fiile bakmak gerekir. Bir ipucu: <b>gelecekteki bir hedefe</b> yönelen fiiller (want, plan, hope, decide) genelde <b>to</b>; <b>yaşanan, süren</b> bir şeyi anlatanlar (enjoy, finish, mind) genelde <b>-ing</b> alır.</p>",
+  mistakes: [["I enjoy to cook.", "I enjoy cooking.", "enjoy + -ing."], ["I want going home.", "I want to go home.", "want + to."], ["I'm interested in learn Spanish.", "I'm interested in learning Spanish.", "Edattan sonra -ing."]],
+  ex: [["I'm thinking about changing my job.", "İşimi değiştirmeyi düşünüyorum."], ["He promised to call me.", "Beni arayacağına söz verdi."], ["Do you mind opening the window?", "Pencereyi açar mısın? (Sakıncası var mı?)"]],
+  q: [["Would you mind ___ a little?", ["waiting", "to wait", "wait"], 0, "mind + -ing."], ["I'm looking forward to ___ you.", ["seeing", "see", "saw"], 0, "to burada edattır → -ing."], ["She agreed ___ us.", ["to help", "helping", "help"], 0, "agree + to."]] },
+
+'a2-if1': {
+  what: "<p>Koşul cümleleri iki parçadan oluşur: <b>koşul</b> (if ...) ve <b>sonuç</b>. First Conditional, gelecekte <b>gerçekten olabilecek</b> bir durumu ve bunun muhtemel sonucunu anlatır: <i>If it rains, we'll stay home</i> = Yağmur yağarsa evde kalırız.</p><p>Altın kural: <b>if bölümünde will kullanılmaz</b>; anlam gelecek olsa da geniş zaman kullanılır.</p>",
+  form: [["Koşul", "If + Present Simple", "If you study,"], ["Sonuç", "will / won't + yalın fiil", "you'll pass."], ["Sonuçta başka modal", "can, may, should, must da olabilir", "If you're tired, you should rest."], ["Sonuçta emir", "If + Present Simple, emir", "If you see him, tell him."]],
+  uses: [
+    ["Olası gelecek durum", "Gerçekleşme ihtimali yüksek koşullar.", ["If I finish early, I'll call you.", "Erken bitirirsem seni ararım."], ["If you don't hurry, you'll miss the bus.", "Acele etmezsen otobüsü kaçırırsın."]],
+    ["Uyarı ve tehdit", "Bir şey yapılırsa ne olacağını söylemek.", ["If you touch it, it'll break.", "Dokunursan kırılır."], ["If you're late again, you'll lose your job.", "Bir daha geç kalırsan işini kaybedersin."]],
+    ["unless = if ... not", "“-medikçe, -mezse.”", ["I won't go unless you come.", "Sen gelmezsen ben de gitmem."], ["Unless it rains, we'll have a picnic.", "Yağmur yağmazsa piknik yapacağız."]],
+    ["Zaman bağlaçları", "when, as soon as, before, after, until'den sonra da will kullanılmaz.", ["I'll call you when I arrive.", "Varınca seni ararım."], ["Wait here until I come back.", "Ben dönene kadar burada bekle."]]],
+  more: "<p><b>Zero Conditional</b> (her zaman doğru olan sonuçlar): If + Present Simple, Present Simple. <i>If you heat ice, it melts.</i> Bunu B1'de ayrıntılı göreceksin.</p>",
+  tr: "<p>Türkçede koşul eki fiile gelir (gel<b>ir</b>se); İngilizcede <b>if</b> ayrı bir kelimedir ve cümlenin başına gelir.</p><p>Türkçe “gelecek” düşüncesiyle <s>If it will rain</s> demek çok yaygın bir hatadır. Türkçede de “yağacaksa” değil “yağarsa” deriz; İngilizcede de <b>if it rains</b>.</p><p>Aynı kural “-ince, -dığında” için de geçerli: “Varınca ararım” → <i>When I <b>arrive</b>, I'll call</i> (<s>When I will arrive</s>).</p>",
+  mistakes: [["If it will be sunny, we'll go out.", "If it is sunny, we'll go out.", "if bölümünde will yok."], ["I'll call you when I will get home.", "I'll call you when I get home.", "when bölümünde de will yok."], ["Unless you don't study, you'll fail.", "Unless you study, you'll fail.", "unless zaten olumsuzdur."]],
+  ex: [["If you need help, just ask.", "Yardıma ihtiyacın olursa sor yeter."], ["As soon as I hear anything, I'll let you know.", "Bir şey duyar duymaz sana haber veririm."], ["If we leave now, we'll get there by six.", "Şimdi çıkarsak altıya kadar orada oluruz."]],
+  q: [["I'll text you as soon as I ___ home.", ["get", "will get", "got"], 0, "Zaman bağlacından sonra geniş zaman."], ["You won't pass ___ you study harder.", ["unless", "if", "when"], 0, "unless = if not."], ["If you see Ali, ___ him to call me.", ["tell", "will tell", "told"], 0, "Sonuç emir olabilir."]] },
+
+'a2-poss': {
+  what: "<p>İyelik zamirleri (mine, yours, his...) bir ismin yerine geçerek “<b>benimki, seninki</b>” anlamını verir. Kendilerinden sonra <b>isim gelmez</b>; isim zaten anlaşıldığı için tekrar etmeyiz.</p><p>Karşılaştır: <i>This is <b>my</b> bag</i> (iyelik sıfatı + isim) → <i>This bag is <b>mine</b></i> (iyelik zamiri, tek başına).</p>",
+  form: [["Sıfat → zamir", "my → mine · your → yours · his → his · her → hers · our → ours · their → theirs", ""], ["Kişi adı", "Ali's → Ali's (benzer)", "The red car is Ali's."], ["of + zamir", "a friend of mine (arkadaşlarımdan biri)", "She's a colleague of ours."]],
+  uses: [
+    ["Tekrardan kaçınmak", "İsmi ikinci kez söylememek için.", ["Your phone is newer than mine.", "Senin telefonun benimkinden yeni."], ["Their kids are older than ours.", "Onların çocukları bizimkilerden büyük."]],
+    ["Whose sorusunun cevabı", "Kimin olduğunu söylemek.", ["Whose coat is this? — It's hers.", "Bu palto kimin? — Onunki."], ["Is this yours?", "Bu senin mi?"]],
+    ["a friend of mine", "“Arkadaşlarımdan biri.”", ["A friend of mine works there.", "Bir arkadaşım orada çalışıyor."], ["He's a neighbour of ours.", "Komşularımızdan biri."]]],
+  tr: "<p>Türkçede “benimki” bir ektir (-ki); İngilizcede ayrı bir kelimedir: <b>mine</b>.</p><p>Bu zamirlerde <b>kesme işareti yoktur</b>: <i>yours, hers, ours, theirs</i> (<s>your's, her's</s>).</p><p>“Bir arkadaşım” derken <i>a friend of mine</i> çok doğaldır; <s>a my friend</s> denmez.</p>",
+  mistakes: [["This is mine book.", "This is my book. / This book is mine.", "İsimden önce my."], ["Is this pen your's?", "Is this pen yours?", "Kesme işareti yok."], ["She's a friend of me.", "She's a friend of mine.", "of + iyelik zamiri."]],
+  ex: [["My car is red. Hers is blue.", "Benim arabam kırmızı. Onunki mavi."], ["These aren't our seats; ours are over there.", "Bunlar bizim koltuklarımız değil; bizimkiler şurada."], ["Is that bag yours or Ali's?", "O çanta senin mi, Ali'nin mi?"]],
+  q: [["My bike is old, but ___ is new. (my sister)", ["hers", "her", "her's"], 0, "Kadın sahip → hers."], ["I met an old friend of ___ yesterday.", ["mine", "my", "me"], 0, "a friend of mine."], ["Which is correct?", ["The choice is yours.", "The choice is your.", "The choice is your's."], 0, "Tek başına yours, kesmesiz."]] }
+});
+
+/* Gramer konularının derin anlatımı: B1. Alanların açıklaması g-d-a1.js'te. */
+DATA.gDetail = Object.assign(DATA.gDetail || {}, {
+'b1-pp': {
+  z: 'z-pp',
+  what: "<p>Türkçe konuşanların İngilizcede en çok karıştırdığı iki zaman: ikisi de Türkçeye çoğu zaman <b>-di</b> ile çevrilir. Seçimi tek bir soru belirler: <b>Olay bitmiş, zamanı belli bir geçmiş dilimde mi?</b> Evetse Past Simple, değilse ve şimdiyle bağlantılıysa Present Perfect.</p>",
+  form: [["Past Simple", "bitmiş zaman: yesterday, last ..., ago, in 2019, when ...", "I saw her yesterday."], ["Present Perfect", "zaman yok ya da süren dönem: ever, never, just, already, yet, so far, today, this week", "I've seen her today."], ["Süre: for / since", "for + süre (for 3 years) · since + başlangıç (since 2020)", "I've lived here for 3 years."]],
+  uses: [
+    ["Deneyim → Present Perfect, ayrıntı → Past Simple", "Önce deneyimi söyleriz, ayrıntıya geçince zaman belirli olur.", ["Have you ever been to Rome? — Yes, I went there in 2022.", "Hiç Roma'ya gittin mi? — Evet, 2022'de gittim."], ["I've met him. We met at a conference.", "Onunla tanıştım. Bir konferansta tanıştık."]],
+    ["Hâlâ süren → Present Perfect", "Durum hâlâ devam ediyor.", ["She has worked here since 2018.", "2018'den beri burada çalışıyor."], ["How long have you known each other?", "Ne zamandır tanışıyorsunuz?"]],
+    ["Bitmiş → Past Simple", "Durum artık yok.", ["She worked here from 2018 to 2021.", "2018'den 2021'e kadar burada çalıştı."], ["My grandfather lived in Rize all his life.", "Dedem bütün hayatını Rize'de geçirdi (artık hayatta değil)."]],
+    ["Sonuç şimdi → Present Perfect", "Geçmişteki olayın etkisi şu an görülüyor.", ["I've cut my finger.", "Parmağımı kestim (kanıyor)."], ["Someone has taken my umbrella!", "Biri şemsiyemi almış!"]],
+    ["Bitmemiş zaman dilimi", "today / this week hâlâ sürüyorsa Present Perfect, bittiyse Past Simple.", ["I've had three coffees this morning.", "Bu sabah üç kahve içtim (sabah sürüyor)."], ["I had three coffees this morning.", "Bu sabah üç kahve içtim (artık öğleden sonra)."]]],
+  tr: "<p>Türkçe ipucu yanıltır: “5 yıldır burada yaşıyorum” şimdiki zaman gibi görünür ama İngilizcede <b>Present Perfect</b>. “Dün kaybettim” ise <b>Past Simple</b>.</p><p><b>When</b> ile başlayan sorular belirli zaman sorar: <i>When <b>did</b> you arrive?</i> (<s>When have you arrived?</s>).</p>",
+  mistakes: [["When have you arrived?", "When did you arrive?", "When → Past Simple."], ["I know him for ten years.", "I've known him for ten years.", "Süre + hâlâ → Present Perfect."], ["I've seen that film last week.", "I saw that film last week.", "last week → Past Simple."]],
+  ex: [["I've lost my wallet. I think I left it on the bus.", "Cüzdanımı kaybettim. Sanırım otobüste unuttum."], ["We haven't seen each other since university.", "Üniversiteden beri görüşmedik."], ["Did you watch the match last night?", "Dün geceki maçı izledin mi?"]],
+  q: [["How long ___ in this flat?", ["have you lived", "do you live", "did you live"], 0, "Hâlâ süren → Present Perfect."], ["Shakespeare ___ many plays.", ["wrote", "has written", "have written"], 0, "Yazar hayatta değil, bitmiş dönem."], ["I ___ her since we left school.", ["haven't seen", "didn't see", "don't see"], 0, "since → Present Perfect."]] },
+
+'b1-ppc': {
+  z: 'z-ppc',
+  what: "<p>Present Perfect Continuous, geçmişte başlayıp <b>şimdiye kadar süren</b> bir eylemi, eylemin <b>süresine</b> vurgu yaparak anlatır. Türkçede “<b>-dır ... -iyor</b>” diye söyleriz: “İki saattir bekliyorum.”</p><p>Present Perfect ile farkı: Present Perfect <b>sonuca ve miktara</b>, continuous <b>sürece ve süreye</b> bakar.</p>",
+  form: [["Olumlu", "have / has been + fiil-ing", "I've been working all day."], ["Olumsuz", "haven't / hasn't been + fiil-ing", "She hasn't been sleeping well."], ["Soru", "Have / Has + özne + been + fiil-ing?", "How long have you been waiting?"]],
+  uses: [
+    ["Süren eylem + süre", "for / since / all day ile.", ["I've been studying for three hours.", "Üç saattir ders çalışıyorum."], ["It's been snowing since last night.", "Dün geceden beri kar yağıyor."]],
+    ["Yeni bitmiş, izi görülen", "Sonucu şu an görünüyor.", ["Why are you out of breath? — I've been running.", "Neden nefes nefesesin? — Koşuyordum."], ["The kitchen smells great. Have you been baking?", "Mutfak harika kokuyor. Kek mi yapıyordun?"]],
+    ["Süreç ↔ sonuç", "Aynı fiil, farklı vurgu.", ["I've been painting the room.", "Odayı boyuyorum (henüz bitmedi, ellerim boyalı)."], ["I've painted the room.", "Odayı boyadım (bitti)."]]],
+  tr: "<p>“-dır ... -iyorum” yapısını gördüğünde aklına bu zaman gelsin. Türkçedeki şimdiki zaman (-iyor) seni Present Continuous'a çeker, ama süre (for, since) varsa İngilizcede <b>have been + -ing</b> gerekir.</p>",
+  mistakes: [["I'm learning English for five years.", "I've been learning English for five years.", "Süre + şimdiye kadar."], ["How long are you waiting?", "How long have you been waiting?", "How long + have been + -ing."], ["I've been having this car since 2015.", "I've had this car since 2015.", "have (sahip olmak) durum fiilidir."]],
+  ex: [["We've been talking about you.", "Senden bahsediyorduk."], ["She's been working too hard lately.", "Son zamanlarda çok fazla çalışıyor."], ["How long has it been raining?", "Ne zamandır yağmur yağıyor?"]],
+  q: [["I'm so tired. I ___ all day.", ["'ve been working", "'m working", "worked"], 0, "Süreç, izi görülen yorgunluk."], ["She ___ five kilos this year.", ["has lost", "has been losing", "is losing"], 0, "Miktar → Present Perfect."], ["Which is correct?", ["We've been living here since 2019.", "We are living here since 2019.", "We live here since 2019."], 0, "since + şimdiye kadar → have been + -ing."]] },
+
+'b1-pastperf': {
+  z: 'z-pastp',
+  what: "<p>Past Perfect, geçmişteki iki olaydan <b>daha önce olanı</b> gösterir: “geçmişin geçmişi”. Türkçede <b>-mıştı</b> ekine karşılık gelir: <i>The film <b>had started</b></i> = Film başlamıştı.</p><p>Bir hikâyeyi anlatırken geriye dönüp “o zamandan önce ne olmuştu?” demenin yoludur.</p>",
+  form: [["Olumlu", "had + V3", "She had left."], ["Olumsuz", "hadn't + V3", "I hadn't eaten."], ["Soru", "Had + özne + V3?", "Had you met him before?"], ["Bağlaçlar", "when, before, after, by the time, because, as soon as", "By the time we arrived, they had gone."]],
+  uses: [
+    ["Önce olan olay", "İki geçmiş olayın sırasını netleştirmek.", ["When I got home, my wife had cooked dinner.", "Eve geldiğimde karım yemeği pişirmişti."], ["The meeting had finished before I arrived.", "Ben gelmeden toplantı bitmişti."]],
+    ["Geçmişteki sebep", "O andaki durumun nedeni.", ["She was upset because she had failed the exam.", "Sınavdan kaldığı için üzgündü."], ["I couldn't pay because I had left my wallet at home.", "Cüzdanımı evde unuttuğum için ödeyemedim."]],
+    ["O ana kadar deneyim", "never / ever / before ile.", ["I had never flown before 2015.", "2015'ten önce hiç uçmamıştım."], ["It was the best meal I had ever had.", "Hayatımda yediğim en iyi yemekti."]]],
+  tr: "<p>Türkçedeki <b>-mıştı</b> ile çoğunlukla örtüşür. İngilizcede sıra zaten açıksa (before, after) Past Simple da yeterlidir: <i>I left after she arrived.</i> Past Perfect, sıranın önemli ya da belirsiz olduğu yerde kullanılır.</p>",
+  mistakes: [["When we arrived, the train already left.", "When we arrived, the train had already left.", "Önce olan → had + V3."], ["I had saw it before.", "I had seen it before.", "had + V3 (seen)."], ["Before I came here, I have never seen the sea.", "Before I came here, I had never seen the sea.", "Geçmişteki bir ana kadar → had."]],
+  ex: [["They had already eaten when we got there.", "Biz oraya vardığımızda çoktan yemişlerdi."], ["Had you ever been abroad before that trip?", "O geziden önce hiç yurt dışına çıkmış mıydın?"], ["I realised I had forgotten my passport.", "Pasaportumu unuttuğumu fark ettim."]],
+  q: [["The streets were wet because it ___.", ["had rained", "has rained", "rains"], 0, "Önceki sebep → had rained."], ["After she ___ her work, she went home.", ["had finished", "has finished", "finishes"], 0, "Önce iş bitti."], ["It was the first time I ___ a camel.", ["had ridden", "rode", "have ridden"], 0, "O ana kadar deneyim → had + V3."]] },
+
+'b1-used': {
+  what: "<p><b>used to</b>, geçmişte düzenli olarak yapılan ya da süren ama <b>artık olmayan</b> şeyleri anlatır. Türkçedeki “<b>eskiden ...-ırdım</b>” yapısına karşılık gelir: <i>I used to smoke</i> = Eskiden sigara içerdim (artık içmiyorum).</p><p><b>would</b> da geçmişteki tekrarlanan eylemler için kullanılabilir, ama durumlar için değil.</p>",
+  form: [["Olumlu", "used to + yalın fiil", "I used to live in Konya."], ["Olumsuz", "didn't <b>use</b> to + yalın fiil", "I didn't use to like fish."], ["Soru", "Did + özne + <b>use</b> to ...?", "Did you use to play football?"], ["would", "would + yalın fiil (yalnız eylem)", "We would swim every day."]],
+  uses: [
+    ["Geçmiş alışkanlık", "Artık yapmadığın şeyler.", ["I used to go to bed very late.", "Eskiden çok geç yatardım."], ["She used to walk to school.", "Eskiden okula yürürdü."]],
+    ["Geçmiş durum", "Artık doğru olmayan durumlar (would kullanılamaz).", ["There used to be a cinema here.", "Burada eskiden bir sinema vardı."], ["He used to have long hair.", "Eskiden uzun saçları vardı."]],
+    ["Anılarda would", "Hikâye anlatırken tekrarlanan eylemler.", ["Every evening, my grandfather would read the newspaper.", "Her akşam dedem gazete okurdu."], ["We would play in the street until dark.", "Hava kararana kadar sokakta oynardık."]]],
+  more: "<p><b>Karıştırılan üç yapı:</b></p><table class=\"g\"><tr><td><i>used to do</i></td><td>eskiden yapardım</td></tr><tr><td><i>be used to doing</i></td><td>bir şeye alışkın olmak: <i>I'm used to getting up early.</i></td></tr><tr><td><i>get used to doing</i></td><td>bir şeye alışmak: <i>I'm getting used to the cold.</i></td></tr></table>",
+  tr: "<p>Türkçede “eskiden” kelimesi ve geniş zamanın geçmişi (-ırdı) ile söyleriz. İngilizcede <b>used to</b> tek başına “eskiden” anlamını taşır; şimdi olmadığını ima eder.</p><p>Şimdiki alışkanlık için used to kullanılmaz: <s>I use to drink tea every morning</s> → <i>I usually drink tea.</i></p>",
+  mistakes: [["I didn't used to like it.", "I didn't use to like it.", "did'den sonra use (d yok)."], ["I use to get up early every day.", "I usually get up early every day.", "Şimdiki alışkanlıkta used to yok."], ["There would be a park here.", "There used to be a park here.", "Durum için would kullanılmaz."]],
+  ex: [["Did you use to have a pet?", "Eskiden evcil hayvanın var mıydı?"], ["I'm not used to driving on the left.", "Soldan araba kullanmaya alışkın değilim."], ["This town used to be very quiet.", "Bu kasaba eskiden çok sessizdi."]],
+  q: [["I ___ like vegetables, but now I love them.", ["didn't use to", "didn't used to", "used not"], 0, "didn't use to."], ["She has lived in London for years, so she's used to ___ on the left.", ["driving", "drive", "drove"], 0, "be used to + -ing."], ["Which is correct?", ["We used to have a dog.", "We would have a dog.", "We use to have a dog."], 0, "Geçmiş durum → used to."]] },
+
+'b1-pass': {
+  what: "<p>Edilgen çatı (Passive), cümlede <b>işi kimin yaptığını değil, neyin yapıldığını</b> öne çıkarır. Türkçedeki <b>-il / -in</b> ekine karşılık gelir: yap<b>ıl</b>dı, yaz<b>ıl</b>mış.</p><p>Yapan kişi bilinmiyorsa, önemsizse ya da herkes biliyorsa passive kullanılır. Haber, bilim ve resmî yazılarda çok yaygındır.</p>",
+  form: [["Present Simple", "am / is / are + V3", "English is spoken here."], ["Past Simple", "was / were + V3", "The bridge was built in 1990."], ["Present Perfect", "has / have been + V3", "The tickets have been sold."], ["Gelecek / modal", "will be / can be / must be + V3", "It will be done tomorrow."], ["Continuous", "is being / was being + V3", "The road is being repaired."]],
+  uses: [
+    ["Yapan bilinmiyor ya da önemsiz", "Önemli olan olay.", ["My car was stolen last night.", "Arabam dün gece çalındı."], ["Rice is grown in many countries.", "Pirinç birçok ülkede yetiştirilir."]],
+    ["Süreç ve talimat", "Bir şeyin nasıl yapıldığı.", ["The milk is heated and then cooled.", "Süt ısıtılır, sonra soğutulur."], ["Applications must be sent by Friday.", "Başvurular cumaya kadar gönderilmelidir."]],
+    ["Yapanı söylemek: by", "Yapan önemliyse ya da yeni bilgiyse.", ["The Mona Lisa was painted by Leonardo.", "Mona Lisa Leonardo tarafından yapıldı."], ["The project was funded by the EU.", "Proje AB tarafından desteklendi."]]],
+  tr: "<p>Türkçede edilgen bir ektir (-il); İngilizcede <b>be + V3</b> ile kurulur ve zaman be fiilinde gösterilir: yapılır (is made), yapıldı (was made), yapılacak (will be made).</p><p>Türkçede edilgen cümlede özne düşebilir (“Burada sigara içilmez”); İngilizcede özne gerekir. Böyle cümleler genelde <i>You can't smoke here</i> ya da <i>Smoking is not allowed here</i> olur.</p>",
+  mistakes: [["The house built in 1950.", "The house was built in 1950.", "be fiili unutulmaz."], ["The letter was wrote by her.", "The letter was written by her.", "be + V3 (written)."], ["The road is repairing now.", "The road is being repaired now.", "Süren edilgen → is being + V3."]],
+  ex: [["This room is cleaned every day.", "Bu oda her gün temizlenir."], ["The match has been cancelled.", "Maç iptal edildi."], ["You will be contacted by our team.", "Ekibimiz sizinle iletişime geçecek."]],
+  q: [["Thousands of emails ___ every second.", ["are sent", "send", "are sending"], 0, "Present passive: are + V3."], ["The new road ___ at the moment.", ["is being built", "is building", "is built"], 0, "Süren edilgen."], ["Which is correct?", ["The windows have been cleaned.", "The windows have cleaned.", "The windows have been clean."], 0, "have been + V3."]] },
+
+'b1-if1': {
+  what: "<p>Koşul cümleleri, koşulun ne kadar <b>gerçekçi</b> olduğuna göre türlere ayrılır. Bu konuda iki tür var:</p><p><b>Type 0</b>: her zaman doğru olan sonuçlar (bilim, genel gerçek). <b>Type 2</b>: şimdi ya da gelecekte <b>gerçek dışı, hayali</b> durumlar. Type 2'de geçmiş zaman kullanılır ama anlam geçmiş değildir; “gerçek değil” demektir.</p>",
+  form: [["Type 0", "If + Present Simple, Present Simple", "If you heat ice, it melts."], ["Type 1 (A2)", "If + Present Simple, will + fiil", "If it rains, I'll stay home."], ["Type 2", "If + Past Simple, would + fiil", "If I had time, I would help."], ["were", "Type 2'de her özneyle were", "If I were you, I'd go."]],
+  uses: [
+    ["Type 0: genel gerçek", "if yerine when de kullanılabilir.", ["If you press this button, the machine stops.", "Bu düğmeye basarsan makine durur."], ["Plants die if they don't get water.", "Bitkiler su almazsa ölür."]],
+    ["Type 2: hayal", "Gerçekte durum farklı.", ["If I lived by the sea, I would swim every day.", "Deniz kenarında yaşasaydım her gün yüzerdim (yaşamıyorum)."], ["If she had more time, she'd learn Spanish.", "Daha çok vakti olsa İspanyolca öğrenirdi."]],
+    ["Type 2: tavsiye", "If I were you ...", ["If I were you, I'd apologise.", "Yerinde olsam özür dilerdim."], ["I wouldn't buy it if I were you.", "Yerinde olsam onu almazdım."]],
+    ["Type 1 mi, Type 2 mi?", "İhtimal gerçekçiyse Type 1, hayaliyse Type 2.", ["If I win the match, I'll be happy.", "Maçı kazanırsam mutlu olacağım (mümkün)."], ["If I won the lottery, I'd buy an island.", "Piyangoyu kazansam bir ada alırdım (hayal)."]]],
+  tr: "<p>Türkçede Type 2'nin karşılığı “<b>-sa ... -ırdı</b>” yapısıdır: “Param <b>olsa</b> ev <b>alırdım</b>” → <i>If I <b>had</b> money, I <b>would buy</b> a house.</i></p><p>if bölümünde <b>would kullanılmaz</b>: <s>If I would have money</s>.</p>",
+  mistakes: [["If I would have a car, I would drive.", "If I had a car, I would drive.", "if bölümünde would yok."], ["If I was you, I'd take it.", "If I were you, I'd take it.", "Tavsiyede were tercih edilir."], ["If you heat ice, it would melt.", "If you heat ice, it melts.", "Genel gerçek → Type 0."]],
+  ex: [["What would you do if you lost your job?", "İşini kaybetsen ne yapardın?"], ["If I knew her number, I'd call her.", "Numarasını bilsem onu arardım."], ["If you mix blue and yellow, you get green.", "Maviyle sarıyı karıştırırsan yeşil elde edersin."]],
+  q: [["If I ___ rich, I'd travel the world.", ["were", "am", "would be"], 0, "Type 2: if + were."], ["If you don't water plants, they ___.", ["die", "would die", "will died"], 0, "Genel gerçek → Type 0."], ["She would buy that dress if it ___ cheaper.", ["were", "is", "will be"], 0, "Type 2: if + geçmiş."]] },
+
+'b1-rel': {
+  what: "<p>İlgi cümleleri (relative clauses), bir ismi tanımlamak ya da hakkında bilgi eklemek için kullanılır: “<b>Yanımızda oturan</b> adam”, “<b>Dün aldığım</b> kitap”. Türkçede bunu sıfat-fiil ekleriyle (-an, -dığı) yaparız ve isimden önce koyarız; İngilizcede <b>isimden sonra</b>, bir ilgi zamiriyle başlayan bir cümlecik gelir.</p>",
+  form: [["who", "insanlar", "the man who lives here"], ["which", "şeyler, hayvanlar", "the car which I bought"], ["that", "insan ve şey (tanımlayıcı cümlede)", "the book that I read"], ["where", "yer", "the town where I grew up"], ["whose", "sahiplik", "the girl whose bag was stolen"], ["when", "zaman", "the day when we met"]],
+  uses: [
+    ["Tanımlayıcı: hangisi?", "Hangi kişi/şeyden söz ettiğimizi belirler; virgül yok.", ["The woman who works here is very kind.", "Burada çalışan kadın çok nazik."], ["I like films that make me laugh.", "Beni güldüren filmleri severim."]],
+    ["Nesne olunca zamir düşebilir", "İlgi zamirinden sonra yeni bir özne geliyorsa who/which/that atlanabilir.", ["The book (that) I'm reading is great.", "Okuduğum kitap harika."], ["The people (who) we met were friendly.", "Tanıştığımız insanlar cana yakındı."]],
+    ["Ek bilgi: virgüllü", "İsmi zaten biliyoruz, ek bilgi veriyoruz; that kullanılmaz, zamir düşmez.", ["My sister, who lives in Izmir, is a teacher.", "İzmir'de yaşayan kız kardeşim öğretmen."], ["Ankara, which is the capital, is in the centre.", "Başkent olan Ankara ortada."]],
+    ["where ve whose", "Yer ve sahiplik.", ["This is the hospital where I was born.", "Bu, doğduğum hastane."], ["I have a friend whose father is a pilot.", "Babası pilot olan bir arkadaşım var."]]],
+  tr: "<p><b>Sıra ters:</b> Türkçede açıklama isimden önce gelir (“<b>dün tanıştığım</b> adam”), İngilizcede sonra: <i>the man <b>I met yesterday</b></i>.</p><p>Türkçede tek ek (-an) özne ve nesne için değişir (-an / -dığı); İngilizcede ilgi zamiri aynı kalır, ama nesne olduğunda düşebilir.</p><p>İlgi cümlesinde zamiri tekrar etme: <s>the man who I met <b>him</b></s>.</p>",
+  mistakes: [["The man which lives next door is a doctor.", "The man who lives next door is a doctor.", "İnsan → who."], ["This is the house where I live in.", "This is the house where I live. / ...the house I live in.", "where ile in birlikte kullanılmaz."], ["The film that I saw it was boring.", "The film that I saw was boring.", "Zamir tekrar edilmez."]],
+  ex: [["Is this the bus that goes to the airport?", "Havaalanına giden otobüs bu mu?"], ["The day when we met was rainy.", "Tanıştığımız gün yağmurluydu."], ["That's the man whose car I hit.", "Arabasına çarptığım adam o."]],
+  q: [["The restaurant ___ we had dinner was expensive.", ["where", "which", "who"], 0, "Yer → where."], ["My brother, ___ is a nurse, works at night.", ["who", "that", "which"], 0, "Virgüllü cümlede that olmaz; insan → who."], ["Which sentence is correct?", ["The cake you made was delicious.", "The cake you made it was delicious.", "The cake who you made was delicious."], 0, "Nesne zamiri düşebilir; tekrar yok."]] },
+
+'b1-rep': {
+  what: "<p>Dolaylı anlatım (reported speech), başkasının sözünü <b>kendi cümlemizle aktarmaktır</b>: “Yorgunum” dedi → Yorgun <b>olduğunu</b> söyledi.</p><p>İngilizcede aktarım genelde geçmişte yapıldığı için (<i>He said...</i>) sözün zamanı <b>bir adım geriye</b> kayar. Ayrıca zamirler ve zaman/yer kelimeleri konuşanın bakış açısına göre değişir.</p>",
+  form: [["Present Simple → Past Simple", "“I work.” → He said he worked.", ""], ["Present Continuous → Past Continuous", "“I'm working.” → He said he was working.", ""], ["Past Simple / Present Perfect → Past Perfect", "“I worked / have worked.” → He said he had worked.", ""], ["will → would · can → could · must → had to", "“I'll call.” → He said he would call.", ""], ["Zaman ve yer", "now → then · today → that day · tomorrow → the next day · yesterday → the day before · here → there · this → that", ""]],
+  uses: [
+    ["say ve tell", "say + (that) ... · tell + kişi + (that) ...", ["She said (that) she was tired.", "Yorgun olduğunu söyledi."], ["She told me (that) she was tired.", "Bana yorgun olduğunu söyledi."]],
+    ["Zamirler değişir", "Kimin konuştuğuna göre.", ["“I love my job.” → He said he loved his job.", "“İşimi seviyorum.” → İşini sevdiğini söyledi."], ["“We'll help you.” → They said they would help me.", "“Sana yardım ederiz.” → Bana yardım edeceklerini söylediler."]],
+    ["Hâlâ doğruysa geri kaydırma şart değil", "Genel gerçek ya da hâlâ geçerli durum.", ["He said the Earth goes round the Sun.", "Dünyanın güneşin etrafında döndüğünü söyledi."], ["She said she lives in Bursa.", "Bursa'da yaşadığını söyledi (hâlâ orada)."]]],
+  tr: "<p>Türkçede aktarmayı “-dığını söyledi” ile yaparız ve zaman değişmez (“Yorgun <b>olduğunu</b> söyledi”). İngilizcede ise zaman kayar: <i>is → was</i>.</p><p><b>tell</b>'den sonra mutlaka kişi gelir: <i>He told <b>me</b></i> (<s>He told that</s>); <b>say</b>'den sonra kişi gelmez: <s>He said me</s>. Kişi söylenecekse <i>said <b>to</b> me</i>.</p>",
+  mistakes: [["He said me that he was busy.", "He told me that he was busy.", "say + kişi olmaz; tell + kişi."], ["She told that she was ill.", "She said that she was ill.", "tell'den sonra kişi gerekir."], ["He said he will come tomorrow.", "He said he would come the next day.", "will → would; tomorrow → the next day."]],
+  ex: [["“I've finished.” → She said she had finished.", "“Bitirdim.” → Bitirdiğini söyledi."], ["“I can't come.” → He told us he couldn't come.", "“Gelemem.” → Bize gelemeyeceğini söyledi."], ["“I must go.” → She said she had to go.", "“Gitmeliyim.” → Gitmesi gerektiğini söyledi."]],
+  q: [["“I'm watching TV.” → She said she ___ TV.", ["was watching", "is watching", "watched"], 0, "Present Continuous → Past Continuous."], ["He ___ that he would be late.", ["said", "told", "said me"], 0, "Kişi yok → said."], ["“I saw Ali yesterday.” → She said she had seen Ali ___.", ["the day before", "yesterday", "tomorrow"], 0, "yesterday → the day before."]] },
+
+'b1-maybe': {
+  what: "<p>Modal fiiller sadece zorunluluk değil, <b>ne kadar emin olduğumuzu</b> da gösterir. Bir şeyin olabileceğini, kesin olduğunu ya da imkânsız olduğunu tahmin ederken kullanılırlar.</p><p>Bir ölçek gibi düşün: <b>must</b> (%95, olmalı) → <b>may / might / could</b> (%30–50, olabilir) → <b>can't</b> (%0, olamaz).</p>",
+  form: [["Neredeyse kesin", "must + yalın fiil", "He must be at home; his car is outside."], ["Olası", "may / might / could + yalın fiil", "She might be busy."], ["Olası değil", "may not / might not", "He might not come."], ["İmkânsız", "can't / couldn't + yalın fiil", "That can't be true."], ["Şu an süren", "must / might + be + -ing", "She must be sleeping."]],
+  uses: [
+    ["Olasılık: may / might / could", "Emin değiliz; might biraz daha zayıftır.", ["Take an umbrella. It might rain.", "Şemsiye al. Yağmur yağabilir."], ["Where's Ali? — He may be in the library.", "Ali nerede? — Kütüphanede olabilir."]],
+    ["Mantıksal sonuç: must", "Kanıta dayanarak emin olduğumuz.", ["You've been travelling all day. You must be tired.", "Bütün gün yolculuk ettin. Yorgun olmalısın."], ["The lights are on. They must be home.", "Işıklar yanıyor. Evde olmalılar."]],
+    ["İmkânsız: can't", "Kanıta dayanarak olamayacağını düşündüğümüz.", ["She can't be hungry; she's just eaten.", "Aç olamaz; az önce yedi."], ["That can't be Ece. She's in London.", "O Ece olamaz. Londra'da."]],
+    ["Olası olmayan: might not", "“-meyebilir.”", ["I might not go to the party.", "Partiye gitmeyebilirim."], ["The shop may not be open on Sunday.", "Dükkân pazar açık olmayabilir."]]],
+  tr: "<p>Türkçede “olmalı” hem zorunluluk hem tahmin olabilir; İngilizcede de <b>must</b> ikisini de taşır, bağlam belirler: <i>You must stop</i> (zorunluluk) / <i>He must be tired</i> (tahmin).</p><p>“Olamaz” tahminde <b>can't</b>'tır, <s>mustn't</s> değil: mustn't yasak bildirir.</p>",
+  mistakes: [["He mustn't be at home; the lights are off.", "He can't be at home; the lights are off.", "İmkânsız tahmin → can't."], ["It might to rain.", "It might rain.", "Modal + yalın fiil."], ["Maybe she is might be late.", "She might be late. / Maybe she'll be late.", "maybe ile might birlikte kullanılmaz."]],
+  ex: [["You must be joking!", "Şaka yapıyor olmalısın!"], ["They could be stuck in traffic.", "Trafikte sıkışmış olabilirler."], ["It can't be midnight already!", "Gece yarısı olmuş olamaz!"]],
+  q: [["She has three jobs. She ___ be very busy.", ["must", "can't", "might not"], 0, "Kanıta dayalı kesinlik."], ["He ___ be French; he doesn't speak a word of French.", ["can't", "mustn't", "must"], 0, "İmkânsız → can't."], ["I'm not sure if I can come. I ___ have to work.", ["might", "must", "can't"], 0, "Olasılık → might."]] },
+
+'b1-ger': {
+  what: "<p>Bir fiilden sonra başka bir fiil geldiğinde ikinci fiil ya <b>-ing</b> (gerund) ya da <b>to + fiil</b> (infinitive) olur. A2'de temelini gördün; B1'de liste genişler ve bazı fiillerde anlam farkı ortaya çıkar.</p><p>Gerund ayrıca bir <b>isim</b> gibi davranır: cümlenin öznesi olabilir (<i><b>Swimming</b> is good for you</i>).</p>",
+  form: [["+ -ing", "avoid, consider, deny, enjoy, finish, imagine, keep, mind, miss, practise, risk, suggest, can't stand", "I avoid driving at night."], ["+ to", "afford, agree, arrange, decide, expect, hope, learn, manage, offer, plan, promise, refuse, seem, tend", "We managed to finish."], ["+ nesne + to", "ask, advise, allow, encourage, expect, invite, tell, want, would like", "I want you to stay."], ["Anlam değişir", "remember, forget, stop, try, regret", "Bakınız: Dikkat"]],
+  uses: [
+    ["Özne olarak -ing", "Bir eylemden isim gibi söz ederken.", ["Learning a language takes time.", "Dil öğrenmek zaman alır."], ["Smoking is not allowed.", "Sigara içmek yasak."]],
+    ["Edattan sonra -ing", "about, of, at, in, for, without, before, after...", ["She left without saying goodbye.", "Hoşça kal demeden gitti."], ["I'm tired of waiting.", "Beklemekten bıktım."]],
+    ["Amaç: to + fiil", "“-mek için.”", ["I came here to learn.", "Buraya öğrenmek için geldim."], ["She saves money to buy a car.", "Araba almak için para biriktiriyor."]],
+    ["Sıfattan sonra to", "easy, hard, nice, happy, ready + to.", ["It's hard to say.", "Söylemesi zor."], ["I'm happy to help.", "Yardım etmekten memnuniyet duyarım."]]],
+  note: "<p><b>remember / forget:</b> <i>remember <b>doing</b></i> = yaptığını hatırlamak (geçmiş) · <i>remember <b>to do</b></i> = yapmayı unutmamak (görev). <i>I remember meeting her.</i> / <i>Remember to lock the door.</i></p><p><b>try:</b> <i>try <b>to do</b></i> = yapmaya çabalamak · <i>try <b>doing</b></i> = deneme olarak yapmak. <i>I tried to open it</i> (açamadım) / <i>Try restarting it</i> (yeniden başlatmayı dene).</p><p><b>stop:</b> <i>stop <b>doing</b></i> = bırakmak · <i>stop <b>to do</b></i> = bir şey yapmak için durmak.</p>",
+  tr: "<p>Türkçede ikinci fiil hep “-mek / -meyi / -meye” olur; İngilizcede ilk fiile göre değişir. Türkçedeki “-mek için” (amaç) her zaman <b>to</b>'dur: <i>I went out <b>to buy</b> bread</i> (<s>for buying</s> değil).</p>",
+  mistakes: [["I suggest to take a taxi.", "I suggest taking a taxi.", "suggest + -ing."], ["I want that you come.", "I want you to come.", "want + kişi + to."], ["She went to the shop for buy milk.", "She went to the shop to buy milk.", "Amaç → to."]],
+  ex: [["Don't forget to send the email.", "E-postayı göndermeyi unutma."], ["I'll never forget seeing the sea for the first time.", "Denizi ilk kez görüşümü asla unutmayacağım."], ["My parents encouraged me to study abroad.", "Ailem yurt dışında okumam için beni cesaretlendirdi."]],
+  q: [["I remember ___ this film when I was a child.", ["watching", "to watch", "watch"], 0, "Geçmişi hatırlamak → -ing."], ["Please remember ___ the lights off.", ["to turn", "turning", "turn"], 0, "Görev → to."], ["My boss asked me ___ late.", ["to stay", "staying", "that I stay"], 0, "ask + kişi + to."]] },
+
+'b1-tags': {
+  what: "<p>Question tags, cümlenin sonuna eklenen kısa sorulardır ve Türkçedeki “<b>değil mi?</b>” gibi çalışır. Konuşmada çok sık kullanılır: onay almak, sohbeti sürdürmek ya da emin olmak için.</p><p>Kural basittir: cümle olumluysa etiket olumsuz, cümle olumsuzsa etiket olumlu olur; etiket cümledeki yardımcı fiili tekrar eder.</p>",
+  form: [["be", "You're tired, <b>aren't you?</b>", ""], ["Yardımcı / modal", "She can swim, <b>can't she?</b> · They've left, <b>haven't they?</b>", ""], ["Yardımcısız fiil", "do / does / did: You live here, <b>don't you?</b> · He came, <b>didn't he?</b>", ""], ["Özel durumlar", "I'm ... aren't I? · Let's ... shall we? · Emir ... will you? · Nobody ... did they?", ""]],
+  uses: [
+    ["Onay istemek (düşen ton)", "Cevabı biliyorsun, onay bekliyorsun.", ["It's a beautiful day, isn't it?", "Harika bir gün, değil mi?"], ["You're Fırat, aren't you?", "Sen Fırat'sın, değil mi?"]],
+    ["Gerçekten sormak (yükselen ton)", "Emin değilsin.", ["You haven't seen my keys, have you?", "Anahtarlarımı görmedin, değil mi?"], ["The shop opens at nine, doesn't it?", "Mağaza dokuzda açılıyor, değil mi?"]],
+    ["Olumsuz kelimelerle", "never, nobody, nothing, hardly cümleyi olumsuz yapar → etiket olumlu.", ["She never complains, does she?", "Hiç şikâyet etmez, değil mi?"], ["Nothing happened, did it?", "Hiçbir şey olmadı, değil mi?"]]],
+  tr: "<p>Türkçede tek bir kalıp var: “değil mi?”. İngilizcede etiket cümleye göre değişir: özne zamire döner ve yardımcı fiil tekrar edilir: <i>Ali is here, isn't <b>he</b>?</i></p><p>Olumsuz cümleye verilen cevaba dikkat: <i>You don't smoke, do you? — <b>No</b>, I don't</i> (içmiyorum). Türkçedeki gibi “Evet, içmiyorum” anlamında <s>Yes</s> denmez.</p>",
+  mistakes: [["You like tea, isn't it?", "You like tea, don't you?", "Etiket cümlenin fiiline uyar."], ["I'm late, am not I?", "I'm late, aren't I?", "I'm → aren't I."], ["She didn't call, didn't she?", "She didn't call, did she?", "Olumsuz cümle → olumlu etiket."]],
+  ex: [["You'll help me, won't you?", "Bana yardım edeceksin, değil mi?"], ["He's never been to Spain, has he?", "Hiç İspanya'ya gitmedi, değil mi?"], ["Close the door, will you?", "Kapıyı kapatır mısın?"]],
+  q: [["Nobody called, ___?", ["did they", "didn't they", "did he"], 0, "nobody olumsuz; etikette they."], ["Your sister works in a bank, ___?", ["doesn't she", "isn't she", "don't she"], 0, "works → doesn't she."], ["You haven't finished yet, ___?", ["have you", "haven't you", "did you"], 0, "Olumsuz → olumlu etiket."]] },
+
+'b1-phr': {
+  what: "<p>Phrasal verb, bir fiil ile bir edat ya da zarfın birleşerek <b>yeni bir anlam</b> oluşturmasıdır. Çoğu zaman parçaların anlamından çıkarılamaz: <i>give</i> (vermek) + <i>up</i> (yukarı) = <b>give up</b> (vazgeçmek).</p><p>Günlük İngilizcede çok yaygındırlar; resmî kelimelerin yerine kullanılırlar (<i>find out</i> = discover, <i>put off</i> = postpone).</p>",
+  form: [["Nesnesiz", "fiil + parçacık", "The plane took off. Grow up!"], ["Ayrılabilen", "nesne arada ya da sonda; zamir ise mutlaka arada", "Turn off the TV. / Turn the TV off. / Turn it off."], ["Ayrılmayan", "nesne hep sonda", "Look after the baby. Get on the bus."], ["Üç parçalı", "fiil + parçacık + edat, ayrılmaz", "I'm looking forward to it."]],
+  uses: [
+    ["Bir parçacık, farklı anlamlar", "up: tamamen, yukarı · out: dışarı, sona kadar · off: ayrılma, kapanma.", ["Drink up!", "Hepsini iç!"], ["We ran out of milk.", "Sütümüz bitti."]],
+    ["Bir fiil, farklı anlamlar", "take off: (uçak) kalkmak / (giysi) çıkarmak.", ["The plane took off late.", "Uçak geç kalktı."], ["Take off your shoes, please.", "Ayakkabılarını çıkar lütfen."]],
+    ["Resmî kelime yerine", "Konuşmada phrasal verb daha doğal.", ["Let's put off the meeting.", "Toplantıyı erteleyelim."], ["I need to find out the truth.", "Gerçeği öğrenmem lazım."]]],
+  tr: "<p>Türkçede bu yapı yoktur; o yüzden phrasal verb'leri <b>tek bir kelime</b> gibi, anlamıyla birlikte öğren. Parçalardan tahmin etmeye çalışma.</p><p>Zamirle en sık hata: <i>turn <b>it</b> off</i> (<s>turn off it</s>), <i>pick <b>them</b> up</i> (<s>pick up them</s>).</p><p>Kelimeler sayfasındaki <b>Kalıplar</b> bölümünde seviye seviye phrasal verb listesi, kartlar ve test var.</p>",
+  mistakes: [["Turn off it, please.", "Turn it off, please.", "Zamir araya girer."], ["I'm looking forward to see you.", "I'm looking forward to seeing you.", "Buradaki to edattır → -ing."], ["Can you look my cat after?", "Can you look after my cat?", "look after ayrılmaz."]],
+  ex: [["I'll pick you up at eight.", "Seni sekizde alırım."], ["Could you fill in this form?", "Bu formu doldurur musunuz?"], ["They broke up last year.", "Geçen yıl ayrıldılar."]],
+  q: [["Here are your gloves. Put ___.", ["them on", "on them", "them"], 0, "Zamir araya girer."], ["We've run ___ of coffee.", ["out", "off", "up"], 0, "run out of = bitmek."], ["Please don't ___. You can do it!", ["give up", "give in up", "give off"], 0, "give up = vazgeçmek."]] },
+
+'b1-so': {
+  what: "<p>Bu yapılar bir niteliğin <b>derecesini</b> anlatır. <b>so / such</b> “çok, öyle” anlamında vurgu yapar ve çoğu zaman bir sonuç bildirir. <b>too</b> “gereğinden fazla” (sorun var), <b>enough</b> “yeterince” demektir.</p>",
+  form: [["so", "so + sıfat / zarf · so much / many", "It's so cold."], ["such", "such + (a/an) + (sıfat) + isim", "It's such a cold day."], ["Sonuç", "so / such ... that ...", "It was so cold that we stayed in."], ["too", "too + sıfat (+ to + fiil)", "It's too cold to swim."], ["enough", "sıfat + enough · enough + isim", "warm enough · enough time"]],
+  uses: [
+    ["Vurgu: so / such", "Duygu ve vurgu katmak.", ["You're so kind!", "Çok naziksin!"], ["We had such a good time.", "Çok güzel vakit geçirdik."]],
+    ["Sonuç: so ... that", "Bir şeyin sonucunu söylemek.", ["He was so tired that he fell asleep at dinner.", "O kadar yorgundu ki yemekte uyuyakaldı."], ["It was such a funny film that we laughed for hours.", "O kadar komik bir filmdi ki saatlerce güldük."]],
+    ["Fazlalık: too", "Bir şeyi engelleyecek kadar fazla.", ["This tea is too hot to drink.", "Bu çay içilemeyecek kadar sıcak."], ["She's too young to drive.", "Araba kullanmak için çok küçük."]],
+    ["Yeterlilik: enough", "Sıfattan sonra, isimden önce.", ["Is the room big enough?", "Oda yeterince büyük mü?"], ["We don't have enough money.", "Yeterli paramız yok."]]],
+  tr: "<p>Türkçede “çok” hem <b>very</b> hem <b>too</b> anlamına gelebilir; İngilizcede çok farklıdırlar: <i>very expensive</i> (çok pahalı, ama belki alırım) / <i>too expensive</i> (fazla pahalı, alamam).</p><p><b>enough</b>'un yeri Türkçeden farklıdır: “yeterince büyük” → <i>big <b>enough</b></i> (<s>enough big</s>).</p>",
+  mistakes: [["It was so a nice day.", "It was such a nice day.", "a + sıfat + isim → such."], ["He isn't enough old.", "He isn't old enough.", "enough sıfattan sonra."], ["The bag is very heavy to carry.", "The bag is too heavy to carry.", "Engel varsa too."]],
+  ex: [["There were so many people that we couldn't get in.", "O kadar çok insan vardı ki giremedik."], ["It's too late to call him now.", "Onu şimdi aramak için çok geç."], ["Have you had enough to eat?", "Yeterince yedin mi?"]],
+  q: [["They are ___ nice people.", ["such", "so", "such a"], 0, "Çoğul isim → such (a yok)."], ["I've got ___ much work that I can't go out.", ["so", "such", "too"], 0, "so much + that."], ["This box is ___ heavy for me to lift.", ["too", "enough", "such"], 0, "Engel → too."]] }
+});
+
+/* Gramer konularının derin anlatımı: B2. Alanların açıklaması g-d-a1.js'te. */
+DATA.gDetail = Object.assign(DATA.gDetail || {}, {
+'b2-perf': {
+  z: 'z-fp',
+  what: "<p>Gelecekle ilgili iki ileri yapı: <b>Future Continuous</b> gelecekte belli bir anda <b>sürüyor olacak</b> eylemi (“-iyor olacağım”), <b>Future Perfect</b> gelecekte belli bir ana <b>kadar tamamlanmış olacak</b> eylemi (“-miş olacağım”) anlatır.</p><p>İkisinin de anahtarı gelecekte bir <b>zaman noktası</b> belirlemektir: <i>this time tomorrow, at 8 p.m., by Friday, by the time ...</i></p>",
+  form: [["Future Continuous", "will be + fiil-ing", "At 9, I'll be working."], ["Future Perfect", "will have + V3", "By 9, I'll have finished."], ["Future Perfect Continuous", "will have been + fiil-ing", "By 9, I'll have been working for 3 hours."]],
+  uses: [
+    ["O anda sürecek eylem", "Gelecekteki bir anın içinde olacağımız durum.", ["This time next week, I'll be lying on a beach.", "Gelecek hafta bu saatte bir plajda uzanıyor olacağım."], ["Don't call at seven; we'll be eating.", "Yedide arama; yemek yiyor olacağız."]],
+    ["O ana kadar bitmiş olacak", "by + zaman ile son tarih.", ["By the time you get here, I'll have cooked dinner.", "Sen buraya varana kadar yemeği pişirmiş olacağım."], ["The film will have started by now.", "Film şimdiye başlamış olmalı."]],
+    ["Kibar soru: Future Continuous", "Birinin planını kibarca öğrenmek.", ["Will you be using the printer this afternoon?", "Öğleden sonra yazıcıyı kullanacak mısın?"], ["Will you be joining us for dinner?", "Akşam yemeğinde bize katılacak mısınız?"]]],
+  tr: "<p>Türkçede “-iyor olacak” ve “-miş olacak” yapıları vardır ama günlük dilde az kullanılır; İngilizcede ise tarih ve plan konuşmalarında doğaldır.</p><p><b>by</b> ≠ <b>until</b>: <i>by Friday</i> = en geç cumaya kadar (o tarihte bitmiş) · <i>until Friday</i> = cumaya kadar boyunca (süren).</p>",
+  mistakes: [["By Monday I will finish it.", "By Monday I will have finished it.", "by + son tarih → will have + V3."], ["This time tomorrow I will fly to Rome.", "This time tomorrow I will be flying to Rome.", "O anda süren → will be + -ing."], ["I'll have finished until six.", "I'll have finished by six.", "Son tarih için by."]],
+  ex: [["In ten years, we'll have paid off the house.", "On yıl içinde evin borcunu bitirmiş olacağız."], ["I'll be waiting for you at the entrance.", "Seni girişte bekliyor olacağım."], ["Will you have finished the report by Monday?", "Raporu pazartesiye kadar bitirmiş olacak mısın?"]],
+  q: [["Call me after nine. I ___ my homework by then.", ["'ll have done", "'ll be doing", "do"], 0, "by then → tamamlanmış."], ["At midnight we ___ over the Atlantic.", ["'ll be flying", "'ll have flown", "fly"], 0, "O anda süren."], ["She will have left ___ the time we arrive.", ["by", "until", "since"], 0, "by the time."]] },
+
+'b2-ppc': {
+  z: 'z-pastpc',
+  what: "<p>Past Perfect Continuous, geçmişteki bir ana kadar <b>bir süredir devam etmekte olan</b> eylemi anlatır. Çoğu zaman o andaki bir durumun <b>nedenini</b> açıklar: <i>She was exhausted because she <b>had been working</b> all day.</i></p><p>Past Perfect ile ilişkisi, Present Perfect ile Present Perfect Continuous arasındaki ilişkinin geçmişteki karşılığıdır.</p>",
+  form: [["Olumlu", "had been + fiil-ing", "I had been waiting."], ["Olumsuz", "hadn't been + fiil-ing", "He hadn't been sleeping well."], ["Soru", "Had + özne + been + fiil-ing?", "How long had you been living there?"]],
+  uses: [
+    ["Geçmişteki bir ana kadar süre", "for / since ile.", ["We had been driving for six hours when we finally stopped.", "Sonunda durduğumuzda altı saattir araba kullanıyorduk."], ["She had been studying English for years before she moved to London.", "Londra'ya taşınmadan önce yıllardır İngilizce çalışıyordu."]],
+    ["Geçmişteki bir sonucun nedeni", "Görüntünün açıklaması.", ["His hands were dirty because he had been fixing the car.", "Elleri kirliydi çünkü arabayı tamir ediyordu."], ["I was out of breath because I had been running.", "Koştuğum için nefes nefeseydim."]],
+    ["Süreç ↔ tamamlanma", "had been doing süreç, had done bitmiş iş.", ["She had been writing the report all morning.", "Bütün sabah raporu yazıyordu (bitmemiş olabilir)."], ["She had written the report by noon.", "Öğlene kadar raporu yazmıştı (bitmişti)."]]],
+  tr: "<p>Türkçede “<b>... -dır -iyordu</b>” yapısıyla söylenir: “İki saattir bekliyordum.” Türkçedeki “-iyordu” seni Past Continuous'a çekebilir; ama <b>süre</b> (for, since) varsa Past Perfect Continuous gerekir.</p>",
+  mistakes: [["I was waiting for two hours when he came.", "I had been waiting for two hours when he came.", "Süre + geçmişteki an → had been + -ing."], ["They had been knowing each other for years.", "They had known each other for years.", "know durum fiili."], ["She had been work all day.", "She had been working all day.", "been + -ing."]],
+  ex: [["It had been snowing all night, so the roads were closed.", "Bütün gece kar yağdığı için yollar kapalıydı."], ["How long had they been dating before they got married?", "Evlenmeden önce ne kadar süredir çıkıyorlardı?"], ["I realised I had been making the same mistake for years.", "Yıllardır aynı hatayı yaptığımı fark ettim."]],
+  q: [["The kitchen was a mess because the kids ___.", ["had been cooking", "have been cooking", "cooked been"], 0, "Geçmişteki görüntünün nedeni."], ["He ___ the same car for 20 years before he sold it.", ["had owned", "had been owning", "was owning"], 0, "own durum fiili."], ["Which is correct?", ["We had been walking for hours when we found a café.", "We have been walking for hours when we found a café.", "We were walking for hours when we had found a café."], 0, "Geçmişteki bir ana kadar süre."]] },
+
+'b2-cond': {
+  what: "<p><b>Type 3</b>, geçmişte <b>olmamış</b> bir durumu hayal eder ve onun hayali sonucunu söyler: “Erken çıksaydık treni kaçırmazdık” (ama geç çıktık ve kaçırdık). Pişmanlık, eleştiri ve “keşke öyle olsaydı” düşünceleri için kullanılır.</p><p><b>Karışık koşullar</b>, zamanları birleştirir: geçmişteki bir koşulun <b>bugünkü</b> sonucu ya da bugünkü bir durumun <b>geçmişteki</b> sonucu.</p>",
+  form: [["Type 3", "If + had V3, would have V3", "If I had known, I would have come."], ["Geçmiş koşul → şimdiki sonuç", "If + had V3, would + fiil (now)", "If I had studied medicine, I would be a doctor now."], ["Şimdiki durum → geçmiş sonuç", "If + Past Simple, would have V3", "If I were braver, I would have said something."], ["Olasılık", "could have / might have V3", "If we had hurried, we might have caught it."], ["if'siz (resmî)", "Had + özne + V3, ...", "Had I known, I would have helped."]],
+  uses: [
+    ["Geçmişteki pişmanlık", "Olmamış bir şeyi hayal etmek.", ["If I had saved money, I could have bought that flat.", "Para biriktirseydim o daireyi alabilirdim."], ["If she hadn't missed the bus, she wouldn't have been late.", "Otobüsü kaçırmasaydı geç kalmazdı."]],
+    ["Eleştiri ve açıklama", "Bir hatanın sonucunu göstermek.", ["If you had told me, I would have helped.", "Bana söyleseydin yardım ederdim."], ["We would have won if the referee hadn't made that mistake.", "Hakem o hatayı yapmasaydı kazanırdık."]],
+    ["Geçmişin bugüne etkisi", "Karışık: had V3 + would (now).", ["If I hadn't stayed up late, I wouldn't be so tired now.", "Geç yatmasaydım şimdi bu kadar yorgun olmazdım."], ["If we had taken the other road, we would be home by now.", "Diğer yoldan gitseydik şimdiye evde olurduk."]],
+    ["Bugünkü özelliğin geçmişe etkisi", "Karışık: Past Simple + would have V3.", ["If he spoke English, he would have got the job.", "İngilizce bilse işi alırdı (bilmiyor, alamadı)."], ["If I weren't so shy, I would have asked her out.", "Bu kadar utangaç olmasam ona çıkma teklif ederdim."]]],
+  tr: "<p>Türkçede Type 3 “<b>-saydı ... -ırdı</b>” ya da “<b>-mış olsaydı ... -mış olurdu</b>” ile söylenir: “Bilseydim gelirdim.” Türkçede Type 2 ile Type 3 aynı biçime benzeyebilir; İngilizcede ayrı yapılardır. Zamanı düşün: <b>şimdi</b> mi hayal ediyorsun (Type 2), <b>geçmişi</b> mi (Type 3)?</p>",
+  mistakes: [["If I would have known, I would have come.", "If I had known, I would have come.", "if bölümünde would yok."], ["If she had studied, she would pass.", "If she had studied, she would have passed.", "Geçmiş sonuç → would have V3."], ["If I had went there, I would have seen him.", "If I had gone there, I would have seen him.", "had + V3."]],
+  ex: [["If I had left five minutes earlier, I would have caught the train.", "Beş dakika erken çıksaydım treni yakalardım."], ["Had we known about the traffic, we would have taken the metro.", "Trafikten haberimiz olsaydı metroya binerdik."], ["If you hadn't helped me, I would still be lost.", "Bana yardım etmeseydin hâlâ kaybolmuş olurdum."]],
+  q: [["If I ___ about the party, I would have gone.", ["had known", "knew", "would know"], 0, "Type 3: if + had V3."], ["If he hadn't eaten so much, he ___ sick now.", ["wouldn't feel", "wouldn't have felt", "won't feel"], 0, "Geçmiş koşul → şimdiki sonuç."], ["___ I seen the sign, I would have stopped.", ["Had", "If", "Would"], 0, "Devrik Type 3: Had + özne + V3."]] },
+
+'b2-wish': {
+  what: "<p><b>wish</b> ve <b>if only</b>, gerçekte olmayan bir şeyi istediğimizi ya da geçmişte farklı olmasını dilediğimizi anlatır; Türkçedeki “<b>keşke</b>”. <i>if only</i> daha duygusal ve güçlüdür.</p><p>Kural: dilek <b>gerçeğin bir adım gerisindeki</b> zamanla kurulur: şimdiki durum için geçmiş zaman, geçmiş için Past Perfect.</p>",
+  form: [["Şimdiki durum", "wish + Past Simple (be → were)", "I wish I lived by the sea."], ["Geçmiş pişmanlık", "wish + had + V3", "I wish I had studied harder."], ["Başkasının davranışı", "wish + would + fiil", "I wish you would stop talking."], ["Yetenek", "wish + could", "I wish I could swim."]],
+  uses: [
+    ["Şimdiki durumdan memnuniyetsizlik", "Gerçek farklı.", ["I wish I had more free time.", "Keşke daha fazla boş vaktim olsa."], ["If only I were taller!", "Keşke daha uzun olsam!"]],
+    ["Geçmiş pişmanlık", "Olmuş ya da olmamış bir şeye üzülmek.", ["I wish I hadn't said that.", "Keşke onu söylemeseydim."], ["If only we had left earlier.", "Keşke daha erken çıksaydık."]],
+    ["Sinir eden davranış: would", "Başkasının (ya da durumun) değişmesini istemek. Kendin için kullanılmaz.", ["I wish you would listen to me.", "Keşke beni dinlesen."], ["I wish it would stop raining.", "Keşke yağmur dursa."]],
+    ["Yapabilmek: could", "Bir yeteneğin ya da imkânın olmaması.", ["I wish I could help you.", "Keşke sana yardım edebilsem."], ["I wish I could speak Japanese.", "Keşke Japonca konuşabilsem."]]],
+  tr: "<p>Türkçede “keşke” + “-sa / -saydı”: “Keşke param <b>olsa</b>” (şimdi) → <i>I wish I <b>had</b> money</i>; “Keşke gel<b>seydin</b>” (geçmiş) → <i>I wish you <b>had come</b></i>.</p><p>“Keşke gelecek hafta gelsen” gibi gelecekle ilgili <b>gerçekçi</b> umutlarda wish değil <b>hope</b> kullanılır: <i>I hope you can come next week.</i></p>",
+  mistakes: [["I wish I have a car.", "I wish I had a car.", "Şimdiki durum → geçmiş zaman."], ["I wish I didn't eat so much yesterday.", "I wish I hadn't eaten so much yesterday.", "Geçmiş → had V3."], ["I wish I would be rich.", "I wish I were rich.", "Kendin için would kullanılmaz."]],
+  ex: [["I wish I knew the answer.", "Keşke cevabı bilsem."], ["She wishes she had chosen a different job.", "Keşke başka bir meslek seçseydi diye düşünüyor."], ["I wish people would drive more carefully.", "Keşke insanlar daha dikkatli araba kullansa."]],
+  q: [["I'm so tired. I wish I ___ to bed earlier last night.", ["had gone", "went", "would go"], 0, "Geçmiş pişmanlık."], ["I wish I ___ play the piano.", ["could", "can", "would"], 0, "Yetenek → could."], ["I ___ you have a great holiday.", ["hope", "wish", "would"], 0, "Gerçekçi dilek → hope."]] },
+
+'b2-pass': {
+  what: "<p>B1'de edilgenin temelini gördün. B2'de iki yeni alan var: <b>bütün zamanlarda</b> ve modallarla edilgen kurmak, bir de <b>genel kanı</b> bildiren resmî yapılar (<i>It is said that ...</i>). Bu ikincisi haber dilinde çok yaygındır; bilginin kaynağını belirtmeden aktarmaya yarar.</p>",
+  form: [["Bütün zamanlar", "is being done · was being done · has been done · had been done · will have been done", "The road is being repaired."], ["Modal", "modal + be + V3 · modal + have been + V3", "It should be done. It must have been stolen."], ["Genel kanı 1", "It + is said / believed / thought / reported + that + cümle", "It is said that he is rich."], ["Genel kanı 2", "özne + is said + to + fiil", "He is said to be rich."], ["Geçmişe dair", "özne + is said + to have + V3", "He is said to have left."]],
+  uses: [
+    ["Haber dili", "Kaynağı belirtmeden bilgi aktarmak.", ["It is reported that three people were injured.", "Üç kişinin yaralandığı bildiriliyor."], ["The minister is expected to resign.", "Bakanın istifa etmesi bekleniyor."]],
+    ["Geçmişe dair kanı", "to have + V3.", ["The painting is believed to have been stolen in 1990.", "Tablonun 1990'da çalındığı düşünülüyor."], ["He is thought to have left the country.", "Ülkeyi terk ettiği sanılıyor."]],
+    ["Süreç ve süren işler", "being + V3.", ["The house is being painted this week.", "Ev bu hafta boyanıyor."], ["I felt I was being watched.", "İzlendiğimi hissettim."]],
+    ["Modal edilgen", "Kural, olasılık, çıkarım.", ["This form must be signed.", "Bu form imzalanmalı."], ["The letter might have been lost.", "Mektup kaybolmuş olabilir."]]],
+  tr: "<p>Türkçedeki “<b>-dığı söyleniyor / sanılıyor / bildiriliyor</b>” yapısının karşılığıdır: “Zengin olduğu söyleniyor” → <i>He is said to be rich</i> ya da <i>It is said that he is rich</i>.</p><p>İkinci yapıda özne baştadır ve ardından <b>to</b> gelir; <s>He is said that he is rich</s> denmez.</p>",
+  mistakes: [["He is said that he is rich.", "It is said that he is rich. / He is said to be rich.", "İki yapı karıştırılmaz."], ["The car is repairing now.", "The car is being repaired now.", "Süren edilgen → being + V3."], ["She is believed to leave yesterday.", "She is believed to have left yesterday.", "Geçmiş → to have + V3."]],
+  ex: [["The decision has already been made.", "Karar çoktan verildi."], ["The castle is thought to date back to the 12th century.", "Kalenin 12. yüzyıldan kaldığı düşünülüyor."], ["All phones must be switched off during the exam.", "Sınav sırasında bütün telefonlar kapatılmalıdır."]],
+  q: [["It ___ that the economy will grow next year.", ["is expected", "expects", "is expecting"], 0, "Genel kanı: It is expected that..."], ["The thief is thought ___ through the window.", ["to have escaped", "to escape", "escaped"], 0, "Geçmiş → to have + V3."], ["The report must ___ by tomorrow.", ["be finished", "finished", "have finish"], 0, "Modal + be + V3."]] },
+
+'b2-rep': {
+  what: "<p>B1'de düz cümleleri aktarmayı gördün. B2'de <b>soruları</b>, <b>emir ve ricaları</b> aktarıyoruz ve <i>say / tell</i> dışındaki <b>aktarma fiillerini</b> (advise, warn, suggest, refuse...) öğreniyoruz. Bu fiiller, sözün sadece içeriğini değil <b>amacını</b> da aktarır.</p>",
+  form: [["Wh- sorusu", "asked + soru kelimesi + özne + fiil (düz sıra)", "“Where do you live?” → He asked where I lived."], ["Evet/hayır sorusu", "asked + if / whether + özne + fiil", "“Are you OK?” → She asked if I was OK."], ["Emir / rica", "tell / ask + kişi + (not) to + fiil", "“Wait!” → He told me to wait."], ["+ to", "agree, offer, promise, refuse, threaten + to", "She offered to help."], ["+ kişi + to", "advise, remind, warn, encourage, invite + kişi + to", "He reminded me to call."], ["+ -ing", "suggest, recommend, admit, deny + -ing", "He suggested taking a taxi."]],
+  uses: [
+    ["Soru aktarmak", "Soru sırası düz cümle sırasına döner, do/did kalkar.", ["“What time is it?” → She asked me what time it was.", "Saatin kaç olduğunu sordu."], ["“Have you finished?” → He asked whether I had finished.", "Bitirip bitirmediğimi sordu."]],
+    ["Emir ve rica", "to + fiil ile.", ["“Please sit down.” → She asked us to sit down.", "Oturmamızı rica etti."], ["“Don't be late.” → My boss told me not to be late.", "Patronum geç kalmamamı söyledi."]],
+    ["Amacı aktarmak", "Sözün işlevini gösteren fiiller.", ["“I'll carry it for you.” → He offered to carry it.", "Taşımayı teklif etti."], ["“I didn't take it!” → She denied taking it.", "Aldığını inkâr etti."]]],
+  tr: "<p>Türkçede soru aktarırken “-ıp -madığını sordu” deriz ve sıra çok değişmez. İngilizcede aktarılan soru <b>soru olmaktan çıkar</b>: yardımcı fiil özneden sonra gelir, soru işareti kalkar: <i>He asked where <b>I lived</b></i> (<s>where did I live</s>).</p><p>Olumsuz emirde <b>not</b>, to'dan önce gelir: <i>told me <b>not to</b> go</i> (<s>to not go</s> da duyulur ama standart değil; <s>don't to go</s> yanlış).</p>",
+  mistakes: [["He asked me where did I live.", "He asked me where I lived.", "Aktarılan soruda düz sıra."], ["She told me don't touch it.", "She told me not to touch it.", "not + to + fiil."], ["He suggested to go out.", "He suggested going out.", "suggest + -ing."]],
+  ex: [["The officer asked to see my passport.", "Memur pasaportumu görmek istedi."], ["She warned me not to walk there at night.", "Geceleri orada yürümemem konusunda beni uyardı."], ["He promised to call me back.", "Beni geri arayacağına söz verdi."]],
+  q: [["“Can you help me?” → She asked ___ help her.", ["if I could", "could I", "if could I"], 0, "Evet/hayır → if + düz sıra."], ["“Remember to buy milk.” → She reminded me ___ milk.", ["to buy", "buying", "that buy"], 0, "remind + kişi + to."], ["“I won't do it!” → He ___ to do it.", ["refused", "denied", "suggested"], 0, "refuse + to."]] },
+
+'b2-modal': {
+  what: "<p>Modal + <b>have + V3</b> yapısı geçmişe dönük düşünceleri anlatır: geçmişte ne olduğuna dair <b>tahmin</b> (must have, might have, can't have) ve geçmişteki bir davranışı <b>eleştirme ya da pişmanlık</b> (should have, could have).</p><p>Türkçedeki “<b>-mış olmalı, -mış olabilir, -meliydi</b>” yapılarının karşılığıdır.</p>",
+  form: [["must have V3", "-mış olmalı (güçlü çıkarım)", "He must have missed the bus."], ["might / may / could have V3", "-mış olabilir", "She might have forgotten."], ["can't / couldn't have V3", "-mış olamaz", "He can't have seen us."], ["should / ought to have V3", "-meliydi (yapılmadı)", "You should have asked."], ["shouldn't have V3", "-memeliydi (yapıldı)", "I shouldn't have eaten so much."], ["could have V3", "-ebilirdi (fırsat vardı, kullanılmadı)", "You could have called me!"], ["needn't have V3", "gerek yoktu ama yapıldı", "You needn't have brought a gift."]],
+  uses: [
+    ["Geçmişe dair tahmin", "Kanıta dayanarak geçmişi yorumlamak.", ["The road is wet. It must have rained.", "Yol ıslak. Yağmur yağmış olmalı."], ["She didn't answer. She might have been asleep.", "Cevap vermedi. Uyuyor olabilir."]],
+    ["İmkânsız geçmiş", "Olamayacağını düşündüğümüz.", ["He can't have stolen it; he was with me.", "Onu çalmış olamaz; benimleydi."], ["You couldn't have seen her; she's abroad.", "Onu görmüş olamazsın; yurt dışında."]],
+    ["Eleştiri ve pişmanlık", "Yapılması gereken ama yapılmayan.", ["I should have listened to you.", "Seni dinlemeliydim."], ["You shouldn't have shouted at him.", "Ona bağırmamalıydın."]],
+    ["Kaçırılan fırsat", "Yapılabilirdi ama yapılmadı.", ["We could have won if we had tried harder.", "Daha çok çabalasaydık kazanabilirdik."], ["You could have told me earlier!", "Bana daha önce söyleyebilirdin!"]]],
+  tr: "<p>Türkçede “gelmeliydi” hem “gelmesi gerekiyordu (gelmedi)” hem “gelmiş olmalı (tahmin)” anlamına gelebilir. İngilizcede ayrıdır: <i>He <b>should have</b> come</i> (gelmeliydi, gelmedi) ↔ <i>He <b>must have</b> come</i> (gelmiş olmalı).</p><p>Konuşmada <i>should've, must've, could've</i> diye kısalır; “should of” diye yazmak yanlıştır.</p>",
+  mistakes: [["He must forgot.", "He must have forgotten.", "Geçmiş → must have + V3."], ["You should have tell me.", "You should have told me.", "have + V3."], ["She mustn't have seen us.", "She can't have seen us.", "İmkânsız geçmiş → can't have."]],
+  ex: [["They must have left already; the lights are off.", "Çoktan çıkmış olmalılar; ışıklar kapalı."], ["I needn't have worried; everything went well.", "Endişelenmeme gerek yokmuş; her şey yolunda gitti."], ["You might have warned me!", "Beni uyarabilirdin!"]],
+  q: [["She knew all the answers. She ___ studied a lot.", ["must have", "can't have", "should have"], 0, "Kanıta dayalı çıkarım."], ["I'm sorry. I ___ been so rude.", ["shouldn't have", "mustn't have", "can't have"], 0, "Pişmanlık: shouldn't have."], ["He ___ the email; he never checks his inbox.", ["might not have read", "must have read", "should have reading"], 0, "Olası olumsuz geçmiş."]] },
+
+'b2-caus': {
+  what: "<p>Ettirgen yapı, bir işi <b>kendimiz yapmadığımızda</b>, başkasına <b>yaptırdığımızda</b> kullanılır. Türkçedeki “<b>-tir / -dır</b>” ekine karşılık gelir: saçımı kes<b>tir</b>dim → <i>I <b>had</b> my hair <b>cut</b></i>.</p><p>Ayrıca başımıza gelen kötü olayları anlatmak için de kullanılır: <i>I had my phone stolen</i> (telefonum çalındı).</p>",
+  form: [["have something done", "have + nesne + V3", "I had my car repaired."], ["get something done", "get + nesne + V3 (daha gündelik)", "I got my car repaired."], ["have someone do", "have + kişi + yalın fiil", "I had the mechanic check it."], ["get someone to do", "get + kişi + to + fiil", "I got my brother to help me."]],
+  uses: [
+    ["Hizmet aldırmak", "Kuaför, tamirci, temizlik gibi.", ["I'm having my hair cut tomorrow.", "Yarın saçımı kestireceğim."], ["We need to get the roof fixed.", "Çatıyı tamir ettirmemiz lazım."]],
+    ["Başa gelen kötü olay", "Kendi isteğimiz dışında.", ["She had her bag stolen on the metro.", "Metroda çantası çalındı."], ["He had his license taken away.", "Ehliyeti elinden alındı."]],
+    ["Birine yaptırmak", "Kişiyi söyleyerek.", ["I'll have my assistant send you the file.", "Asistanıma dosyayı sana gönderteceğim."], ["I finally got him to agree.", "Sonunda onu ikna ettim."]]],
+  tr: "<p>Türkçede “Saçımı kestim” dediğimizde çoğu zaman kuaföre kestirdiğimizi kastederiz. İngilizcede <i>I cut my hair</i> “saçımı kendim kestim” anlamına gelir; kuaförde kestirdiysen <i>I <b>had</b> my hair cut</i> demelisin.</p><p>Zaman <b>have / get</b> fiilinde gösterilir: <i>I'm having / I had / I'll have it done.</i></p>",
+  mistakes: [["I cut my hair at the hairdresser's.", "I had my hair cut at the hairdresser's.", "Başkasına yaptırınca have + V3."], ["I had repaired my car.", "I had my car repaired.", "Nesne have ile V3 arasına girer."], ["I got him fix it.", "I got him to fix it. / I had him fix it.", "get + kişi + to."]],
+  ex: [["Where do you get your nails done?", "Tırnaklarını nerede yaptırıyorsun?"], ["We had the walls painted white.", "Duvarları beyaza boyattık."], ["I need to have my eyes tested.", "Gözlerimi muayene ettirmem lazım."]],
+  q: [["I don't fix my car myself. I ___ at a garage.", ["have it fixed", "fix it", "have fixed it"], 0, "have + nesne + V3."], ["She had her passport ___ at the airport.", ["stolen", "steal", "stole"], 0, "Kötü olay: had + nesne + V3."], ["I can't get my son ___ his room.", ["to tidy", "tidy", "tidying"], 0, "get + kişi + to."]] },
+
+'b2-rel': {
+  what: "<p>İlgi cümleleri ikiye ayrılır ve aradaki fark hem anlamı hem noktalamayı değiştirir. <b>Tanımlayan</b> cümle (defining), hangi kişi ya da şeyden söz ettiğimizi belirler; çıkarılırsa cümle eksik kalır. <b>Tanımlamayan</b> cümle (non-defining), zaten bilinen birine ek bilgi verir; virgüllerle ayrılır ve çıkarılsa da cümle anlamlıdır.</p>",
+  form: [["Tanımlayan", "virgül yok · that kullanılabilir · nesne ise zamir düşebilir", "The car (that) I bought is red."], ["Tanımlamayan", "virgüllü · that kullanılmaz · zamir düşmez", "My car, which I bought last year, is red."], ["which (bütün cümle)", ", which ... = ve bu durum", "He was late, which annoyed me."], ["Edat + which / whom", "resmî: edat başa · gündelik: edat sona", "the man to whom I spoke / the man I spoke to"], ["Miktar + of which / whom", "some of whom, most of which", "I have two brothers, both of whom live abroad."]],
+  uses: [
+    ["Anlam farkı", "Virgül anlamı değiştirir.", ["My sister who lives in Izmir is a nurse.", "İzmir'de yaşayan kız kardeşim hemşire (başka kız kardeşlerim de var)."], ["My sister, who lives in Izmir, is a nurse.", "Kız kardeşim, ki İzmir'de yaşıyor, hemşire (tek kız kardeşim var)."]],
+    ["Bütün cümleye gönderme", ", which ile önceki olayın tamamı.", ["She passed the exam, which surprised everyone.", "Sınavı geçti, bu da herkesi şaşırttı."], ["The train was cancelled, which meant we had to take a taxi.", "Tren iptal oldu, bu yüzden taksiye binmek zorunda kaldık."]],
+    ["Resmî yazı: edat + whom/which", "Akademik ve resmî dilde.", ["The person to whom this letter is addressed has left.", "Bu mektubun gönderildiği kişi ayrıldı."], ["The house in which he was born is now a museum.", "Doğduğu ev şimdi bir müze."]],
+    ["Miktar ifadeleri", "some / many / none / both of whom/which.", ["We met many students, most of whom were from Asia.", "Birçok öğrenciyle tanıştık, çoğu Asya'dandı."], ["He bought ten books, none of which he has read.", "On kitap aldı, hiçbirini okumadı."]]],
+  tr: "<p>Türkçede bu fark virgülle değil bağlamla anlaşılır. İngilizcede <b>virgül anlamı değiştirir</b>, o yüzden yazarken dikkat et.</p><p>Türkçede “..., ki bu da ...” şeklinde söylenen yapı İngilizcede <b>, which</b> ile kurulur: <i>He lied, which was a mistake.</i> Burada <b>that</b> ve <b>what</b> kullanılmaz.</p>",
+  mistakes: [["My father, that is a doctor, works hard.", "My father, who is a doctor, works hard.", "Virgüllü cümlede that olmaz."], ["He was late, what made me angry.", "He was late, which made me angry.", "Bütün cümleye gönderme → which."], ["I have two sisters, both of them are teachers.", "I have two sisters, both of whom are teachers.", "Bağlamak için of whom."]],
+  ex: [["The company, which was founded in 1990, employs 500 people.", "1990'da kurulan şirket 500 kişi çalıştırıyor."], ["Everyone (that) I invited came.", "Davet ettiğim herkes geldi."], ["The man with whom she works is very kind.", "Birlikte çalıştığı adam çok nazik."]],
+  q: [["She didn't call me back, ___ was strange.", ["which", "what", "that"], 0, "Bütün cümleye gönderme."], ["I have many friends, some of ___ live abroad.", ["whom", "who", "them"], 0, "some of whom."], ["Which needs commas?", ["My mother who is 60 still works.", "The woman who called you is here.", "The book that I lent you is mine."], 0, "Tek annen var → tanımlamayan, virgüllü olmalı."]] },
+
+'b2-link': {
+  what: "<p>Bağlaçlar fikirler arasındaki <b>ilişkiyi</b> gösterir. Bu konudaki bağlaçlar <b>zıtlık</b> bildirir: bir şeye rağmen başka bir şeyin olması. Aralarındaki fark anlamda değil, <b>dilbilgisi yapısındadır</b>: ardından tam cümle mi, isim mi geliyor? Cümleleri nasıl bağlıyor?</p>",
+  form: [["+ cümle", "although, even though, though, while, whereas", "Although it rained, we went out."], ["+ isim / -ing", "despite, in spite of", "Despite the rain, we went out."], ["despite + cümle", "despite the fact that + cümle", "Despite the fact that it rained, ..."], ["Cümle başı bağlayıcı", "However, Nevertheless, On the other hand, (nokta ya da noktalı virgülden sonra, virgülle)", "It rained. However, we went out."], ["Karşılaştırma", "whereas / while: iki durumu yan yana koymak", "I like tea, whereas she likes coffee."]],
+  uses: [
+    ["Beklenmedik sonuç", "although / despite ile.", ["Although she was tired, she finished the race.", "Yorgun olmasına rağmen yarışı bitirdi."], ["In spite of feeling ill, he went to work.", "Kendini hasta hissetmesine rağmen işe gitti."]],
+    ["İki cümleyi bağlamak", "however, nevertheless ile yeni cümle.", ["The hotel was expensive. However, it was worth it.", "Otel pahalıydı. Ancak buna değdi."], ["The task was difficult; nevertheless, we completed it.", "Görev zordu; yine de tamamladık."]],
+    ["Karşılaştırma", "İki farklı durumu karşılaştırmak.", ["My brother is outgoing, whereas I'm quite shy.", "Ağabeyim dışa dönük, bense oldukça utangacım."], ["While some people love winter, others hate it.", "Bazıları kışı severken, diğerleri ondan nefret eder."]],
+    ["Gündelik: but, though", "Konuşmada though cümle sonunda da gelir.", ["It's a nice car, but it's too expensive.", "Güzel araba ama çok pahalı."], ["The film was long. I enjoyed it, though.", "Film uzundu. Yine de beğendim."]]],
+  tr: "<p>Türkçede “-e rağmen” tek yapıdır; İngilizcede arkasından ne geldiğine bakılır: <b>cümle</b> → although; <b>isim / -ing</b> → despite.</p><p><b>despite</b>'tan sonra <b>of</b> gelmez: <i>despite the rain</i> (<s>despite of</s>); ama <i>in spite <b>of</b></i>.</p><p><b>however</b> iki cümleyi virgülle bağlayamaz: <s>It was late, however we stayed.</s> → <i>It was late. However, we stayed.</i></p>",
+  mistakes: [["Despite of the rain, we played.", "Despite the rain, we played.", "despite + of olmaz."], ["Although the traffic, we arrived on time.", "Despite the traffic, we arrived on time.", "İsim → despite."], ["Although he was rich, but he was unhappy.", "Although he was rich, he was unhappy.", "although ile but birlikte kullanılmaz."]],
+  ex: [["Even though I set two alarms, I overslept.", "İki alarm kurmama rağmen uyuyakaldım."], ["Despite having little money, they were happy.", "Az paraları olmasına rağmen mutluydular."], ["The plan is risky. On the other hand, it could make us rich.", "Plan riskli. Öte yandan bizi zengin edebilir."]],
+  q: [["___ having a cold, she sang beautifully.", ["Despite", "Although", "However"], 0, "-ing → despite."], ["___ he studied hard, he failed.", ["Even though", "In spite of", "Despite"], 0, "Cümle → even though."], ["Which is correct?", ["It was cold. However, we swam.", "It was cold, however we swam.", "However it was cold, we swam."], 0, "however yeni cümle başlatır, ardından virgül."]] },
+
+'b2-art': {
+  what: "<p>A1'de a/an ve the'nin temelini gördün. B2'de article'ların daha ince kurallarını öğreniyoruz: <b>genel ve özel</b> anlam, <b>özel isimler</b> (coğrafya, kurum), <b>kurumlar</b> (school, hospital) ve <b>sıfatlarla topluluklar</b> (the rich). Türkçede article olmadığı için bu konu ileri seviyede bile hata kaynağıdır.</p>",
+  form: [["Genel anlam: article yok", "çoğul ve sayılamayan isimler", "Dogs are loyal. Life is short."], ["Özel / belirli: the", "aynı isim belirli bir örnek için", "The life of a soldier is hard."], ["the + coğrafya", "nehir, deniz, okyanus, çöl, sıradağ, çoğul ülke", "the Nile, the Alps, the USA"], ["Article yok + coğrafya", "çoğu ülke, şehir, göl, tek dağ, kıta", "Turkey, Lake Van, Mount Ararat, Asia"], ["the + sıfat", "bir topluluk", "the rich, the elderly, the unemployed"]],
+  uses: [
+    ["Genel mi, belirli mi?", "Aynı isim iki anlamda.", ["Music helps me relax.", "Müzik rahatlamama yardım eder (genel)."], ["The music at the wedding was great.", "Düğündeki müzik harikaydı (belirli)."]],
+    ["Kurumlar: amaçla gidince article yok", "school, university, hospital, prison, church, bed.", ["He's in hospital with a broken leg.", "Bacağı kırık, hastanede yatıyor."], ["I went to the hospital to visit him.", "Onu ziyaret etmek için hastaneye gittim (hasta değilim)."]],
+    ["Benzersiz olanlar ve sistemler", "the internet, the police, the government, the environment.", ["The police are investigating.", "Polis soruşturuyor."], ["We must protect the environment.", "Çevreyi korumalıyız."]],
+    ["Article'sız kalıplar", "Öğünler, diller, sporlar, by + taşıt.", ["We had lunch at noon.", "Öğle yemeğini öğlen yedik."], ["I usually go by train.", "Genellikle trenle giderim."]]],
+  tr: "<p>Türkçede genel ve belirli anlam çoğu zaman aynı biçimdedir (“Kahve severim” / “Kahve soğumuş”). İngilizcede genelde <b>article yok</b>, belirli olunca <b>the</b>: <i>I like coffee</i> / <i>The coffee is cold</i>.</p><p>“Hastanede” iki anlama gelebilir: hasta olarak <i>in hospital</i>, ziyaretçi olarak <i>at the hospital</i>.</p>",
+  mistakes: [["The life is beautiful.", "Life is beautiful.", "Genel anlam → article yok."], ["I go to the bed at eleven.", "I go to bed at eleven.", "Amacıyla: to bed."], ["Turkey is between the Europe and the Asia.", "Turkey is between Europe and Asia.", "Kıtalar article almaz."]],
+  ex: [["The unemployed need more support.", "İşsizlerin daha fazla desteğe ihtiyacı var."], ["She plays the violin, and her brother plays football.", "O keman çalıyor, kardeşi futbol oynuyor (çalgıda the, sporda yok)."], ["We crossed the Atlantic by ship.", "Atlas Okyanusu'nu gemiyle geçtik."]],
+  q: [["___ Amazon is the largest rainforest in the world.", ["The", "An", "- (article yok)"], 0, "Ormanlar ve nehirler the alır."], ["My uncle is a prison guard. Every morning he drives to ___ prison.", ["the", "a", "- (article yok)"], 0, "Mahkûm değil, binaya işe gidiyor → the prison."], ["Which is correct?", ["She speaks Japanese fluently.", "She speaks the Japanese fluently.", "She speaks a Japanese fluently."], 0, "Diller article almaz."]] }
+});
+
+/* Gramer konularının derin anlatımı: C1. Alanların açıklaması g-d-a1.js'te. */
+DATA.gDetail = Object.assign(DATA.gDetail || {}, {
+'c1-inv': {
+  what: "<p>Devrik yapı (inversion), normal cümle sırasını bozarak <b>yardımcı fiili öznenin önüne</b> almaktır, tıpkı soru cümlesinde olduğu gibi. Ama burada soru sorulmaz; amaç <b>vurgu</b> ve <b>resmîyettir</b>.</p><p>Genelde olumsuz ya da kısıtlayıcı bir zarf (never, rarely, not only, only then...) cümlenin başına geldiğinde ortaya çıkar. Konuşmada az, konuşmalarda, haberlerde, edebî ve resmî yazıda sık kullanılır.</p>",
+  form: [["Olumsuz zarf + inversion", "Never / Rarely / Seldom / Little + yardımcı + özne + fiil", "Never have I felt so happy."], ["Zaman sırası", "Hardly / Scarcely had ... when · No sooner had ... than", "No sooner had I arrived than it rained."], ["Not only", "Not only + yardımcı + özne ..., but (also) ...", "Not only is it cheap, but it's also good."], ["Only", "Only then / Only when ... / Only after ... + inversion (ana cümlede)", "Only when I left did I understand."], ["Koşul (if'siz)", "Had + özne + V3 · Should + özne + fiil · Were + özne + to", "Should you need help, call me."]],
+  uses: [
+    ["Vurgu ve duygu", "Deneyimin olağanüstülüğünü vurgulamak.", ["Never have I tasted such delicious food.", "Hayatımda bu kadar lezzetli bir yemek tatmadım."], ["Little did she know what was waiting for her.", "Onu neyin beklediğinden hiç haberi yoktu."]],
+    ["Art arda olaylar", "Bir olayın hemen ardından ötekinin olması.", ["Hardly had we sat down when the fire alarm went off.", "Daha yeni oturmuştuk ki yangın alarmı çaldı."], ["No sooner had he left than she called.", "O çıkar çıkmaz kadın aradı."]],
+    ["Resmî uyarı ve kurallar", "Yazılı talimatlar.", ["Under no circumstances should you share your password.", "Hiçbir koşulda şifrenizi paylaşmamalısınız."], ["On no account must this door be left open.", "Bu kapı hiçbir şekilde açık bırakılmamalıdır."]],
+    ["Resmî koşul", "if yerine inversion.", ["Should you have any questions, please contact us.", "Herhangi bir sorunuz olursa lütfen bize ulaşın."], ["Were I in your position, I would accept the offer.", "Sizin yerinizde olsam teklifi kabul ederdim."]]],
+  tr: "<p>Türkçede vurgu kelime sırasıyla ve vurgu ekleriyle yapılır (“<b>Hiç</b> böyle bir manzara görmemiştim”). İngilizcede aynı etkiyi vermek için zarf başa alınır ve <b>soru sırası</b> kullanılır: <i>Never <b>had I</b> seen ...</i></p><p>Yardımcı fiil yoksa Present / Past Simple'da <b>do / does / did</b> eklenir: <i>Rarely <b>do</b> we eat out.</i></p>",
+  mistakes: [["Never I have seen such a mess.", "Never have I seen such a mess.", "Olumsuz zarftan sonra yardımcı + özne."], ["Not only he forgot, but he also lied.", "Not only did he forget, but he also lied.", "do-support gerekir."], ["No sooner had we left when it rained.", "No sooner had we left than it rained.", "No sooner ... than; Hardly ... when."]],
+  ex: [["Rarely does he admit his mistakes.", "Hatalarını nadiren kabul eder."], ["Only after the meeting did I realise my mistake.", "Hatamı ancak toplantıdan sonra fark ettim."], ["Had I known about the problem, I would have fixed it.", "Sorunu bilseydim düzeltirdim."]],
+  q: [["Little ___ that he would become famous.", ["did he know", "he knew", "he did know"], 0, "Little + did + özne + fiil."], ["Only when I got home ___ I had lost my wallet.", ["did I realise", "I realised", "I did realise"], 0, "Only when ... + inversion ana cümlede."], ["___ I in your position, I'd talk to a lawyer.", ["Were", "Was", "If"], 0, "Resmî Type 2 koşul: Were + özne."]] },
+
+'c1-cleft': {
+  what: "<p>Vurgulu (yarık) cümleler, bir cümleyi <b>iki parçaya bölerek</b> belli bir bilgiyi öne çıkarır. Konuşmada ses vurgusuyla yaptığımızı yazıda yapı ile yaparız: <i>Ali broke the window</i> → <i><b>It was Ali</b> who broke the window</i> (Camı kıran Ali'ydi, başkası değil).</p>",
+  form: [["it-cleft", "It + is/was + vurgulanan + who / that + ...", "It was in Paris that we met."], ["wh-cleft", "What + özne + fiil + is/was + vurgulanan", "What I need is sleep."], ["Ters wh-cleft", "vurgulanan + is/was + what ...", "Sleep is what I need."], ["Diğer kalıplar", "All (that) ... is · The thing (that) ... is · The reason (why) ... is that · The place where ...", "All I want is peace."], ["Eylem vurgusu", "What + özne + did + was + (to) fiil", "What he did was call the police."]],
+  uses: [
+    ["Yanlışı düzeltmek", "“X değil, Y'ydi” demek.", ["It wasn't me who told her; it was Ece.", "Ona söyleyen ben değildim; Ece'ydi."], ["It's not the money that matters, it's the time.", "Önemli olan para değil, zaman."]],
+    ["Yeni bilgiyi öne çıkarmak", "Dinleyicinin dikkatini çekmek.", ["What surprised me most was his reaction.", "Beni en çok şaşırtan onun tepkisiydi."], ["The reason I'm calling is that I need your help.", "Aramamın nedeni yardımına ihtiyacım olması."]],
+    ["Eylemi vurgulamak", "What ... do + is + fiil.", ["What you should do is talk to your manager.", "Yapman gereken yöneticinle konuşmak."], ["What happened was that the server crashed.", "Olan şuydu: sunucu çöktü."]],
+    ["Sınırlamak: All", "“Tek istediğim ...”", ["All I need is a coffee.", "Tek ihtiyacım bir kahve."], ["All she did was ask a question.", "Tek yaptığı bir soru sormaktı."]]],
+  tr: "<p>Türkçede bu vurguyu “<b>-en ... -ydi</b>” yapısıyla yaparız: “Camı kır<b>an</b> Ali'<b>ydi</b>.” Bu, İngilizcedeki <i>It was Ali who ...</i> yapısının birebir karşılığıdır. “<b>İhtiyacım olan</b> şey uyku” → <i><b>What I need</b> is sleep</i>.</p>",
+  mistakes: [["What I need it is a holiday.", "What I need is a holiday.", "Fazladan it kullanılmaz."], ["It was my sister which called.", "It was my sister who called.", "İnsan → who / that."], ["All what I want is rest.", "All I want is rest. / All that I want is rest.", "All what denmez."]],
+  ex: [["It was only later that I understood.", "Ancak sonra anladım."], ["What annoys me is the noise.", "Beni rahatsız eden gürültü."], ["The thing I love about Izmir is the sea.", "İzmir'de sevdiğim şey deniz."]],
+  q: [["It ___ the teacher who noticed the mistake, not the students.", ["was", "did", "has"], 0, "It + was + vurgulanan."], ["What he did ___ leave without a word.", ["was", "did", "is to"], 0, "What ... did + was + fiil."], ["The reason ___ I came is to apologise.", ["why", "what", "which"], 0, "The reason why."]] },
+
+'c1-part': {
+  what: "<p>Ortaç cümlecikleri (participle clauses), iki cümleyi bağlarken <b>bağlacı ve özneyi atıp</b> fiili ortaç hâline getirerek cümleyi kısaltır: <i>Because I felt tired, I went home</i> → <i><b>Feeling tired</b>, I went home.</i></p><p>Yazılı, özellikle akademik ve edebî dilde yoğun kullanılır. Temel şart: iki bölümün <b>öznesi aynı</b> olmalıdır.</p>",
+  form: [["Present participle", "-ing: aynı anda ya da sebep (etken)", "Walking home, I met Ali."], ["Perfect participle", "Having + V3: önce tamamlanmış", "Having finished, she left."], ["Past participle", "V3: edilgen", "Made in Italy, these shoes are expensive."], ["Bağlaçla", "when, while, after, before, since + -ing", "After eating, we went out."], ["Olumsuz", "Not + ortaç", "Not knowing the way, I asked."]],
+  uses: [
+    ["Sebep", "because / as yerine.", ["Being a doctor, she knew what to do.", "Doktor olduğu için ne yapacağını biliyordu."], ["Not wanting to wake him, I left quietly.", "Onu uyandırmak istemediğim için sessizce çıktım."]],
+    ["Sıra: önce olan", "Having + V3 ile.", ["Having saved enough money, they bought a house.", "Yeterince para biriktirdikten sonra ev aldılar."], ["Having read the reviews, I decided not to go.", "Yorumları okuduktan sonra gitmemeye karar verdim."]],
+    ["Edilgen anlam", "V3 ile.", ["Founded in 1923, the republic is a century old.", "1923'te kurulan cumhuriyet bir asırlık."], ["Seen from above, the city looks like a map.", "Yukarıdan bakıldığında şehir harita gibi görünüyor."]],
+    ["İsimden sonra (kısaltılmış ilgi cümlesi)", "who/which + be atılır.", ["The woman sitting by the window is my aunt.", "Pencerenin yanında oturan kadın teyzem."], ["Products made in Turkey are exported worldwide.", "Türkiye'de üretilen ürünler dünyaya ihraç ediliyor."]]],
+  tr: "<p>Türkçe bu yapıyı çok sever: “<b>Eve yürürken</b> Ali'yi gördüm”, “<b>Raporu bitirdikten sonra</b> çıktı”, “<b>1923'te kurulan</b> ...”. İngilizcede de benzer ama özne kuralı katıdır: <i><s>Walking home, the rain started</s></i> (yağmur yürümüyor!) → <i>Walking home, <b>I</b> got caught in the rain.</i> Bu hataya “sarkan ortaç” (dangling participle) denir.</p>",
+  mistakes: [["Walking into the room, the lights went off.", "Walking into the room, I saw the lights go off.", "Ana cümlenin öznesi yürüyen kişi olmalı."], ["Having finish the work, he left.", "Having finished the work, he left.", "Having + V3."], ["Built in 1900, they repaired the house.", "Built in 1900, the house was repaired.", "İnşa edilen ev; özne ev olmalı."]],
+  ex: [["Feeling hungry, she made a sandwich.", "Acıktığı için bir sandviç yaptı."], ["Not having a car, we took the bus.", "Arabamız olmadığı için otobüse bindik."], ["Asked about the delay, the manager apologised.", "Gecikme sorulduğunda yönetici özür diledi."]],
+  q: [["___ the instructions, he couldn't assemble the desk.", ["Not having read", "Having not reading", "Not read"], 0, "Olumsuz + önce: Not having + V3."], ["The man ___ to the manager is my uncle.", ["talking", "talked", "having talk"], 0, "Kısaltılmış ilgi cümlesi: who is talking → talking."], ["___ by thousands, the concert was a success.", ["Attended", "Attending", "Having attend"], 0, "Edilgen anlam → V3."]] },
+
+'c1-ellip': {
+  what: "<p>İyi yazılmış İngilizce gereksiz tekrardan kaçınır. Bunun iki yolu vardır: <b>eksiltme</b> (ellipsis), anlaşılan kelimeleri tamamen düşürmek; ve <b>yerine koyma</b> (substitution), onları <b>so, not, do, one</b> gibi kısa kelimelerle değiştirmek.</p>",
+  form: [["Yardımcı fiilde durmak", "özne + yardımcı fiil", "I can't swim, but my sister can."], ["so / not", "think, hope, expect, suppose, be afraid + so / not", "I hope so. I'm afraid not."], ["do so / do", "önceki fiil öbeği yerine", "He promised to help and did so."], ["one / ones", "sayılabilen isim yerine", "the red one, the old ones"], ["to'da durmak", "want / like / try / need + to", "You can come if you want to."], ["so / neither", "So + yardımcı + özne (ben de) · Neither / Nor + yardımcı + özne (ben de ... -mem)", "So do I. Neither can I."]],
+  uses: [
+    ["Kısa cevaplar", "Soruyu tekrar etmeden.", ["Is he coming? — I think so.", "Geliyor mu? — Sanırım."], ["Did you lose it? — I hope not.", "Kaybettin mi? — Umarım hayır."]],
+    ["Katılma: so / neither", "“Ben de.”", ["I love jazz. — So do I.", "Caza bayılırım. — Ben de."], ["I haven't seen it. — Neither have I.", "Onu görmedim. — Ben de."]],
+    ["Seçimde one / ones", "İsim tekrar edilmez.", ["Which bag do you want? — The black one.", "Hangi çantayı istiyorsun? — Siyah olanı."], ["These apples are better than the ones we bought.", "Bu elmalar bizim aldıklarımızdan daha iyi."]],
+    ["Bağlantılı cümlelerde düşürme", "and / but ile ortak öğeler düşer.", ["She sings and (she) plays the piano.", "Şarkı söyler ve piyano çalar."], ["I wanted to call, but I didn't (call).", "Aramak istedim ama aramadım."]]],
+  tr: "<p>Türkçede kısa cevap için fiili tekrarlarız (“Gelecek misin? — Geleceğim”) ya da “evet” deriz. İngilizcede yardımcı fiil yeterlidir: <i>Will you come? — Yes, I <b>will</b>.</i></p><p>“Ben de” olumluda <b>So do I</b>, olumsuzda <b>Neither do I</b>. Türkçede ikisi de “ben de” olduğu için olumsuzda <s>So don't I</s> ya da <s>Me too</s> hatası sık yapılır (konuşmada <i>Me neither</i> olur).</p>",
+  mistakes: [["I think yes.", "I think so.", "think + so."], ["I don't like tea. — Me too.", "I don't like tea. — Me neither. / Neither do I.", "Olumsuza olumsuz katılım."], ["I'd like the blue.", "I'd like the blue one.", "Sayılabilen isim yerine one."]],
+  ex: [["Are we late? — I'm afraid so.", "Geç mi kaldık? — Korkarım öyle."], ["She has finished her work, and so has he.", "O işini bitirdi, adam da öyle."], ["I wasn't invited, and neither was my brother.", "Ben davet edilmedim, ağabeyim de."]],
+  q: [["I can't drive. — ___.", ["Neither can I", "So can I", "Neither can't I"], 0, "Olumsuza katılım: Neither + olumlu yardımcı."], ["She works hard, and so ___ her husband.", ["does", "is", "works"], 0, "works → does."], ["I didn't want to go, but I had ___.", ["to", "to go it", "so"], 0, "to'da durmak."]] },
+
+'c1-hedge': {
+  what: "<p>Hedging, bir iddiayı <b>yumuşatmak</b> ve <b>temkinli</b> konuşmak için kullanılan dil araçlarıdır. Akademik yazıda kanıtın sınırlarını kabul etmek, iş dilinde kibar olmak ve kesin olmadığımız konuda yanlış bilgi vermemek için gereklidir.</p><p>Karşılaştır: <i>This method <b>is</b> better</i> (kesin, savunması zor) → <i>This method <b>appears to be</b> better</i> (kanıta dayalı, temkinli).</p>",
+  form: [["Fiiller", "seem, appear, suggest, indicate, tend to", "The data suggest that ..."], ["Modallar", "may, might, could, would", "This could explain the result."], ["Zarflar", "possibly, probably, apparently, arguably, relatively, generally", "It is arguably the best option."], ["Sıfat / isim", "likely, unlikely, possible · a possibility, a tendency", "It is likely that ..."], ["Kapsam sınırlayıcılar", "to some extent, in most cases, it is generally agreed that", "To some extent, this is true."], ["Kişisel mesafe", "It would appear that · It could be argued that", "It could be argued that ..."]],
+  uses: [
+    ["Akademik yazı", "Bulguları aşırı genellemeden sunmak.", ["The results suggest that diet may play a role.", "Sonuçlar beslenmenin bir rol oynayabileceğini düşündürüyor."], ["These findings appear to support the theory.", "Bu bulgular teoriyi destekliyor görünüyor."]],
+    ["İş dilinde kibarlık", "Eleştiriyi ve öneriyi yumuşatmak.", ["It might be better to wait until next week.", "Gelecek haftaya kadar beklemek daha iyi olabilir."], ["There seems to be a small problem with the invoice.", "Faturada küçük bir sorun var gibi görünüyor."]],
+    ["Genelleme", "Her durumda değil, çoğunlukla.", ["Young people tend to use social media more.", "Gençler sosyal medyayı daha çok kullanma eğiliminde."], ["Prices are generally higher in summer.", "Fiyatlar genelde yazın daha yüksektir."]]],
+  tr: "<p>Türkçede bunu “<b>-dığı görülüyor, -abilir, genellikle, gibi görünüyor</b>” ifadeleriyle yaparız. Türkçe akademik metinlerde edilgen ve “-maktadır” yapısı yaygındır; İngilizcede ise <b>seem, appear, suggest</b> ve modallar tercih edilir.</p><p>Aşırı hedging de sorundur: <s>It may possibly perhaps be the case that ...</s> Bir cümlede bir iki araç yeter.</p>",
+  mistakes: [["The data prove that coffee causes cancer.", "The data suggest that coffee may be linked to cancer.", "Tek bir çalışma kanıtlamaz; temkinli dil."], ["People tend to preferring cheaper options.", "People tend to prefer cheaper options.", "tend to + yalın fiil."], ["It seems that maybe possibly this is wrong.", "It seems that this may be wrong.", "Aşırı yumuşatma."]],
+  ex: [["This approach is arguably more effective.", "Bu yaklaşımın daha etkili olduğu söylenebilir."], ["There appears to have been a misunderstanding.", "Bir yanlış anlaşılma olmuş gibi görünüyor."], ["To some extent, the problem is caused by poor planning.", "Sorun bir ölçüde kötü planlamadan kaynaklanıyor."]],
+  q: [["Which sentence is the most academic?", ["The evidence indicates that the policy may have failed.", "The policy failed, obviously.", "I'm sure the policy failed."], 0, "Kanıta dayalı, temkinli."], ["People ___ to spend more during holidays.", ["tend", "tends", "are tending"], 0, "People tend to + fiil."], ["There ___ to be an error in the calculation.", ["appears", "appear", "is appearing"], 0, "There appears to be ..."]] },
+
+'c1-subj': {
+  what: "<p>Dilek kipi (subjunctive), modern İngilizcede az ama belirli kalıplarda kullanılan bir fiil biçimidir. İki ana kullanımı vardır: <b>öneri, talep ve zorunluluk</b> bildiren yapılardan sonra fiilin <b>yalın hâli</b> (he <b>be</b>, she <b>go</b>) ve <b>gerçek dışı durumlar</b> için geçmiş biçim (if I <b>were</b>, it's time we <b>left</b>).</p>",
+  form: [["Talep fiilleri", "suggest, recommend, insist, demand, propose, request + that + özne + yalın fiil", "I suggest that he leave early."], ["Önem sıfatları", "It is essential / vital / important / necessary + that + özne + yalın fiil", "It is vital that she be informed."], ["Olumsuz", "that + özne + not + yalın fiil", "We insist that he not be told."], ["Gerçek dışı", "If I were · as if / as though + geçmiş · wish + geçmiş", "He talks as if he were the boss."], ["Zaman / tercih", "It's (high) time + geçmiş · would rather + kişi + geçmiş", "It's time we went. I'd rather you stayed."]],
+  uses: [
+    ["Resmî öneri ve talep", "İş, hukuk, akademik dil.", ["The committee recommended that the project be postponed.", "Komite projenin ertelenmesini önerdi."], ["The doctor insisted that she stay in bed.", "Doktor yatakta kalması konusunda ısrar etti."]],
+    ["Zorunluluk ve önem", "It is essential that ...", ["It is essential that every passenger wear a seatbelt.", "Her yolcunun emniyet kemeri takması zorunludur."], ["It's important that he not miss the deadline.", "Son tarihi kaçırmaması önemli."]],
+    ["“Artık zamanı geldi”", "It's (high) time + geçmiş zaman, anlam şimdi.", ["It's high time you found a job.", "Artık bir iş bulmanın zamanı geldi."], ["It's late. It's time we went home.", "Geç oldu. Eve gitme vakti."]],
+    ["Başkası için tercih", "would rather + kişi + geçmiş.", ["I'd rather you didn't smoke here.", "Burada sigara içmemeni tercih ederim."], ["She'd rather we met tomorrow.", "Yarın buluşmamızı tercih ediyor."]]],
+  tr: "<p>Türkçedeki “<b>-mesini</b> önerdi / istedi” yapısının resmî karşılığıdır: “Erken gelmesini önerdim” → <i>I suggested that he <b>come</b> early</i>. Özne he olsa bile fiil -s almaz.</p><p>İngiliz İngilizcesinde <i>should</i> ile de kurulabilir: <i>I suggested that he <b>should</b> come early.</i> Gündelik dilde <i>suggest + -ing</i> da yaygındır: <i>I suggested coming early.</i></p>",
+  mistakes: [["I suggest that he goes now.", "I suggest that he go now.", "Talep fiilinden sonra yalın fiil."], ["It's time we go home.", "It's time we went home.", "It's time + geçmiş."], ["I'd rather you don't call me.", "I'd rather you didn't call me.", "would rather + kişi + geçmiş."]],
+  ex: [["The teacher demanded that the students be quiet.", "Öğretmen öğrencilerin sessiz olmasını istedi."], ["She acts as if she owned the place.", "Sanki mekânın sahibiymiş gibi davranıyor."], ["It is necessary that the form be signed by a parent.", "Formun bir veli tarafından imzalanması gerekir."]],
+  q: [["They demanded that the manager ___ immediately.", ["resign", "resigns", "resigned"], 0, "demand + that + yalın fiil."], ["He spends money as if he ___ a millionaire.", ["were", "is", "be"], 0, "as if + gerçek dışı → were."], ["It is vital that she ___ the medicine every day.", ["take", "takes", "took"], 0, "It is vital that + yalın fiil."]] },
+
+'c1-nom': {
+  what: "<p>İsimleştirme (nominalisation), fiil ve sıfatları <b>isme dönüştürerek</b> fikirleri “şey” gibi anlatmaktır: <i>The prices <b>increased</b></i> → <i>The <b>increase</b> in prices</i>. Akademik, resmî ve iş yazısının en belirgin özelliğidir: metin daha <b>yoğun</b>, <b>nesnel</b> ve <b>kişisiz</b> olur.</p>",
+  form: [["-tion / -sion", "reduce → reduction · decide → decision · explain → explanation", ""], ["-ment", "develop → development · improve → improvement · require → requirement", ""], ["-ance / -ence", "perform → performance · exist → existence · rely → reliance", ""], ["-ity", "available → availability · secure → security · able → ability", ""], ["-ness", "aware → awareness · effective → effectiveness · ready → readiness", ""], ["Aynı biçim", "increase, decrease, change, rise, fall, use, need (fiil = isim)", ""]],
+  uses: [
+    ["Akademik yazı", "Kişiyi ve eylemi geri plana atmak.", ["The analysis of the data took three months.", "Verilerin analizi üç ay sürdü."], ["There has been a significant reduction in emissions.", "Emisyonlarda önemli bir azalma oldu."]],
+    ["Fikirleri bağlamak", "Önceki cümleyi bir isimle özetleyip devam etmek.", ["The company cut prices. This decision increased sales.", "Şirket fiyatları düşürdü. Bu karar satışları artırdı."], ["Users complained about the app. These complaints led to an update.", "Kullanıcılar uygulamadan şikâyet etti. Bu şikâyetler bir güncellemeye yol açtı."]],
+    ["İş ve teknik dil", "Raporlar, sunumlar, e-postalar.", ["Implementation of the new system will begin in May.", "Yeni sistemin uygulanması mayısta başlayacak."], ["The availability of the service depends on the region.", "Hizmetin kullanılabilirliği bölgeye bağlı."]]],
+  tr: "<p>Türkçe de isimleştirmeyi çok kullanır (-me, -ma, -lık, -im): “azal<b>ma</b>, geliştir<b>me</b>, güvenli<b>k</b>”. İngilizcede ekler kelimeye göre değişir ve ezberlenir.</p><p>Fiil isme dönünce onu niteleyen zarf <b>sıfata</b> döner ve nesne <b>of</b> ile bağlanır: <i>They <b>carefully analysed</b> the data</i> → <i>Their <b>careful analysis of</b> the data</i>.</p><p>Aşırı isimleştirme metni ağırlaştırır; günlük yazıda dengeli kullan.</p>",
+  mistakes: [["There was a quickly increase in prices.", "There was a quick increase in prices.", "İsmi sıfat niteler."], ["The develop of the app took a year.", "The development of the app took a year.", "Fiil değil isim: development."], ["The analyse of the results", "The analysis of the results", "analyse → analysis."]],
+  ex: [["The introduction of the new law caused confusion.", "Yeni yasanın getirilmesi karışıklığa yol açtı."], ["Their failure to respond was disappointing.", "Cevap vermemeleri hayal kırıklığı yarattı."], ["The growth of online shopping has changed retail.", "Online alışverişin büyümesi perakendeyi değiştirdi."]],
+  q: [["They failed to meet the deadline. → Their ___ to meet the deadline ...", ["failure", "fail", "failing"], 0, "fail → failure."], ["The team responded slowly. → The team's ___ response", ["slow", "slowly", "slowness"], 0, "İsmi sıfat niteler."], ["People are becoming more aware. → There is growing ___.", ["awareness", "aware", "awaring"], 0, "aware → awareness."]] },
+
+'c1-disc': {
+  what: "<p>Söylem belirteçleri, fikirler arasındaki <b>mantıksal ilişkiyi</b> gösteren kelime ve ifadelerdir: ekleme, zıtlık, sonuç, örnek, özet. Okuyucuya yol gösteren tabelalar gibidir; metni akıcı ve anlaşılır kılar.</p><p>Yazıda ve konuşmada farklı belirteçler kullanılır: yazıda <i>moreover, consequently</i>, konuşmada <i>actually, anyway, mind you</i>.</p>",
+  form: [["Ekleme", "moreover, furthermore, in addition, besides, what's more", ""], ["Zıtlık", "however, nevertheless, nonetheless, on the other hand, in contrast, conversely", ""], ["Sonuç", "therefore, thus, as a result, consequently, hence", ""], ["Örnek ve açıklama", "for instance, for example, such as, namely, in other words, that is", ""], ["Sıra", "firstly, secondly, finally, meanwhile, subsequently", ""], ["Özet", "in conclusion, to sum up, overall, all in all, in short", ""], ["Konuşma", "actually, anyway, by the way, mind you, I mean, as I was saying", ""]],
+  uses: [
+    ["Akademik paragraf", "Fikirleri adım adım bağlamak.", ["Firstly, the plan is too expensive. Furthermore, it is not sustainable.", "İlk olarak plan çok pahalı. Ayrıca sürdürülebilir değil."], ["The sample was small. Consequently, the results cannot be generalised.", "Örneklem küçüktü. Bu nedenle sonuçlar genellenemez."]],
+    ["Zıtlık ve denge", "İki tarafı da göstermek.", ["Cities offer more jobs. On the other hand, living costs are higher.", "Şehirler daha çok iş sunar. Öte yandan yaşam maliyeti daha yüksek."], ["The film was long; nevertheless, it held my attention.", "Film uzundu; yine de dikkatimi çekti."]],
+    ["Konuşmada yön değiştirme", "Konuyu değiştirmek, düzeltmek, eklemek.", ["Anyway, let's get back to the main point.", "Neyse, asıl konuya dönelim."], ["It's a nice flat. Mind you, it's a bit noisy.", "Güzel bir daire. Gerçi biraz gürültülü."]],
+    ["Açıklama", "Söyleneni başka sözlerle anlatmak.", ["He's not very reliable; in other words, don't count on him.", "Pek güvenilir değil; yani ona güvenme."], ["Two countries, namely France and Spain, objected.", "İki ülke, yani Fransa ve İspanya, itiraz etti."]]],
+  tr: "<p>Türkçede karşılıkları: <i>moreover</i> = ayrıca, üstelik · <i>however</i> = ancak, fakat · <i>therefore</i> = bu nedenle · <i>in other words</i> = yani · <i>actually</i> = aslında (“şu anda” değil!).</p><p>Noktalama: <i>however, therefore, moreover</i> gibi belirteçler iki cümleyi virgülle bağlayamaz. Nokta ya da noktalı virgül kullan: <i>It was late; <b>however</b>, we stayed.</i></p><p><b>actually</b> “aslında, gerçekte” demektir; “şu anda, güncel” için <i>currently</i> kullanılır.</p>",
+  mistakes: [["It was expensive, however we bought it.", "It was expensive. However, we bought it.", "however yeni cümle başlatır."], ["Actually I'm working at a bank (= şu anda).", "Currently I'm working at a bank.", "actually = aslında; şu anda = currently."], ["On the other hand, I like tea.", "I like coffee. On the other hand, my wife prefers tea.", "On the other hand iki tarafı karşılaştırır, tek başına kullanılmaz."]],
+  ex: [["In short, we need more time.", "Kısacası daha fazla zamana ihtiyacımız var."], ["Some animals, such as dolphins, are very intelligent.", "Yunus gibi bazı hayvanlar çok zekidir."], ["By the way, did you get my email?", "Bu arada, e-postamı aldın mı?"]],
+  q: [["I thought he was French. ___, he's Belgian.", ["Actually", "Moreover", "Therefore"], 0, "Düzeltme → actually."], ["The data were incomplete; ___, the conclusions are uncertain.", ["thus", "moreover", "for instance"], 0, "Sonuç → thus."], ["Which is punctuated correctly?", ["Sales fell. Nevertheless, profits rose.", "Sales fell, nevertheless profits rose.", "Sales fell nevertheless, profits rose."], 0, "Nokta + Nevertheless + virgül."]] }
+});
+
+/* Derin anlatımları konulara ekler: örnekler ve sorular mevcutların sonuna gelir (eski "konu#soru" hata kayıtları aynı soruyu göstermeye devam eder). */
+for (const list of Object.values(DATA.grammar)) for (const t of list) {
+  const d = (DATA.gDetail || {})[t.id];
+  if (!d) continue;
+  t.d = d; t.ex = t.ex.concat(d.ex || []); t.q = t.q.concat(d.q || []);
+}
 
 /* Zamanlar sayfası: 12 zaman ve be going to, karışan zamanlar, fiil listesi.
    Her zaman: yapı (formül satırları; kişilere göre tablo fiil çekiminden üretilir), kullanımlar, Türkçeyle fark, ipucu kelimeleri, sık hatalar, test.
@@ -6644,7 +7444,7 @@ function answer(btn) {
     const sc = $('.score', quiz);
     sc.classList.toggle('full', score === all.length);
     sc.innerHTML = `<strong>Sonuç: ${score} / ${all.length}</strong> <button class="small" data-act="retry">Tekrar çöz</button>`;
-    if (kind === 'grammar') { S.scores[quiz.dataset.id] = score; save(); }
+    if (kind === 'grammar') { S.scores[quiz.dataset.id] = score; S.scores['n:' + quiz.dataset.id] = all.length; save(); }
     if (kind === 'reading') { S.scores['t:' + quiz.dataset.id] = score; save(); }
   }
 }
@@ -6824,6 +7624,7 @@ function findTopic(id) {
   return z ? { ...z, title: 'Zamanlar: ' + (z.name || z.title), level: 'Z' } : null;
 }
 /* Zamanlar sayfasının hataları her seviyenin Hatalarım sekmesinde görünür. */
+const outOf = id => S.scores['n:' + id] || 5;
 const onPage = m => m.t.level === 'Z' || pageLv(m.t.level) === S.level;
 /* Ücretsiz kaynaklar: seviyenin British Council sayfası; zaman konularında EnglishPage'in zamanlar bölümü. */
 const BC = { A1: 'a1-a2', A2: 'a1-a2', B1: 'b1-b2', B2: 'b1-b2', C1: 'c1' };
@@ -6855,9 +7656,9 @@ function pageGrammar(sub) {
   const t = findTopic(sub);
   if (!t || t.level === 'Z') {
     const all = topicsOn(S.level), done = all.filter(x => S.scores[x.id] != null).length, next = all.find(x => S.scores[x.id] == null);
-    const row = (x, n) => `<a class="card topic${x === next ? ' next' : ''}" href="#gramer/${x.id}"><span class="tnum">${n}</span><div class="tmain"><h2>${esc(x.title)}</h2><div class="mut">${esc(x.sub)}</div>${x === next ? '<span class="tag next-tag">Sıradaki konu</span>' : ''}</div>${S.scores[x.id] != null ? `<span class="score-badge" title="Son test sonucu">${S.scores[x.id]}/5</span>` : ''}</a>`;
+    const row = (x, n) => `<a class="card topic${x === next ? ' next' : ''}" href="#gramer/${x.id}"><span class="tnum">${n}</span><div class="tmain"><h2>${esc(x.title)}</h2><div class="mut">${esc(x.sub)}</div>${x === next ? '<span class="tag next-tag">Sıradaki konu</span>' : ''}</div>${S.scores[x.id] != null ? `<span class="score-badge" title="Son test sonucu">${S.scores[x.id]}/${outOf(x.id)}</span>` : ''}</a>`;
     view().innerHTML = `<h1>Gramer</h1>${tabs('k')}
-      <p class="mut g-intro">${S.level} konuları kolaydan zora sıralı. Sırayla ilerle: konuyu oku, örnekleri dinle, 5 soruluk testi çöz.</p>
+      <p class="mut g-intro">${S.level} konuları kolaydan zora sıralı. Sırayla ilerle: konuyu baştan sona oku, örnekleri dinle, sonra testi çöz. Zamanları toplu görmek için <a href="#gramer/zamanlar">Zamanlar</a> sekmesine bak.</p>
       <div class="today g-prog"><div class="today-top"><span><b>${done} / ${all.length}</b> konunun testini çözdün</span>${!next && all.length ? '<span class="streak">Bu seviyenin bütün konuları bitti</span>' : ''}</div><div class="today-bar"><i style="width:${all.length ? done / all.length * 100 : 0}%"></i></div></div>
       <div class="sheet topics">${grammarOf(S.level).map((x, i) => row(x, i + 1)).join('')}</div>
       ${S.level === 'B2' ? `<h2 class="g-sec">İleri (C1)</h2><p class="mut">B2'yi bitirince devam etmek için ileri seviye yapılar.</p><div class="sheet topics">${grammarOf('C1').map((x, i) => row(x, i + 1)).join('')}</div>` : ''}
@@ -6872,13 +7673,26 @@ function pageGrammar(sub) {
     ${nxt ? `<a class="card g-next" href="#gramer/${nxt.id}"><span class="mut">Sonraki konu</span><b>${esc(nxt.title)}</b></a>`
       : nextLv ? `<button class="card g-next" data-act="level" data-level="${nextLv}"><span class="mut">Bu seviyenin son konusu</span><b>${nextLv} konularına geç</b></button>` : '<span></span>'}
   </div>`;
+  const d = t.d || {}, exRow = ([en, tr]) => `<div class="ex-row row between"><div><div class="en">${esc(en)}</div><div class="mut">${esc(tr)}</div></div>${speakBtn(en)}</div>`;
+  const z = d.z && DATA.tenses.find(x => x.id === d.z);
+  const parts = [['g-what', 'Nedir?', d.what], ['g-rule', 'Kural', 1], ['g-use', 'Ne zaman kullanılır?', d.uses], ['g-tr', 'Türkçeyle farkı ve sık hatalar', d.tr || d.mistakes], ['g-ex', 'Örnekler', 1], ['g-test', 'Test', 1]].filter(x => x[2]);
   view().innerHTML = `${back('#gramer', 'Konu listesi')}
     <p class="g-where">${t.level === 'C1' ? 'İleri (C1)' : t.level}, ${num}. konu / ${own.length}</p>
     <h1>${esc(t.title)}</h1>
     <p class="subtitle">${esc(t.sub)}</p>
-    <div class="card lesson">${t.body}</div>
-    <div class="sheet"><h2 class="sheet-title">Örnek cümleler</h2>${t.ex.map(([en, tr]) => `<div class="ex-row row between"><div><div class="en">${esc(en)}</div><div class="mut">${esc(tr)}</div></div>${speakBtn(en)}</div>`).join('')}</div>
-    <div class="card quiz" data-kind="grammar" data-id="${t.id}"><h2>Test: 5 soru</h2>${t.q.map((q, i) => question(q, t.id + '#' + i, i + 1)).join('')}<div class="score"></div></div>
+    <div class="g-toc" role="navigation" aria-label="Bu sayfada">${parts.map(([id, n]) => `<button class="chip" data-act="jump" data-to="${id}">${n}</button>`).join('')}</div>
+    ${d.what ? `<section class="card lesson g-part" id="g-what"><h2>Nedir?</h2>${d.what}</section>` : ''}
+    <section class="card lesson g-part" id="g-rule"><h2>Kural</h2>${t.body}
+      ${d.form ? `<table class="g form-t"><tbody>${d.form.map(([k, f, e]) => `<tr><th>${k}</th><td>${f}${e ? `<div class="en f-ex">${esc(e)}</div>` : ''}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${d.more || ''}</section>
+    ${z ? `<button class="card z-link" data-act="zgo" data-z="${z.id}"><span class="mut">Bu zamanın bütün ayrıntıları</span><b>Zamanlar sekmesi: ${esc(z.name)}</b><span class="mut">Zaman çizgisi, tüm kişilerle çekim, kullanımlar, 6 soruluk test</span></button>` : ''}
+    ${d.uses ? `<section class="sheet uses g-part" id="g-use"><h2 class="sheet-title">Ne zaman kullanılır?</h2>
+      ${d.uses.map(([h, desc, ...exs], i) => `<div class="use"><h3><span class="tnum">${i + 1}</span>${esc(h)}</h3><p class="mut">${desc}</p>${exs.map(exRow).join('')}</div>`).join('')}</section>` : ''}
+    ${d.tr || d.mistakes ? `<section class="card lesson g-part" id="g-tr"><h2>Türkçeyle farkı ve sık hatalar</h2>${d.tr || ''}
+      ${d.mistakes ? `<ul class="mist">${d.mistakes.map(([w, r, n]) => `<li><div><s class="en">${esc(w)}</s></div><div class="right-f en">${esc(r)}</div><div class="mut">${esc(n)}</div></li>`).join('')}</ul>` : ''}</section>` : ''}
+    ${d.note ? `<div class="card lesson g-note"><h2>Dikkat</h2>${d.note}</div>` : ''}
+    <section class="sheet g-part" id="g-ex"><h2 class="sheet-title">Örnek cümleler</h2>${t.ex.map(exRow).join('')}</section>
+    <section class="card quiz g-part" id="g-test" data-kind="grammar" data-id="${t.id}"><h2>Test: ${t.q.length} soru</h2>${t.q.map((q, i) => question(q, t.id + '#' + i, i + 1)).join('')}<div class="score"></div></section>
     ${nav}
     <section class="card res"><h2>Daha fazla çalış</h2>${grammarLinks(t.level, t.id)}</section>`;
 }
@@ -6994,8 +7808,9 @@ function tenseSection(t) {
     <p class="tense-links">${rel.map(r => `<a href="#gramer/${r.id}">${esc(r.level === 'C1' ? 'İleri (C1)' : r.level)} konusu: ${esc(r.title)}</a>`).join('')}<a href="https://www.englishpage.com/verbpage/${t.ep}.html" target="_blank" rel="noopener">EnglishPage: ${esc(t.name)}</a><button class="link" data-act="jump" data-to="z-map">Zaman tablosuna dön</button></p>
   </section>`;
 }
+let zJump = '';
 function pageTenses(tabs) {
-  const cell = (r, c) => { const t = DATA.tenses.find(x => x.row === r && x.col === c); return t ? `<button class="zcell${t.start ? ' start' : ''}" data-act="jump" data-to="${t.id}"><b class="en">${esc(t.name)}</b><span>${esc(t.tr)}</span><span class="en z-ex">${esc(conjugate(WORK, 'I', t.key, 'pos'))}</span>${S.scores[t.id] != null ? `<span class="z-sc">${S.scores[t.id]}/${t.q.length}</span>` : ''}</button>` : ''; };
+  const cell = (r, c) => { const t = DATA.tenses.find(x => x.row === r && x.col === c); return t ? `<button class="zcell${t.start ? ' start' : ''}" data-act="jump" data-to="${t.id}"><b class="en">${esc(t.name)}</b><span>${esc(t.tr)}</span><span class="en z-ex">${esc(conjugate(WORK, 'I', t.key, 'pos'))}</span>${S.scores[t.id] != null ? `<span class="z-sc">${S.scores[t.id]}/${outOf(t.id)}</span>` : ''}</button>` : ''; };
   const going = tenseByKey('going');
   const vOpt = VERBS.map((x, i) => `<option value="${i}"${x.v === 'go' ? ' selected' : ''}>${esc(x.v)} (${esc(x.tr)})</option>`).join('');
   const irregular = VERBS.filter(x => !/ed$/.test(x.v2));
@@ -7033,6 +7848,7 @@ function pageTenses(tabs) {
       <section class="card res"><h2>Daha fazla çalış</h2><ul class="res-links"><li><a href="https://www.englishpage.com/verbpage/verbtenseintro.html" target="_blank" rel="noopener">EnglishPage: bütün zamanlar, anlatım ve alıştırmalar (Verb Tenses)</a></li><li><a href="https://learnenglish.britishcouncil.org/grammar/english-grammar-reference" target="_blank" rel="noopener">British Council: gramer başvuru kitabı</a></li></ul></section>
     </section>`;
   fillConj();
+  if (zJump) { const id = zJump; zJump = ''; setTimeout(() => document.getElementById(id)?.scrollIntoView(), 30); }
 }
 function fillConj() {
   const out = $('#conjOut'); if (!out) return;
@@ -7129,7 +7945,7 @@ function progressSection() {
     ${started.length ? `<h3>Mühendislik ve iş İngilizcesi</h3><ul class="pg">${started.map(c => bar(CATNAME[c], WORDS[c])).join('')}</ul>` : ''}
     <h3>Gramer ve okuma</h3>
     <ul class="facts">
-      <li><b>${gDone.length} / ${gTopics.length}</b> gramer konusunun testini çözdün${gDone.length ? `, ortalama <b>%${avgOf(gDone.map(t => S.scores[t.id] / t.q.length * 100))}</b>` : ''}.</li>
+      <li><b>${gDone.length} / ${gTopics.length}</b> gramer konusunun testini çözdün${gDone.length ? `, ortalama <b>%${avgOf(gDone.map(t => S.scores[t.id] / outOf(t.id) * 100))}</b>` : ''}.</li>
       <li><b>${DATA.tenses.filter(t => S.scores[t.id] != null).length} / ${DATA.tenses.length}</b> zamanın testini çözdün (Gramer, Zamanlar sekmesi).</li>
       <li>Hatalarım listesinde <b>${Object.keys(S.mistakes).length}</b> soru var.${Object.keys(S.mistakes).length ? ' <a href="#gramer/hatalar">Tekrar çöz</a>' : ''}</li>
       <li><b>${tKeys.length}</b> metnin sorularını çözdün${tKeys.length ? `, ortalama <b>%${avgOf(tKeys.map(k => S.scores[k] / 3 * 100))}</b>` : ''}.</li>
@@ -7276,6 +8092,7 @@ const ACTIONS = {
     go('#' + page + (keep ? '/' + sub : ''));
   },
   nav: b => go(b.dataset.to),
+  zgo: b => { zJump = b.dataset.z; go('#gramer/zamanlar'); },
   antShow: b => { search = b.dataset.en; const box = $('#search'); if (box) { box.value = search; fillList(); scrollTo(0, 0); } else go('#kelime'); },
   jump: b => { const el = document.getElementById(b.dataset.to); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); el.querySelector('h2, h3')?.focus?.(); } },
   kind: b => {
