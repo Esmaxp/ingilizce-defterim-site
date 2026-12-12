@@ -75,11 +75,13 @@ h2{font:600 1.22rem/1.3 var(--serif);margin:0 0 4px}
 p{margin:0 0 12px}
 
 /* ---------- Düğmeler ---------- */
-button{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:8px 15px;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:border-color .2s,background .2s,transform .12s,color .2s}
-button:hover{border-color:var(--pen)}
-button:active{transform:scale(.97)}
+button,.btn{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:8px 15px;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:border-color .2s,background .2s,transform .12s,color .2s}
+button:hover,.btn:hover{border-color:var(--pen)}
+.btn{text-decoration:none;font-weight:500}
+.sr:focus-visible+.btn{outline:3px solid var(--pen);outline-offset:2px}
+button:active,.btn:active{transform:scale(.97)}
 button:disabled{opacity:.5;cursor:default;border-color:var(--rule);transform:none}
-button.primary{background:var(--pen);border-color:var(--pen);color:var(--sheet);font-weight:600}
+button.primary,.btn.primary{background:var(--pen);border-color:var(--pen);color:var(--sheet);font-weight:600}
 button.small{padding:5px 12px;min-height:36px;font-size:.92rem}
 button.icon{padding:0;width:40px;min-height:40px;border-color:transparent;background:none;color:var(--pen);border-radius:50%;position:relative}
 button.icon:hover{background:var(--pen-soft)}
@@ -344,6 +346,15 @@ button.link.danger{color:var(--red)}
 .person-pick{flex-direction:column;gap:10px;min-width:132px;padding:20px 18px;border-radius:16px;font-weight:600;font-size:1.05rem}
 .person-pick .avatar{width:64px;height:64px;font-size:1.8rem}
 .person-pick:hover{border-color:var(--pen);background:var(--pen-soft)}
+
+.steps{margin:10px 0 14px;padding-left:22px;color:var(--soft);font-size:.95rem}
+.steps li{margin-bottom:4px}
+.steps b{color:var(--ink)}
+.restore{margin-top:16px;padding:14px 16px;border:1.5px dashed var(--pen);border-radius:12px;background:var(--pen-soft)}
+.restore h3{margin:0 0 6px;font:600 1.05rem var(--serif)}
+.restore p{margin:0 0 12px}
+.restore .warn{margin-bottom:12px}
+.app-hint p{margin:0 0 10px}
 
 /* ---------- Telefon ---------- */
 @media (max-width:1230px) and (min-width:961px){
@@ -4136,7 +4147,7 @@ const findWord = id => id.startsWith('my:') ? myItems().find(w => w.id === id) :
 function pageWords(sub) {
   const tab = ['liste', 'kartlar', 'test', 'listem', 'cumlelerim'].includes(sub) ? sub : 'liste';
   const names = { liste: 'Liste', kartlar: 'Kartlar', test: 'Test', listem: `Listem (${S.list.length})`, cumlelerim: 'Cümlelerim' };
-  view().innerHTML = `${nameAsk()}<h1>Kelimeler</h1>
+  view().innerHTML = `${nameAsk() || appHint()}<h1>Kelimeler</h1>
     <div class="tabs">${Object.keys(names).map(k => `<button class="${k === tab ? 'on' : ''}" data-act="nav" data-to="#kelime/${k}">${names[k]}</button>`).join('')}</div>
     <div id="body"></div>`;
   ({ liste: tabList, kartlar: tabCards, test: tabTest, listem: tabMine, cumlelerim: tabSentences })[tab]();
@@ -4704,8 +4715,62 @@ function pageProfile() {
     </section>`;
   profileExtras();
 }
-/* Sonraki bölümler (ilerleme, seviye testi, yedek, uygulama) buraya eklenir. */
-function profileExtras() {}
+/* Profil sayfasının bölümleri sırayla: her biri HTML döndürür. */
+const PROFILE_SECTIONS = [];
+function profileExtras() { $('#profBody').innerHTML = PROFILE_SECTIONS.map(f => f()).join(''); }
+
+/* ---------- Yedekleme ----------
+   İlerleme bir JSON dosyasına indirilir; başka cihazda ya da ana ekran uygulamasında geri yüklenir. */
+const BACKUP_APP = 'ingilizce-defterim';
+let pendingRestore = null;
+const fileSlug = s => s.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, c => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' }[c])).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'yedek';
+const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+const summary = d => `${Object.keys(d.cards).length} kelime kartı, ${Object.keys(d.days).length} çalışma günü, seviye ${d.level}`;
+function exportBackup() {
+  const p = me();
+  const body = JSON.stringify({ app: BACKUP_APP, version: 1, name: p.name, exported: new Date().toISOString(), data: S });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([body], { type: 'application/json' }));
+  a.download = `ingilizce-defterim-${fileSlug(p.name)}-${today()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  S.lastBackup = new Date().toISOString(); save();
+  toast('Yedek dosyası indirildi.');
+  if (route().page === 'profil') profileExtras();
+}
+async function readBackup(file) {
+  let x = null;
+  try { x = JSON.parse(await file.text()); } catch (e) {}
+  if (!isObj(x) || x.app !== BACKUP_APP || !isObj(x.data)) { pendingRestore = null; toast('Bu dosya İngilizce Defterim yedeği değil.'); return; }
+  pendingRestore = { name: typeof x.name === 'string' ? x.name.slice(0, 24) : '', exported: x.exported, data: fixState(x.data) };
+  profileExtras();
+  $('#restoreCard').scrollIntoView({ block: 'nearest' });
+}
+function backupSection() {
+  const p = me(), r = pendingRestore;
+  const other = r && r.name && p.name && r.name.toLocaleLowerCase('tr') !== p.name.toLocaleLowerCase('tr');
+  return `<section class="card backup" id="backup"><h2>Yedekle ve taşı</h2>
+    <p class="mut">İlerlemen yalnızca bu tarayıcıda durur. Telefondan bilgisayara geçerken ya da siteyi ana ekrana ekleyince ilerlemeni yedek dosyasıyla taşı.</p>
+    <ol class="steps"><li>Burada <b>Yedeği indir</b>'e dokun. iPhone'da “Dosyalar'a kaydet” de.</li><li>Öbür cihazda ya da uygulamada bu sayfayı aç, <b>Yedekten geri yükle</b> ile dosyayı seç.</li></ol>
+    <div class="row"><button class="primary" data-act="backup">Yedeği indir</button><input type="file" id="restoreIn" accept=".json,application/json" class="sr"><label class="btn" for="restoreIn">Yedekten geri yükle</label></div>
+    ${S.lastBackup ? `<p class="mut">Son yedek: ${esc(fmtDate(S.lastBackup))}</p>` : ''}
+    ${r ? `<div class="restore" id="restoreCard"><h3>Seçilen yedek</h3>
+      <p><b>${esc(r.name || 'Adsız')}</b>${r.exported ? `, ${esc(fmtDate(r.exported))}` : ''}<br><span class="mut">${esc(summary(r.data))}</span></p>
+      ${other ? `<p class="warn">Bu yedek ${esc(r.name)} adına. Sen şu an ${esc(p.name)} olarak açıksın. Başkasının yedeğiyse “Yeni kişi olarak ekle”yi seç.</p>` : ''}
+      <div class="row"><button class="${other ? '' : 'primary'}" data-act="restoreReplace">Şu anki ilerlemenin yerine koy</button><button class="${other ? 'primary' : ''}" data-act="restoreNew">Yeni kişi olarak ekle</button><button class="link" data-act="restoreCancel">Vazgeç</button></div></div>` : ''}
+  </section>`;
+}
+PROFILE_SECTIONS.push(backupSection);
+/* Ana ekrana eklenmiş uygulama Safari'den ayrı depolama kullanır: boşsa yedekten getirmeyi hatırlat. */
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const APP_HINT_KEY = 'ingilizce-uygulama-ipucu';
+function appHint() {
+  let seen = true;
+  try { seen = !!localStorage.getItem(APP_HINT_KEY); } catch (e) {}
+  if (!STANDALONE || seen || Object.keys(S.cards).length || Object.keys(S.days).length) return '';
+  return `<div class="card name-ask app-hint"><p><b>Uygulamaya hoş geldin.</b> Safari'deki ilerlemen buraya kendiliğinden gelmez. Safari'de Profil sayfasından yedeği indir, burada Profil sayfasından geri yükle.</p>
+    <div class="row"><a class="btn primary" href="#profil">Profile git</a><button class="link" data-act="appHintOk">Tamam</button></div></div>`;
+}
 
 /* ---------- Olaylar ---------- */
 const ACTIONS = {
@@ -4796,6 +4861,28 @@ const ACTIONS = {
   drillPick: b => { const q = drill.qs[drill.i]; drillAnswer(q.opts[+b.dataset.k]); },
   drillNext: () => { drill.i++; tabTest(); },
   usePerson: b => setPerson(b.dataset.id),
+  backup: () => exportBackup(),
+  restoreCancel: () => { pendingRestore = null; profileExtras(); },
+  restoreReplace: () => {
+    const r = pendingRestore;
+    if (!r || !confirm('Şu anki ilerlemen silinip yedektekiyle değiştirilecek. Devam edilsin mi?')) return;
+    S = r.data; save();
+    if (!me().name && r.name) { me().name = r.name; PEOPLE.asked = true; savePeople(); }
+    pendingRestore = null; drill = null; dict = null; current = null;
+    toast('Yedek geri yüklendi.'); render();
+  },
+  restoreNew: () => {
+    const r = pendingRestore;
+    if (!r) return;
+    let name = r.name || 'Yedek', n = 2;
+    const taken = v => PEOPLE.list.some(p => p.name.toLocaleLowerCase('tr') === v.toLocaleLowerCase('tr'));
+    while (taken(name)) name = (r.name || 'Yedek') + ' ' + n++;
+    const id = 'p' + Date.now().toString(36);
+    try { localStorage.setItem(dataKey(id), JSON.stringify(r.data)); } catch (e) { toast('Kaydedilemedi: tarayıcı depolamaya izin vermiyor.'); return; }
+    PEOPLE.list.push({ id, name }); savePeople(); pendingRestore = null;
+    if (confirm(`${name} eklendi. Şimdi ${name} olarak çalışmaya geçilsin mi?`)) setPerson(id); else render();
+  },
+  appHintOk: () => { try { localStorage.setItem(APP_HINT_KEY, '1'); } catch (e) {} render(); },
   skipName: () => { PEOPLE.asked = true; savePeople(); render(); },
   delPerson: b => {
     const x = PEOPLE.list.find(p => p.id === b.dataset.id);
@@ -4837,6 +4924,9 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') hidePop();
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('w')) { e.preventDefault(); showPop(e.target); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'restoreIn' && e.target.files[0]) { readBackup(e.target.files[0]); e.target.value = ''; }
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'search') { search = e.target.value; fillList(); }
