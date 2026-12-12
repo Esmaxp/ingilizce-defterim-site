@@ -2302,7 +2302,11 @@ DATA.cats = [
   { id: 'DS', name: 'Veri Bilimi', group: BIL },
   { id: 'GEN', name: 'Genel Mühendislik', group: MUH },
   { id: 'EE', name: 'Elektrik-Elektronik', group: MUH },
-  { id: 'MECH', name: 'Makine Mühendisliği', group: MUH }
+  { id: 'MECH', name: 'Makine Mühendisliği', group: MUH },
+  { id: 'MAIL', name: 'E-posta ve Yazışma', group: 'İş İngilizcesi' },
+  { id: 'MEET', name: 'Toplantı ve Sunum', group: 'İş İngilizcesi' },
+  { id: 'CODE', name: 'Kod İnceleme ve Belgeler', group: 'İş İngilizcesi' },
+  { id: 'JOB', name: 'İş Görüşmesi', group: 'İş İngilizcesi' }
 ];
 /* Metin kaynağı: Wikipedia veya Simple English Wikipedia (ikisi de CC BY-SA 4.0). */
 const WIKI = (title, simple) => ({
@@ -2903,6 +2907,99 @@ DATA.texts.CLOUD = [
 
 DATA.dict.CLOUD = `computing=bilişim, bilgi işlem|services=hizmetler|provided=sağlanır|company=şirket|place=yer|outside=dışında|used=kullanılır|electricity=elektrik|sent=gönderilmiş|users=kullanıcılar|simply=sadece, kolayca|worry=endişelenmek|brought=getirilmiş|month=ay|pay=ödemek|nothing=hiçbir şey|idea=fikir|behind=arkasında|similar=benzer|user=kullanıcı|storage=depolama|power=güç|development=geliştirme|environments=ortamlar|having=sahip olmak|scenes=sahneler|cloud=bulut|metaphor=benzetme, mecaz|internet=internet|described=tanımlanır, çizilir|computer=bilgisayar|network=ağ|diagrams=diyagramlar|real=gerçek|world=dünya|clouds=bulutlar|hide=gizlemek|parts=parçalar|sky=gökyüzü|sight=görüş|hides=gizler|complex=karmaşık|infrastructure=altyapı|type=tür|it-related=bilgi teknolojisiyle ilgili|actions=işlemler, eylemler|service=hizmet|allowing=izin vererek|access=erişmek|ieee=IEEE (mühendislik kuruluşu)|concept=kavram|information=bilgi|placed=yerleştirilmiş|servers=sunucular|devices=cihazlar|computers=bilgisayarlar|laptops=dizüstü bilgisayarlar|handhelds=el cihazları|sensors=sensörler|example=örnek|google=Google|several=birkaç|apps=uygulamalar|accessed=erişilen|web=web|browser=tarayıcı|unlike=-den farklı olarak|software=yazılım|tasks=görevler, işler|including=dahil|microsoft=Microsoft|data=veri|stored=saklanır|google's=Google'ın|machine=makine|majority=büyük bölüm, çoğunluk|currently=şu anda|consists=oluşur|reliable=güvenilir|delivered=sunulan|built=kurulu|virtualization=sanallaştırma|technologies=teknolojiler|accessible=erişilebilir|anywhere=her yerde|commercial=ticari|offerings=sunulan hizmetler|quality=kalite|requirements=gereksinimler|customers=müşteriler|typically=genellikle|offer=sunmak|agreements=anlaşmalar|open=açık|standards=standartlar|critical=kritik|growth=büyüme|often=çoğu zaman|confused=karıştırılır|ideas=fikirler|grid=ızgara (grid computing: ızgara bilişim)|utility=kamu hizmeti (utility computing: ihtiyaca göre bilişim)|devops=DevOps (geliştirme ve operasyon)|integration=bütünleştirme|automation=otomasyon|technology=teknoloji|operations=operasyonlar|encompasses=kapsar|necessary=gerekli|shortening=kısaltmak|time=zaman, süre|improving=iyileştirmek|debated=tartışmalı|generally=genellikle|characterized=tanımlanır|principles=ilkeler|shared=ortak|ownership=sahiplik|workflow=iş akışı|rapid=hızlı|feedback=geri bildirim|researchers=araştırmacılar|defined=tanımladı|practices=uygulamalar|intended=amaçlanan|reduce=azaltmak|committing=kaydetmek (commit)|change=değişiklik|system=sistem|normal=normal|production=canlı ortam|ensuring=sağlamak, güvence altına almak|high=yüksek|term=terim|multiple=birçok|contexts=bağlamlar|successful=başarılı|combination=birleşim|specific=belirli|culture=kültür|tools=araçlar|proposals=öneriler|combine=birleştirmek|methodologies=yöntemler|deployment=yayına alma|concepts=kavramlar|appeared=ortaya çıktı|conference=konferans|ghent=Gent (Belçika'da şehir)|belgium=Belçika|founded=kuruldu|belgian=Belçikalı|consultant=danışman|practitioner=uygulayıcı|patrick=Patrick (erkek adı)|debois=Debois (soyadı)|spread=yayıldı|countries=ülkeler|report=rapor|published=yayımlandı|alanna=Alanna (kadın adı)|brown=Brown (soyadı)|puppet=Puppet (şirket adı)|labs=Labs (laboratuvarlar)|research=araştırma|assessment=değerlendirme|developed=geliştirdi|metrics=ölçütler|measure=ölçmek|efficiency=verimlilik|reliability=güvenilirlik|frequency=sıklık|measures=ölçer|code=kod|deployments=yayına almalar|failure=hata, başarısızlık|rate=oran|percentage=yüzde|causing=yol açan|issues=sorunlar|fundamental=temel|well-known=iyi bilinen|lean=Yalın (Lean yöntemi)|approach=yaklaşım`;
 
+/* İş İngilizcesi: Kod inceleme, commit ve dokümantasyon. Metinler bu site için yazılmıştır. */
+DATA.words.CODE = `
+pull request|isim|çekme isteği (PR)|I opened a pull request for the fix.|Düzeltme için bir çekme isteği açtım.|Please review my pull request.|Lütfen çekme isteğimi incele.|The pull request has two approvals.|Çekme isteğinin iki onayı var.
+review|fiil|incelemek|Can you review my code today?|Kodumu bugün inceleyebilir misin?|Two people must review every change.|Her değişikliği iki kişi incelemeli.|I reviewed it this morning.|Bu sabah inceledim.
+code review|isim|kod incelemesi|Code review helps us find bugs early.|Kod incelemesi hataları erken bulmamıza yardım eder.|My code review comments are short.|Kod inceleme yorumlarım kısadır.|We do a code review for every change.|Her değişiklik için kod incelemesi yaparız.
+LGTM|kısaltma|bana uygun görünüyor (Looks good to me)|LGTM, thanks for the fix!|Bana uygun görünüyor, düzeltme için teşekkürler!|He wrote LGTM and approved the change.|"LGTM" yazıp değişikliği onayladı.|Don't write LGTM if you didn't read the code.|Kodu okumadıysan "LGTM" yazma.
+nit|isim|küçük düzeltme notu (önemsiz ayrıntı)|Nit: there is an extra space here.|Küçük not: burada fazladan bir boşluk var.|This is just a nit, not a real problem.|Bu sadece küçük bir ayrıntı, gerçek bir sorun değil.|Fix the nit before you merge.|Birleştirmeden önce küçük düzeltmeyi yap.
+suggestion|isim|öneri|A small suggestion: rename this variable.|Küçük bir öneri: bu değişkenin adını değiştir.|Thanks for the suggestion, I changed it.|Öneri için teşekkürler, değiştirdim.|This is only a suggestion; you can ignore it.|Bu sadece bir öneri; görmezden gelebilirsin.
+address|fiil|ele almak, (yorumu) karşılamak|Please address the review comments.|Lütfen inceleme yorumlarını ele al.|I addressed all your comments.|Tüm yorumlarını ele aldım.|This change addresses the memory problem.|Bu değişiklik bellek sorununu çözüyor.
+merge|fiil|birleştirmek|You can merge it after the tests pass.|Testler geçtikten sonra birleştirebilirsin.|Who merged this branch?|Bu dalı kim birleştirdi?|Don't merge on Friday evening.|Cuma akşamı birleştirme yapma.
+commit message|isim|commit mesajı|Write a short, clear commit message.|Kısa ve açık bir commit mesajı yaz.|The commit message explains why the change was made.|Commit mesajı değişikliğin neden yapıldığını açıklar.|"Fix stuff" is a bad commit message.|"Bir şeyleri düzelt" kötü bir commit mesajıdır.
+imperative|sıfat|emir kipinde|Write commit messages in the imperative mood: "Add login page".|Commit mesajlarını emir kipiyle yaz: "Giriş sayfası ekle".|"Fix bug" is imperative, but "Fixed bug" is not.|"Fix bug" emir kipidir ama "Fixed bug" değildir.|Many teams prefer the imperative style.|Birçok ekip emir kipini tercih eder.
+refactor|fiil|yeniden düzenlemek (davranışı değiştirmeden)|I want to refactor this function.|Bu fonksiyonu yeniden düzenlemek istiyorum.|We refactored the code to make it easier to read.|Kod daha kolay okunsun diye yeniden düzenledik.|Don't refactor and add features in the same commit.|Aynı commit'te hem yeniden düzenleme yapıp hem özellik ekleme.
+readability|isim|okunabilirlik|This change improves readability.|Bu değişiklik okunabilirliği artırıyor.|Readability is more important than clever code.|Okunabilirlik zekice yazılmış koddan daha önemlidir.|Short functions help readability.|Kısa fonksiyonlar okunabilirliğe yardım eder.
+edge case|isim|uç durum|Did you test the edge cases?|Uç durumları test ettin mi?|An empty list is an edge case.|Boş liste bir uç durumdur.|This edge case causes a crash.|Bu uç durum çökmeye yol açıyor.
+regression|isim|gerileme (önceden çalışan şeyin bozulması)|This change caused a regression on the login page.|Bu değişiklik giriş sayfasında bir gerilemeye yol açtı.|Add a test so the regression doesn't come back.|Gerileme geri gelmesin diye bir test ekle.|We found the regression before the release.|Gerilemeyi yayından önce bulduk.
+breaking change|isim|uyumluluğu bozan değişiklik|This is a breaking change, so update the version number.|Bu uyumluluğu bozan bir değişiklik, o yüzden sürüm numarasını güncelle.|List every breaking change in the release notes.|Uyumluluğu bozan her değişikliği sürüm notlarında listele.|Avoid a breaking change in a small update.|Küçük bir güncellemede uyumluluğu bozan değişiklikten kaçın.
+deprecated|sıfat|kullanımdan kalkacak|This function is deprecated; use the new one.|Bu fonksiyon kullanımdan kalkıyor; yenisini kullan.|The old API has been deprecated since version three.|Eski API üçüncü sürümden beri kullanımdan kalkıyor.|Remove the deprecated code next year.|Kullanımdan kalkan kodu gelecek yıl kaldır.
+README|isim|README (proje tanıtım dosyası)|The README explains how to install the project.|README, projenin nasıl kurulacağını açıklar.|Update the README after you change the commands.|Komutları değiştirdikten sonra README'yi güncelle.|A good README saves time.|İyi bir README zaman kazandırır.
+documentation|isim|belgeler, dokümantasyon|The documentation is out of date.|Belgeler güncel değil.|Read the documentation before you ask.|Sormadan önce belgeleri oku.|We need better documentation for new users.|Yeni kullanıcılar için daha iyi belgelere ihtiyacımız var.
+out of date|kalıp|güncelliğini yitirmiş, eski|This guide is out of date.|Bu kılavuz güncelliğini yitirmiş.|Some screenshots are out of date.|Bazı ekran görüntüleri eski.|Documentation that is out of date confuses users.|Güncel olmayan belgeler kullanıcıların kafasını karıştırır.
+step by step|kalıp|adım adım|The guide explains the setup step by step.|Kılavuz kurulumu adım adım anlatıyor.|Let's debug it step by step.|Hatayı adım adım ayıklayalım.|Follow the instructions step by step.|Talimatları adım adım izle.
+prerequisite|isim|ön koşul|Python 3 is a prerequisite for this project.|Python 3 bu projenin ön koşuludur.|List every prerequisite in the README.|Her ön koşulu README'de listele.|Check the prerequisites before you install.|Kurmadan önce ön koşulları kontrol et.
+dependency|isim|bağımlılık|Update the dependency to the latest version.|Bağımlılığı en son sürüme güncelle.|This project has too many dependencies.|Bu projenin çok fazla bağımlılığı var.|A broken dependency stopped the build.|Bozuk bir bağımlılık derlemeyi durdurdu.
+reproduce|fiil|(hatayı) yeniden oluşturmak|I can't reproduce the bug on my computer.|Hatayı kendi bilgisayarımda yeniden oluşturamıyorum.|Write the steps to reproduce the problem.|Sorunu yeniden oluşturmak için adımları yaz.|We reproduced it on Android.|Android'de yeniden oluşturduk.
+steps to reproduce|kalıp|yeniden oluşturma adımları|Please add steps to reproduce to the issue.|Lütfen kayda yeniden oluşturma adımlarını ekle.|The steps to reproduce are not clear.|Yeniden oluşturma adımları net değil.|Without steps to reproduce, we can't fix it.|Yeniden oluşturma adımları olmadan düzeltemeyiz.
+expected behavior|isim|beklenen davranış|Describe the expected behavior.|Beklenen davranışı açıkla.|The expected behavior is a success message.|Beklenen davranış bir başarı mesajı.|The app does not show the expected behavior.|Uygulama beklenen davranışı göstermiyor.
+workaround|isim|geçici çözüm|Is there a workaround for this bug?|Bu hata için geçici bir çözüm var mı?|As a workaround, restart the app.|Geçici çözüm olarak uygulamayı yeniden başlat.|The workaround is slow, but it works.|Geçici çözüm yavaş ama işe yarıyor.
+typo|isim|yazım hatası|Fix the typo in the error message.|Hata mesajındaki yazım hatasını düzelt.|There is a typo in the README.|README'de bir yazım hatası var.|A typo broke the configuration file.|Bir yazım hatası yapılandırma dosyasını bozdu.
+rename|fiil|yeniden adlandırmak|Rename this variable to something clearer.|Bu değişkene daha açık bir ad ver.|I renamed the file.|Dosyanın adını değiştirdim.|Don't rename functions that other teams use.|Başka ekiplerin kullandığı fonksiyonların adını değiştirme.
+unused|sıfat|kullanılmayan|Remove the unused imports.|Kullanılmayan içe aktarmaları kaldır.|This variable is unused.|Bu değişken kullanılmıyor.|Unused code makes the project harder to read.|Kullanılmayan kod projeyi okumayı zorlaştırır.
+test coverage|isim|test kapsamı|Our test coverage is eighty percent.|Test kapsamımız yüzde seksen.|This change lowers the test coverage.|Bu değişiklik test kapsamını düşürüyor.|Good test coverage gives us confidence.|İyi test kapsamı bize güven verir.
+pass|fiil|(test) geçmek|All tests pass now.|Artık tüm testler geçiyor.|Make sure the tests pass before you merge.|Birleştirmeden önce testlerin geçtiğinden emin ol.|The build didn't pass.|Derleme geçmedi.
+fail|fiil|başarısız olmak|Two tests fail on Windows.|İki test Windows'ta başarısız oluyor.|Why did the build fail?|Derleme neden başarısız oldu?|The test failed after my change.|Değişikliğimden sonra test başarısız oldu.
+changelog|isim|değişiklik günlüğü|Add your change to the changelog.|Değişikliğini değişiklik günlüğüne ekle.|The changelog lists every release.|Değişiklik günlüğü her sürümü listeler.|Read the changelog before you update.|Güncellemeden önce değişiklik günlüğünü oku.
+release notes|isim|sürüm notları|The release notes describe the new features.|Sürüm notları yeni özellikleri anlatıyor.|Did you write the release notes?|Sürüm notlarını yazdın mı?|Users read the release notes before they update.|Kullanıcılar güncellemeden önce sürüm notlarını okur.
+out of scope|kalıp|kapsam dışı|That feature is out of scope for this pull request.|O özellik bu çekme isteğinin kapsamı dışında.|Let's keep design changes out of scope.|Tasarım değişikliklerini kapsam dışında tutalım.|Performance is out of scope for now.|Performans şimdilik kapsam dışı.
+follow-up PR|isim|takip çekme isteği|I'll fix that in a follow-up PR.|Onu bir takip çekme isteğinde düzelteceğim.|Can we do the cleanup in a follow-up PR?|Temizliği bir takip çekme isteğinde yapabilir miyiz?|The follow-up PR is already open.|Takip çekme isteği zaten açık.
+blocker|isim|engel, engelleyici sorun|This bug is a blocker for the release.|Bu hata yayın için engelleyici bir sorun.|Are there any blockers?|Engel olan bir şey var mı?|We removed the last blocker today.|Son engeli bugün kaldırdık.
+trade-off|isim|ödünleşim, artı-eksi dengesi|The trade-off is speed against memory.|Ödünleşim hıza karşı bellek.|Every design has trade-offs.|Her tasarımın artıları ve eksileri vardır.|Explain the trade-off in the description.|Açıklamada ödünleşimi anlat.
+rationale|isim|gerekçe|Please explain the rationale for this change.|Lütfen bu değişikliğin gerekçesini açıkla.|The rationale is in the design document.|Gerekçe tasarım belgesinde.|I don't understand the rationale.|Gerekçeyi anlamıyorum.
+issue|isim|kayıt, sorun (hata takipte)|I opened an issue for the bug.|Hata için bir kayıt açtım.|This issue is already closed.|Bu kayıt zaten kapalı.|Search the issues before you report a bug.|Hata bildirmeden önce kayıtları ara.
+`;
+
+DATA.texts.CODE = [
+{ t: "Code Review 1: Comments on a Pull Request", tt: "Kod İnceleme 1: Bir Çekme İsteğine Yorumlar",
+  kw: ['rationale','reviewed','unused','edge','rename','scope','addressed','merged'],
+  s: [
+  ["Deniz opened a pull request that adds a search box to the help page.", "Deniz, yardım sayfasına bir arama kutusu ekleyen bir çekme isteği açtı.", {pull: "(pull request: çekme isteği)"}],
+  ["In the description, she explained the rationale: users could not find answers quickly.", "Açıklamada gerekçeyi anlattı: kullanıcılar cevapları hızlıca bulamıyordu."],
+  ["She also added a screenshot and the steps to test the change.", "Ayrıca bir ekran görüntüsü ve değişikliği test etme adımlarını ekledi."],
+  ["Mert reviewed the code the next morning and left five comments.", "Mert ertesi sabah kodu inceledi ve beş yorum bıraktı.", {left: "bıraktı"}],
+  ["His first comment was: \"Nice work, the code is easy to read.\"", "İlk yorumu şuydu: \"Güzel iş, kod kolay okunuyor.\""],
+  ["Then he wrote: \"Nit: this variable is unused, so please remove it.\"", "Sonra şunu yazdı: \"Küçük not: bu değişken kullanılmıyor, lütfen kaldır.\""],
+  ["\"What happens if the search box is empty? I think this edge case needs a test.\"", "\"Arama kutusu boşsa ne olur? Bence bu uç durumun bir testi olmalı.\"", {edge: "(edge case: uç durum)"}],
+  ["\"Suggestion: rename this function to filterArticles, because the current name is confusing.\"", "\"Öneri: bu fonksiyonun adını filterArticles yap, çünkü şimdiki ad kafa karıştırıyor.\""],
+  ["\"The design changes are out of scope for this pull request; can we do them in a follow-up PR?\"", "\"Tasarım değişiklikleri bu çekme isteğinin kapsamı dışında; onları bir takip çekme isteğinde yapabilir miyiz?\"", {scope: "(out of scope: kapsam dışı)", out: "(out of scope: kapsam dışı)", of: "(out of scope: kapsam dışı)"}],
+  ["\"Finally, please update the README, because the build command has changed.\"", "\"Son olarak lütfen README'yi güncelle, çünkü derleme komutu değişti.\""],
+  ["Deniz addressed all the comments in two new commits.", "Deniz tüm yorumları iki yeni commit'le ele aldı."],
+  ["She wrote clear commit messages such as \"Add test for empty search\".", "\"Boş arama için test ekle\" gibi açık commit mesajları yazdı.", {as: "(such as: gibi)"}],
+  ["After all the tests passed, Mert approved the pull request with a short comment: \"LGTM\".", "Tüm testler geçtikten sonra Mert çekme isteğini kısa bir yorumla onayladı: \"LGTM\"."],
+  ["Deniz merged the change and closed the related issue.", "Deniz değişikliği birleştirdi ve ilgili kaydı kapattı.", {issue: "kayıt (hata takipte)"}],
+  ["The whole review took less than a day, and the team found two problems before users did.", "Tüm inceleme bir günden kısa sürdü ve ekip iki sorunu kullanıcılardan önce buldu.", {did: "(yerine geçer: buldu)", took: "sürdü"}]],
+  q: [
+  ["Why did Deniz add a search box?", ["Users could not find answers quickly.", "The manager wanted new colours.", "The tests were failing."], 0],
+  ["What did Mert say about the design changes?", ["They should go in a follow-up PR.", "They are perfect.", "They break the build."], 0],
+  ["What did Mert write when approving the pull request?", ["LGTM", "Nit", "Fix stuff"], 0]] },
+{ t: "Code Review 2: Writing a Good Bug Report", tt: "Kod İnceleme 2: İyi Bir Hata Kaydı Yazmak",
+  kw: ['reproduce','expected','behavior','workaround','duplicates','blocker','regression','notes'],
+  s: [
+  ["A good bug report helps developers fix problems faster.", "İyi bir hata kaydı geliştiricilerin sorunları daha hızlı çözmesine yardım eder."],
+  ["First, write a short title that describes the problem, for example \"App closes when a user uploads a large photo\".", "Önce sorunu anlatan kısa bir başlık yaz, örneğin \"Kullanıcı büyük bir fotoğraf yüklediğinde uygulama kapanıyor\".", {for: "(for example: örneğin)"}],
+  ["Then add the steps to reproduce the bug, with one step on each line.", "Sonra hatayı yeniden oluşturma adımlarını, her satıra bir adım olacak şekilde ekle."],
+  ["Next, describe the expected behavior and the actual behavior.", "Ardından beklenen davranışı ve gerçek davranışı anlat."],
+  ["For example, the expected behavior is a message that says the photo is too large.", "Örneğin beklenen davranış, fotoğrafın çok büyük olduğunu söyleyen bir mesajdır.", {for: "(for example: örneğin)"}],
+  ["The actual behavior is that the app closes without any message.", "Gerçek davranış ise uygulamanın hiçbir mesaj vermeden kapanmasıdır."],
+  ["Always write the version number and the device you used.", "Her zaman sürüm numarasını ve kullandığın cihazı yaz."],
+  ["If you found a workaround, add it too, because other users may need it.", "Geçici bir çözüm bulduysan onu da ekle, çünkü başka kullanıcıların ihtiyacı olabilir."],
+  ["Error messages and logs are very useful, but remove passwords and personal data first.", "Hata mesajları ve kayıtlar çok faydalıdır ama önce şifreleri ve kişisel verileri çıkar.", {logs: "kayıtlar (log)"}],
+  ["Before you send the report, search the existing issues to avoid duplicates.", "Kaydı göndermeden önce, tekrarlardan kaçınmak için mevcut kayıtları ara.", {issues: "kayıtlar (hata takipte)"}],
+  ["If the bug is a blocker for your work, say so politely and explain why.", "Hata işini engelliyorsa bunu kibarca söyle ve nedenini açıkla.", {so: "bunu (say so: bunu söylemek)"}],
+  ["A developer may ask you questions, so check your notifications for a few days.", "Bir geliştirici sana soru sorabilir, bu yüzden birkaç gün bildirimlerini kontrol et."],
+  ["When the fix is ready, read the release notes and test the new version.", "Düzeltme hazır olduğunda sürüm notlarını oku ve yeni sürümü test et."],
+  ["If the problem comes back later, it is a regression, and you should open a new report.", "Sorun daha sonra geri gelirse bu bir gerilemedir ve yeni bir kayıt açmalısın.", {back: "(come back: geri gelmek)"}],
+  ["Clear, polite reports save time for everyone and make the software better.", "Açık ve kibar kayıtlar herkesin zamanını kurtarır ve yazılımı daha iyi yapar."]],
+  q: [
+  ["What should the title of a bug report do?", ["Describe the problem briefly", "Thank the developers", "List all versions"], 0],
+  ["What should you remove from logs?", ["Passwords and personal data", "Error messages", "Version numbers"], 0],
+  ["What is a regression?", ["A problem that comes back later", "A new feature", "A short title"], 0]] }
+];
+
+DATA.dict.CODE = `rationale=gerekçe|reviewed=inceledi|unused=kullanılmayan|edge=kenar, uç (edge case: uç durum)|rename=yeniden adlandırmak|scope=kapsam|addressed=ele aldı|merged=birleştirdi|nit=küçük düzeltme notu|lgtm=bana uygun görünüyor (Looks good to me)|readme=README (proje tanıtım dosyası)|pr=PR, çekme isteği (pull request)|filterarticles=filterArticles (fonksiyon adı: makaleleri süz)|deniz=Deniz (kişi adı)|mert=Mert (erkek adı)|screenshot=ekran görüntüsü|confusing=kafa karıştırıcı|commits=commit'ler (kayıtlı değişiklikler)|commit=commit (kayıtlı değişiklik)|approved=onayladı|related=ilgili|whole=bütün, tüm|reproduce=yeniden oluşturmak|expected=beklenen|behavior=davranış|actual=gerçek, asıl|workaround=geçici çözüm|duplicates=tekrarlar, kopyalar|blocker=engelleyici sorun|regression=gerileme|notes=notlar|uploads=yükler|photo=fotoğraf|developers=geliştiriciler|developer=geliştirici|notifications=bildirimler|passwords=şifreler|personal=kişisel|existing=mevcut|politely=kibarca|polite=kibar|reports=kayıtlar, raporlar|report=rapor, kayıt|device=cihaz|version=sürüm|logs=kayıtlar (log)|release=sürüm, yayın|title=başlık|describes=anlatır|describe=anlatmak|useful=faydalı|later=daha sonra|software=yazılım|app=uygulama|closes=kapanır|search=arama, aramak|box=kutu|help=yardım|description=açıklama|comments=yorumlar|comment=yorum|variable=değişken|function=fonksiyon|current=şimdiki|design=tasarım|build=derleme|command=komut|messages=mesajlar|tests=testler|passed=geçti|closed=kapattı|suggestion=öneri|follow-up=takip (follow-up PR: takip çekme isteği)`;
+
 /* Veritabanları */
 DATA.words.DB = `
 database|isim|veritabanı|The database stores all customer orders.|Veritabanı bütün müşteri siparişlerini saklar.|We back up the database every night.|Veritabanını her gece yedekliyoruz.|The database is too slow for this many users.|Veritabanı bu kadar kullanıcı için fazla yavaş.
@@ -3315,6 +3412,193 @@ DATA.texts.GIT.push(
 
 DATA.dict.GIT += `|accessed=erişilmek|managed=yönetilmek|command-line=komut satırı|commands=komutlar|site=site|anyone=herkes|user=kullanıcı|account=hesap|discussions=tartışmalar|submit=göndermek|others'=başkalarının|began=başladı|offering=sunmak|limited=sınırlı|january=ocak|free=ücretsiz|everyone=herkes|including=dahil|unlimited=sınırsız|collaborators=ortak çalışanlar|fundamental=temel|software=yazılım|underpins=dayanak olur|creator=yaratıcı|purpose=amaç|responsibility=sorumluluk|kept=saklanır|introduced=tanıttı|static=statik|hosting=barındırma|service=hizmet|blogs=bloglar|documentation=belgeler|books=kitaplar|building=kurmak|deployment=dağıtım, yayına alma|pipelines=hatlar|testing=test etmek|releasing=yayımlamak|deploying=yayına almak|operates=işletir|pastebin-style=metin yapıştırma tarzı|gist=Gist (kod parçacığı sitesi)|snippets=parçacıklar|private=gizli, özel|pull=çekmek (pull request: çekme isteği)`;
 
+/* İş İngilizcesi: İş görüşmesi. Metinler bu site için yazılmıştır. */
+DATA.words.JOB = `
+interview|isim|iş görüşmesi, mülakat|I have a job interview on Monday.|Pazartesi bir iş görüşmem var.|The interview lasted one hour.|Görüşme bir saat sürdü.|How did your interview go?|Görüşmen nasıl geçti?
+interviewer|isim|görüşmeci|The interviewer asked about my projects.|Görüşmeci projelerimi sordu.|There were three interviewers.|Üç görüşmeci vardı.|Thank the interviewer at the end.|Sonunda görüşmeciye teşekkür et.
+tell me about yourself|kalıp|bana kendinden bahset|Most interviews start with "Tell me about yourself."|Çoğu görüşme "Bana kendinden bahset" ile başlar.|Practise your answer to "Tell me about yourself" at home.|"Kendinden bahset" sorusuna cevabını evde çalış.|When they said "Tell me about yourself", I talked about my studies.|"Kendinden bahset" dediklerinde eğitimimden söz ettim.
+background|isim|geçmiş (eğitim, iş)|I have a background in electrical engineering.|Elektrik mühendisliği geçmişim var.|Tell us about your background.|Bize geçmişinden bahset.|Her background is in data science.|Onun geçmişi veri bilimi alanında.
+graduate|fiil|mezun olmak|When will you graduate?|Ne zaman mezun olacaksın?|I graduated from Ankara University last year.|Geçen yıl Ankara Üniversitesi'nden mezun oldum.|Many students graduate in June.|Birçok öğrenci haziranda mezun olur.
+degree|isim|diploma, derece|I have a degree in computer science.|Bilgisayar bilimi diplomam var.|A master's degree takes two years.|Yüksek lisans iki yıl sürer.|The job needs an engineering degree.|İş bir mühendislik diploması gerektiriyor.
+internship|isim|staj|I did a six-month internship at a software company.|Bir yazılım şirketinde altı aylık staj yaptım.|The internship taught me a lot.|Staj bana çok şey öğretti.|Are you looking for an internship?|Staj mı arıyorsun?
+experience|isim|deneyim|I have two years of experience with Python.|Python'la iki yıllık deneyimim var.|Experience is more important than grades.|Deneyim notlardan daha önemlidir.|Do you have experience in testing?|Test alanında deneyimin var mı?
+responsible for|kalıp|-den sorumlu|I was responsible for the database.|Veritabanından sorumluydum.|Who is responsible for testing?|Testten kim sorumlu?|In my last job, I was responsible for three servers.|Son işimde üç sunucudan sorumluydum.
+in charge of|kalıp|-in başında, -den sorumlu|She is in charge of the mobile team.|Mobil ekibin başında o var.|I was in charge of the project budget.|Proje bütçesinden ben sorumluydum.|Who is in charge of hiring?|İşe alımdan kim sorumlu?
+strength|isim|güçlü yön|My main strength is problem solving.|En güçlü yönüm problem çözmek.|What are your strengths?|Güçlü yönlerin neler?|Patience is her greatest strength.|Sabır onun en güçlü yönü.
+weakness|isim|zayıf yön|My weakness is public speaking, but I'm improving.|Zayıf yönüm topluluk önünde konuşmak ama gelişiyorum.|Everyone has a weakness.|Herkesin bir zayıf yönü vardır.|Talk about a real weakness and how you work on it.|Gerçek bir zayıf yönünden ve onun üzerinde nasıl çalıştığından bahset.
+team player|kalıp|ekip oyuncusu|I'm a team player, and I like helping others.|Ekip oyuncusuyumdur ve başkalarına yardım etmeyi severim.|We need a team player for this role.|Bu rol için bir ekip oyuncusuna ihtiyacımız var.|Being a team player is important in big projects.|Büyük projelerde ekip oyuncusu olmak önemlidir.
+challenge|isim|zorluk|What was the biggest challenge in your project?|Projendeki en büyük zorluk neydi?|I like a good challenge.|İyi bir zorluğu severim.|The main challenge was the short deadline.|Asıl zorluk kısa teslim süresiydi.
+overcome|fiil|üstesinden gelmek|How did you overcome the problem?|Sorunun üstesinden nasıl geldin?|It takes time to overcome stress.|Stresin üstesinden gelmek zaman alır.|We overcame many difficulties.|Birçok zorluğun üstesinden geldik.
+achievement|isim|başarı|My biggest achievement was reducing costs by a third.|En büyük başarım maliyetleri üçte bir azaltmaktı.|Write your achievements on your CV.|Başarılarını özgeçmişine yaz.|Finishing the marathon was a real achievement.|Maratonu bitirmek gerçek bir başarıydı.
+CV|isim|özgeçmiş|I sent my CV to ten companies.|Özgeçmişimi on şirkete gönderdim.|Keep your CV to one or two pages.|Özgeçmişini bir iki sayfada tut.|Update your CV before you apply.|Başvurmadan önce özgeçmişini güncelle.
+apply for|kalıp|-e başvurmak|I want to apply for the junior developer job.|Yeni başlayan geliştirici işine başvurmak istiyorum.|You can apply for the job online.|İşe çevrim içi başvurabilirsin.|Many people applied for the position.|Pozisyona birçok kişi başvurdu.
+position|isim|pozisyon, kadro|The position is based in Izmir.|Pozisyon İzmir'de.|I'm interested in this position.|Bu pozisyonla ilgileniyorum.|The position was filled last week.|Pozisyon geçen hafta dolduruldu.
+role|isim|rol, görev|What does this role involve?|Bu rol neleri kapsıyor?|My role was to test the new features.|Görevim yeni özellikleri test etmekti.|She is new in her role.|Görevinde yeni.
+salary|isim|maaş|What salary do you expect?|Ne kadar maaş bekliyorsun?|The salary is paid monthly.|Maaş aylık ödenir.|We can discuss the salary later.|Maaşı sonra konuşabiliriz.
+benefits|isim|yan haklar|The benefits include health insurance.|Yan haklara sağlık sigortası dahil.|Ask about the benefits at the end.|Yan hakları sonda sor.|The company offers good benefits.|Şirket iyi yan haklar sunuyor.
+remote|sıfat|uzaktan|Is this a remote job?|Bu uzaktan bir iş mi?|Remote work needs good communication.|Uzaktan çalışma iyi iletişim gerektirir.|We have two remote days every week.|Haftada iki gün uzaktan çalışıyoruz.
+full-time|sıfat|tam zamanlı|This is a full-time position.|Bu tam zamanlı bir pozisyon.|I'm looking for a full-time job.|Tam zamanlı bir iş arıyorum.|She works full-time as an engineer.|Mühendis olarak tam zamanlı çalışıyor.
+motivated|sıfat|istekli, motive|I'm very motivated to learn.|Öğrenmeye çok istekliyim.|We want motivated people.|İstekli insanlar istiyoruz.|What keeps you motivated?|Seni ne motive ediyor?
+passionate about|kalıp|-e tutkulu|I'm passionate about clean energy.|Temiz enerjiye tutkuyla bağlıyım.|She is passionate about teaching.|Öğretmeye tutkulu.|Why are you passionate about robotics?|Robotiğe neden bu kadar tutkulusun?
+work under pressure|kalıp|baskı altında çalışmak|Can you work under pressure?|Baskı altında çalışabilir misin?|I learned to work under pressure during exams.|Sınavlarda baskı altında çalışmayı öğrendim.|Engineers often work under pressure before a launch.|Mühendisler lansmandan önce sık sık baskı altında çalışır.
+meet the deadline|kalıp|teslim tarihine yetişmek|We worked late to meet the deadline.|Teslim tarihine yetişmek için geç saate kadar çalıştık.|Did the team meet the deadline?|Ekip teslim tarihine yetişti mi?|Good planning helps you meet the deadline.|İyi planlama teslim tarihine yetişmene yardım eder.
+prioritize|fiil|önceliklendirmek|I prioritize tasks by their deadline.|İşleri teslim tarihlerine göre önceliklendiririm.|You need to prioritize the important bugs.|Önemli hataları önceliklendirmen gerek.|How do you prioritize your work?|İşini nasıl önceliklendirirsin?
+reliable|sıfat|güvenilir|My last manager said I was reliable.|Son müdürüm güvenilir olduğumu söyledi.|We need a reliable system.|Güvenilir bir sisteme ihtiyacımız var.|Is this information reliable?|Bu bilgi güvenilir mi?
+fast learner|kalıp|hızlı öğrenen|I'm a fast learner.|Hızlı öğrenen biriyim.|As a fast learner, I learned the new tool in a week.|Hızlı öğrenen biri olarak yeni aracı bir haftada öğrendim.|They hired her because she is a fast learner.|Hızlı öğrendiği için onu işe aldılar.
+reference|isim|referans|Can you give us two references?|Bize iki referans verebilir misin?|My professor is one of my references.|Hocam referanslarımdan biri.|A good reference can help you get the job.|İyi bir referans işi almana yardım edebilir.
+hire|fiil|işe almak|The company will hire five engineers.|Şirket beş mühendis işe alacak.|We want to hire someone quickly.|Hızlıca birini işe almak istiyoruz.|They hired me after the second interview.|İkinci görüşmeden sonra beni işe aldılar.
+offer|isim|teklif|I got a job offer yesterday!|Dün bir iş teklifi aldım!|Think about the offer before you answer.|Cevap vermeden önce teklifi düşün.|She accepted the offer.|Teklifi kabul etti.
+notice period|isim|ihbar süresi|My notice period is one month.|İhbar sürem bir ay.|When does your notice period end?|İhbar süren ne zaman bitiyor?|I can start after my notice period.|İhbar sürem bittikten sonra başlayabilirim.
+career|isim|kariyer|Where do you see your career in five years?|Beş yıl sonra kariyerini nerede görüyorsun?|She started her career as a tester.|Kariyerine test uzmanı olarak başladı.|This job is good for my career.|Bu iş kariyerim için iyi.
+goal|isim|hedef|My goal is to become a team leader.|Hedefim ekip lideri olmak.|Set clear goals for the year.|Yıl için açık hedefler koy.|We reached our goal early.|Hedefimize erken ulaştık.
+do you have any questions for us|kalıp|bize sormak istediğin bir şey var mı|At the end, they asked, "Do you have any questions for us?"|Sonunda "Bize sormak istediğin bir şey var mı?" diye sordular.|Always prepare an answer to "Do you have any questions for us?"|"Bize soracağın bir şey var mı?" sorusuna her zaman bir cevap hazırla.|When they say "Do you have any questions for us", ask about the team.|"Bize sormak istediğin bir şey var mı" dediklerinde ekibi sor.
+thank you for your time|kalıp|zaman ayırdığınız için teşekkürler|Thank you for your time today.|Bugün zaman ayırdığınız için teşekkürler.|I ended the email with "Thank you for your time."|E-postayı "Zaman ayırdığınız için teşekkürler" ile bitirdim.|Thank you for your time and your questions.|Zamanınız ve sorularınız için teşekkürler.
+qualified|sıfat|nitelikli, yeterli|She is well qualified for the job.|İş için oldukça nitelikli.|We need a qualified electrician.|Nitelikli bir elektrikçiye ihtiyacımız var.|I'm not sure I'm qualified enough.|Yeterince nitelikli olduğumdan emin değilim.
+`;
+
+DATA.texts.JOB = [
+{ t: "Job Interview 1: The First Questions", tt: "İş Görüşmesi 1: İlk Sorular",
+  kw: ['graduated','degree','internship','responsible','challenge','strength','weakness','passionate'],
+  s: [
+  ["Interviewer: Good morning, and thanks for coming in today.", "Görüşmeci: Günaydın, bugün geldiğiniz için teşekkürler.", {in: "(come in: gelmek)"}],
+  ["Interviewer: Let's start with an easy one: tell me about yourself.", "Görüşmeci: Kolay bir soruyla başlayalım: bana kendinizden bahsedin.", {one: "(burada: soru)"}],
+  ["Emre: Sure. I graduated from Ankara University with a degree in computer engineering last year.", "Emre: Tabii. Geçen yıl Ankara Üniversitesi bilgisayar mühendisliği bölümünden mezun oldum."],
+  ["Emre: During my studies, I did a six-month internship at a small software company.", "Emre: Okurken küçük bir yazılım şirketinde altı aylık staj yaptım.", {did: "yaptı"}],
+  ["Emre: There, I was responsible for testing the mobile app before each release.", "Emre: Orada her sürümden önce mobil uygulamayı test etmekten sorumluydum.", {responsible: "(responsible for: -den sorumlu)"}],
+  ["Interviewer: What was the biggest challenge in that internship?", "Görüşmeci: O stajdaki en büyük zorluk neydi?"],
+  ["Emre: The biggest challenge was a bug that only happened on old phones.", "Emre: En büyük zorluk yalnızca eski telefonlarda ortaya çıkan bir hataydı."],
+  ["Emre: I wrote clear steps to reproduce it, and together with the developers we found the cause in two days.", "Emre: Hatayı yeniden oluşturma adımlarını net biçimde yazdım ve geliştiricilerle birlikte nedenini iki günde bulduk."],
+  ["Interviewer: Good. What would you say is your main strength?", "Görüşmeci: Güzel. Sizce en güçlü yönünüz nedir?"],
+  ["Emre: I'm a fast learner, and I'm very patient when I look for problems.", "Emre: Hızlı öğrenirim ve sorun ararken çok sabırlıyımdır.", {learner: "(fast learner: hızlı öğrenen)", look: "(look for: aramak)", for: "(look for: aramak)"}],
+  ["Interviewer: And what about a weakness?", "Görüşmeci: Peki ya bir zayıf yön?", {what: "(what about: peki ya)", about: "(what about: peki ya)"}],
+  ["Emre: Sometimes I spend too long on small details, so now I prioritize my tasks every morning.", "Emre: Bazen küçük ayrıntılara çok fazla zaman harcıyorum, bu yüzden artık her sabah işlerimi önceliklendiriyorum.", {on: "-e (zaman harcamak)"}],
+  ["Interviewer: That's an honest answer.", "Görüşmeci: Bu dürüst bir cevap."],
+  ["Interviewer: Why do you want to work in this position?", "Görüşmeci: Neden bu pozisyonda çalışmak istiyorsunuz?", {do: "(soru yardımcı fiili)"}],
+  ["Emre: I'm passionate about software quality, and your team builds products that many people use every day.", "Emre: Yazılım kalitesine tutkuyla bağlıyım ve ekibiniz birçok insanın her gün kullandığı ürünler geliştiriyor.", {passionate: "(passionate about: -e tutkulu)"}]],
+  q: [
+  ["Where did Emre do the internship?", ["At a small software company", "At a bank", "At a university lab"], 0],
+  ["What was the biggest challenge in the internship?", ["A bug that only happened on old phones", "A difficult manager", "A long journey to work"], 0],
+  ["What does Emre do now because of the weakness?", ["Prioritizes tasks every morning", "Works only at night", "Avoids all details"], 0]] },
+{ t: "Job Interview 2: Questions and an Offer", tt: "İş Görüşmesi 2: Sorular ve Bir Teklif",
+  kw: ['pressure','deadline','achievement','remote','references','salary','benefits','offer'],
+  s: [
+  ["Interviewer: Can you tell me about a time when you worked under pressure?", "Görüşmeci: Baskı altında çalıştığınız bir zamandan bahseder misiniz?", {under: "altında (under pressure: baskı altında)"}],
+  ["Emre: In my final year, our team had only two weeks to meet the deadline for a big project.", "Emre: Son yılımda ekibimizin büyük bir projenin teslim tarihine yetişmek için yalnızca iki haftası vardı.", {meet: "(meet the deadline: teslim tarihine yetişmek)"}],
+  ["Emre: I made a list of the tasks, and we worked on the most important ones first.", "Emre: İşlerin bir listesini yaptım ve önce en önemlileri üzerinde çalıştık.", {on: "(work on: üzerinde çalışmak)"}],
+  ["Emre: We finished on time, and our project won second place in the university competition.", "Emre: Zamanında bitirdik ve projemiz üniversite yarışmasında ikinci oldu.", {on: "(on time: zamanında)"}],
+  ["Interviewer: That's a nice achievement.", "Görüşmeci: Bu güzel bir başarı."],
+  ["Interviewer: This is a full-time role, with two remote days every week.", "Görüşmeci: Bu, her hafta iki günü uzaktan olan tam zamanlı bir görev."],
+  ["Interviewer: Do you have any questions for us?", "Görüşmeci: Bize sormak istediğiniz bir şey var mı?", {do: "(soru yardımcı fiili)", have: "(have any questions: sorunuz var mı)"}],
+  ["Emre: Yes, how big is the team, and who would I work with every day?", "Emre: Evet, ekip ne kadar büyük ve her gün kimlerle çalışırım?"],
+  ["Interviewer: There are six engineers, and you would work closely with our test lead.", "Görüşmeci: Altı mühendis var ve test liderimizle yakın çalışırsınız.", {lead: "lider (test lead: test lideri)"}],
+  ["Emre: Great, and what are the next steps in the process?", "Emre: Harika, süreçteki sonraki adımlar neler?"],
+  ["Interviewer: We will check your references and get back to you by Friday.", "Görüşmeci: Referanslarınızı kontrol edip cuma gününe kadar size döneceğiz.", {get: "(get back to: -e dönmek)", back: "(get back to: -e dönmek)", by: "-e kadar (tarih)"}],
+  ["Emre: Thank you for your time; I really enjoyed our conversation.", "Emre: Zaman ayırdığınız için teşekkürler; sohbetimizden gerçekten keyif aldım."],
+  ["Three days later, Emre received an email with a job offer.", "Üç gün sonra Emre bir iş teklifi içeren bir e-posta aldı."],
+  ["The email explained the salary, the benefits and the start date.", "E-posta maaşı, yan hakları ve başlangıç tarihini açıklıyordu."],
+  ["Emre read the offer carefully and accepted it the next morning.", "Emre teklifi dikkatlice okudu ve ertesi sabah kabul etti.", {read: "okudu"}]],
+  q: [
+  ["How long did the team have for the big project?", ["Two weeks", "Two months", "Two days"], 0],
+  ["How many remote days does the job have?", ["Two days every week", "Five days every week", "None"], 0],
+  ["When did Emre accept the offer?", ["The next morning", "After a month", "During the interview"], 0]] }
+];
+
+DATA.dict.JOB = `graduated=mezun oldu|degree=diploma, derece|internship=staj|responsible=sorumlu|challenge=zorluk|strength=güçlü yön|weakness=zayıf yön|passionate=tutkulu|pressure=baskı|deadline=teslim tarihi|achievement=başarı|remote=uzaktan|references=referanslar|salary=maaş|benefits=yan haklar|offer=teklif|interviewer=görüşmeci|emre=Emre (erkek adı)|ankara=Ankara|university=üniversite|engineering=mühendislik|six-month=altı aylık|studies=öğrenim, dersler|release=sürüm|learner=öğrenen|patient=sabırlı|details=ayrıntılar|prioritize=önceliklendirmek|honest=dürüst|quality=kalite|builds=geliştirir, yapar|products=ürünler|tasks=işler, görevler|competition=yarışma|full-time=tam zamanlı|role=görev, rol|closely=yakından|lead=lider|steps=adımlar|process=süreç|conversation=sohbet|enjoyed=keyif aldı|received=aldı|explained=açıkladı|carefully=dikkatlice|accepted=kabul etti|final=son|important=önemli|place=yer, derece|happened=oldu, meydana geldi|cause=neden|developers=geliştiriciler|easy=kolay|yourself=kendin, kendiniz|position=pozisyon`;
+
+/* İş İngilizcesi: E-posta ve yazışma. Metinler bu site için yazılmıştır. */
+DATA.words.MAIL = `
+I hope this email finds you well|kalıp|umarım iyisinizdir (e-posta açılışı)|I hope this email finds you well.|Umarım iyisinizdir.|Hi Ali, I hope this email finds you well.|Merhaba Ali, umarım iyisindir.|I hope this email finds you well after your trip.|Umarım yolculuğundan sonra iyisindir.
+dear|hitap|sayın, sevgili|Dear Mr. Smith, thank you for your message.|Sayın Bay Smith, mesajınız için teşekkürler.|Dear team, here is the plan for next week.|Sevgili ekip, işte gelecek haftanın planı.|Dear Sir or Madam, I am writing to complain.|Sayın yetkili, şikâyette bulunmak için yazıyorum.
+I'm writing to|kalıp|... için yazıyorum|I'm writing to ask about the job.|İş hakkında soru sormak için yazıyorum.|I'm writing to confirm our call tomorrow.|Yarınki görüşmemizi teyit etmek için yazıyorum.|I'm writing to let you know about a change.|Bir değişiklikten haberdar etmek için yazıyorum.
+regarding|edat|hakkında, ile ilgili|I'm writing regarding your order.|Siparişinizle ilgili yazıyorum.|Regarding the meeting, I have one question.|Toplantıyla ilgili bir sorum var.|Do you have any news regarding the release date?|Yayın tarihiyle ilgili bir haber var mı?
+as discussed|kalıp|konuştuğumuz gibi|As discussed, I'm sending the new plan.|Konuştuğumuz gibi yeni planı gönderiyorum.|As discussed yesterday, the price will not change.|Dün konuştuğumuz gibi fiyat değişmeyecek.|I made the changes as discussed.|Değişiklikleri konuştuğumuz gibi yaptım.
+please find attached|kalıp|ekte bulabilirsiniz|Please find attached the final report.|Son raporu ekte bulabilirsiniz.|Please find attached my CV and cover letter.|Özgeçmişimi ve ön yazımı ekte bulabilirsiniz.|Please find attached the photos from the site visit.|Saha ziyaretinin fotoğraflarını ekte bulabilirsiniz.
+attach|fiil|eklemek (e-postaya)|I attach the report to this email.|Raporu bu e-postaya ekliyorum.|Please attach your CV.|Lütfen özgeçmişini ekle.|Did you forget to attach the file?|Dosyayı eklemeyi mi unuttun?
+attachment|isim|ek (dosya)|Please see the attachment.|Lütfen eke bakın.|The attachment is too large to send.|Ek, göndermek için çok büyük.|I can't open the attachment.|Eki açamıyorum.
+let me know|kalıp|bana haber ver, bildir|Let me know if you have any questions.|Sorun olursa bana haber ver.|Please let me know when you are free.|Ne zaman müsait olduğunu bana bildir lütfen.|Let me know what you think.|Ne düşündüğünü bana söyle.
+as soon as possible|kalıp|en kısa sürede|Please reply as soon as possible.|Lütfen en kısa sürede yanıt verin.|We need the data as soon as possible.|Veriye en kısa sürede ihtiyacımız var.|I'll fix it as soon as possible.|En kısa sürede düzelteceğim.
+deadline|isim|son tarih, teslim tarihi|The deadline is Friday at noon.|Son tarih cuma öğlen.|Can we move the deadline?|Teslim tarihini erteleyebilir miyiz?|We missed the deadline by two days.|Son tarihi iki gün kaçırdık.
+reminder|isim|hatırlatma|This is a quick reminder about tomorrow's meeting.|Bu, yarınki toplantıyla ilgili kısa bir hatırlatma.|I set a reminder on my phone.|Telefonuma bir hatırlatma kurdum.|Thanks for the reminder.|Hatırlattığın için teşekkürler.
+kind reminder|kalıp|nazik hatırlatma|Just a kind reminder that the report is due today.|Raporun bugün teslim edilmesi gerektiğini nazikçe hatırlatırım.|I sent a kind reminder to the team.|Ekibe nazik bir hatırlatma gönderdim.|This is a kind reminder to update your password.|Bu, şifreni güncellemen için nazik bir hatırlatma.
+apologize for|kalıp|... için özür dilemek|I apologize for the late reply.|Geç yanıt için özür dilerim.|We apologize for the inconvenience.|Yaşanan aksaklık için özür dileriz.|Please don't apologize for asking questions.|Soru sorduğun için özür dileme lütfen.
+inconvenience|isim|rahatsızlık, aksaklık|Sorry for any inconvenience.|Olası aksaklıklar için kusura bakmayın.|The delay caused some inconvenience.|Gecikme bazı aksaklıklara yol açtı.|We will try to keep the inconvenience small.|Rahatsızlığı küçük tutmaya çalışacağız.
+delay|isim|gecikme|There is a short delay in delivery.|Teslimatta kısa bir gecikme var.|Sorry for the delay.|Gecikme için kusura bakma.|The delay was caused by a server problem.|Gecikmeye bir sunucu sorunu yol açtı.
+on behalf of|kalıp|adına|I'm writing on behalf of my manager.|Müdürüm adına yazıyorum.|Thank you on behalf of the whole team.|Tüm ekip adına teşekkür ederim.|She signed the contract on behalf of the company.|Sözleşmeyi şirket adına imzaladı.
+in advance|kalıp|şimdiden, önceden|Thank you in advance for your help.|Yardımınız için şimdiden teşekkürler.|Please book the room in advance.|Lütfen odayı önceden ayırt.|Send me the slides in advance.|Sunumu bana önceden gönder.
+clarify|fiil|netleştirmek, açıklığa kavuşturmak|Could you clarify what you mean?|Ne demek istediğini açar mısın?|I want to clarify one point.|Bir noktayı netleştirmek istiyorum.|The manager clarified the new rules.|Müdür yeni kuralları açıkladı.
+confirm|fiil|teyit etmek, onaylamak|Can you confirm the meeting time?|Toplantı saatini teyit edebilir misin?|I confirm that I received the files.|Dosyaları aldığımı teyit ederim.|Please confirm your attendance.|Lütfen katılımını onayla.
+availability|isim|müsaitlik|Please share your availability for next week.|Lütfen gelecek haftaki müsaitliğini paylaş.|I'll check my availability and get back to you.|Müsaitliğime bakıp sana dönerim.|Her availability is limited this month.|Bu ay müsaitliği sınırlı.
+get back to|kalıp|(birine) dönmek, yanıt vermek|I'll get back to you tomorrow.|Yarın sana dönüş yaparım.|Sorry, I forgot to get back to you.|Kusura bakma, sana dönmeyi unuttum.|Can you get back to me by Friday?|Cuma gününe kadar bana dönebilir misin?
+reach out|fiil|iletişime geçmek, ulaşmak|Feel free to reach out if you need help.|Yardıma ihtiyacın olursa çekinmeden ulaş.|We will reach out to all customers.|Tüm müşterilerle iletişime geçeceğiz.|I reached out to their support team.|Destek ekipleriyle iletişime geçtim.
+feel free to|kalıp|çekinmeden ...|Feel free to contact me.|Benimle çekinmeden iletişime geç.|Feel free to ask questions.|Çekinmeden soru sorabilirsin.|Feel free to change the text.|Metni değiştirmekten çekinme.
+follow up|fiil|takip etmek, konuya dönmek|I'll follow up with the client tomorrow.|Yarın müşteriyle konuyu takip edeceğim.|Can you follow up on this request?|Bu talebi takip edebilir misin?|Let's follow up next week.|Gelecek hafta konuya yeniden dönelim.
+follow-up|isim|takip (e-postası, görüşmesi)|I sent a follow-up after the meeting.|Toplantıdan sonra bir takip e-postası gönderdim.|There was no reply, so I wrote a follow-up.|Yanıt gelmedi, ben de bir hatırlatma yazdım.|We need a follow-up call.|Bir takip görüşmesine ihtiyacımız var.
+cc|fiil|bilgiye eklemek (CC)|Please cc my manager on your reply.|Yanıtında müdürümü de bilgiye ekle lütfen.|Don't cc too many people.|Çok fazla kişiyi bilgiye ekleme.|Should I cc the client on this email?|Müşteriyi bu e-postada bilgiye ekleyeyim mi?
+recipient|isim|alıcı|Check the recipient before you press send.|Gönder'e basmadan önce alıcıyı kontrol et.|The email has three recipients.|E-postanın üç alıcısı var.|The recipient did not get the file.|Alıcı dosyayı almadı.
+subject line|isim|konu satırı|Write a clear subject line.|Açık bir konu satırı yaz.|The subject line was empty.|Konu satırı boştu.|Put the date in the subject line.|Tarihi konu satırına yaz.
+forward|fiil|iletmek|I'll forward the email to you.|E-postayı sana ileteceğim.|Please forward this message to the team.|Lütfen bu mesajı ekibe ilet.|She forwarded me the invoice.|Faturayı bana iletti.
+reply all|kalıp|tümünü yanıtla|Don't use reply all for personal answers.|Kişisel yanıtlar için tümünü yanıtla'yı kullanma.|He clicked reply all by mistake.|Yanlışlıkla tümünü yanıtla'ya tıkladı.|Please reply all so everyone sees it.|Herkes görsün diye lütfen tümünü yanıtla.
+update|isim|güncel bilgi, gelişme|Here is a short update on the project.|Proje hakkında kısa bir güncel bilgi.|Any updates on the bug?|Hata konusunda gelişme var mı?|I'll send an update every Monday.|Her pazartesi güncel bilgi göndereceğim.
+request|isim|talep, rica|I have a small request.|Küçük bir ricam var.|Your request has been approved.|Talebiniz onaylandı.|We received many requests this week.|Bu hafta çok talep aldık.
+approve|fiil|onaylamak|My manager needs to approve the budget.|Bütçeyi müdürümün onaylaması gerekiyor.|Can you approve my leave request?|İzin talebimi onaylayabilir misin?|The design was approved yesterday.|Tasarım dün onaylandı.
+invoice|isim|fatura|Please send the invoice by email.|Lütfen faturayı e-postayla gönderin.|The invoice has a mistake.|Faturada bir hata var.|We paid the invoice last week.|Faturayı geçen hafta ödedik.
+urgent|sıfat|acil|This is urgent, please call me.|Bu acil, lütfen beni ara.|Mark the email as urgent.|E-postayı acil olarak işaretle.|It's not urgent, take your time.|Acil değil, acele etme.
+briefly|zarf|kısaca|Let me briefly explain the problem.|Sorunu kısaca açıklayayım.|She briefly answered my question.|Soruma kısaca cevap verdi.|We met briefly after lunch.|Öğle yemeğinden sonra kısaca görüştük.
+in the meantime|kalıp|bu arada, o zamana kadar|In the meantime, please use the old version.|Bu arada lütfen eski sürümü kullanın.|I'll call them; in the meantime, check the logs.|Ben onları arayacağım; bu arada sen kayıtlara bak.|The fix is coming. In the meantime, restart the app.|Düzeltme geliyor. O zamana kadar uygulamayı yeniden başlat.
+out of office|kalıp|ofis dışında (otomatik yanıt)|I'm out of office until Monday.|Pazartesiye kadar ofis dışındayım.|Set an out of office message before your holiday.|Tatilden önce ofis dışında mesajını kur.|I got his out of office reply.|Onun ofis dışında otomatik yanıtını aldım.
+look forward to|kalıp|dört gözle beklemek|I look forward to hearing from you.|Sizden haber almayı dört gözle bekliyorum.|We look forward to working with you.|Sizinle çalışmayı sabırsızlıkla bekliyoruz.|I look forward to our meeting.|Toplantımızı dört gözle bekliyorum.
+best regards|kalıp|saygılarımla, iyi dileklerimle|Best regards, Elif|Saygılarımla, Elif|I always end my emails with best regards.|E-postalarımı her zaman "best regards" ile bitiririm.|Use best regards in formal emails.|Resmî e-postalarda "best regards" kullan.
+`;
+
+DATA.texts.MAIL = [
+{ t: "Emails 1: A Problem and a Reply", tt: "E-postalar 1: Bir Sorun ve Bir Yanıt",
+  kw: ['regarding','attached','deadline','advance','apologize','inconvenience','meantime','confirm'],
+  s: [
+  ["Dear Mr. Lee, I hope this email finds you well.", "Sayın Bay Lee, umarım iyisinizdir.", {finds: "(this email finds you well: umarım iyisinizdir)", well: "iyi"}],
+  ["I'm writing regarding the sensor order we placed last month.", "Geçen ay verdiğimiz sensör siparişiyle ilgili yazıyorum.", {placed: "verdik (place an order: sipariş vermek)"}],
+  ["Our team tested the first twenty units, and three of them failed the temperature test.", "Ekibimiz ilk yirmi birimi test etti ve üçü sıcaklık testinden geçemedi.", {failed: "geçemedi (testten)"}],
+  ["Please find attached the test report with photos of the damaged parts.", "Hasarlı parçaların fotoğraflarıyla birlikte test raporunu ekte bulabilirsiniz.", {find: "(please find attached: ekte bulabilirsiniz)"}],
+  ["Could you check these units and let me know what caused the problem?", "Bu birimleri kontrol edip soruna neyin yol açtığını bana bildirebilir misiniz?", {let: "(let me know: bana bildir)"}],
+  ["We need a solution as soon as possible, because our project deadline is on the twentieth of May.", "Proje teslim tarihimiz yirmi mayıs olduğu için en kısa sürede bir çözüme ihtiyacımız var.", {soon: "(as soon as possible: en kısa sürede)", as: "(as soon as possible: en kısa sürede)", on: "-de (tarih)"}],
+  ["Thank you in advance for your help.", "Yardımınız için şimdiden teşekkürler.", {advance: "(in advance: şimdiden)"}],
+  ["Best regards, Elif Kaya, Test Engineer", "Saygılarımla, Elif Kaya, Test Mühendisi", {best: "(best regards: saygılarımla)"}],
+  ["Dear Ms. Kaya, thank you for your email and the detailed report.", "Sayın Kaya Hanım, e-postanız ve ayrıntılı rapor için teşekkür ederim."],
+  ["I apologize for the inconvenience this has caused your team.", "Bunun ekibinize yol açtığı rahatsızlık için özür dilerim."],
+  ["Our engineers looked at the photos, and the problem seems to come from a faulty batch of cables.", "Mühendislerimiz fotoğraflara baktı; sorun hatalı bir kablo partisinden kaynaklanıyor gibi görünüyor.", {come: "(come from: -den kaynaklanmak)", at: "(look at: -e bakmak)"}],
+  ["We will send you thirty new units this week at no extra cost.", "Bu hafta size ek ücret olmadan otuz yeni birim göndereceğiz.", {at: "(at no extra cost: ek ücret olmadan)"}],
+  ["In the meantime, please do not use the units from the same box.", "Bu arada lütfen aynı kutudaki birimleri kullanmayın.", {meantime: "(in the meantime: bu arada)", do: "(do not: olumsuzluk yardımcı fiili)"}],
+  ["I will follow up on Friday to confirm the delivery date.", "Teslim tarihini teyit etmek için cuma günü size tekrar yazacağım.", {follow: "(follow up: takip etmek, tekrar yazmak)", up: "(follow up: takip etmek, tekrar yazmak)", on: "-de (gün)"}],
+  ["Kind regards, David Lee, Customer Support Manager", "Saygılarımla, David Lee, Müşteri Destek Müdürü", {kind: "(kind regards: saygılarımla)"}]],
+  q: [
+  ["Why did Elif write to Mr. Lee?", ["Some sensors failed a test.", "She wanted a new job.", "She needed an invoice."], 0],
+  ["What does Mr. Lee think caused the problem?", ["A faulty batch of cables", "A mistake in the test", "The hot weather"], 0],
+  ["What will Mr. Lee do on Friday?", ["Write again to confirm the delivery date", "Visit Elif's office", "Send an invoice"], 0]] },
+{ t: "Emails 2: Following Up on a Project", tt: "E-postalar 2: Bir Projeyi Takip Etmek",
+  kw: ['update','discussed','approval','clarify','request','forward','reach','timeline'],
+  s: [
+  ["Hi team, here is a short update on the mobile app project.", "Merhaba ekip, mobil uygulama projesi hakkında kısa bir güncel bilgi."],
+  ["As discussed in Monday's meeting, the login page is now finished.", "Pazartesi toplantısında konuştuğumuz gibi giriş sayfası artık bitti.", {as: "(as discussed: konuştuğumuz gibi)"}],
+  ["However, the payment screen is still waiting for approval from the design team.", "Ancak ödeme ekranı hâlâ tasarım ekibinin onayını bekliyor.", {for: "(wait for: -i beklemek)"}],
+  ["Sara, could you clarify when the new designs will be ready?", "Sara, yeni tasarımların ne zaman hazır olacağını netleştirebilir misin?"],
+  ["I have cc'd our project manager, Tom, so he can see the current status.", "Proje yöneticimiz Tom'u bilgiye ekledim, böylece mevcut durumu görebilir.", {have: "(have cc'd: bilgiye ekledim; yardımcı fiil)"}],
+  ["Please reply by Wednesday, because we need to plan next week's work.", "Gelecek haftanın işini planlamamız gerektiği için lütfen çarşamba gününe kadar yanıt verin.", {by: "-e kadar (tarih)"}],
+  ["Thanks, Kerem", "Teşekkürler, Kerem"],
+  ["Hi Kerem, sorry for the late reply; I was out of office yesterday.", "Merhaba Kerem, geç yanıt için kusura bakma; dün ofis dışındaydım.", {out: "(out of office: ofis dışında)", of: "(out of office: ofis dışında)"}],
+  ["The new designs will be ready on Thursday afternoon.", "Yeni tasarımlar perşembe öğleden sonra hazır olacak.", {on: "-de (gün)"}],
+  ["I will forward them to you and Tom as soon as they are approved.", "Onaylanır onaylanmaz onları sana ve Tom'a ileteceğim.", {soon: "(as soon as: -ir -mez)", as: "(as soon as: -ir -mez)"}],
+  ["One small request: please do not change the colours without asking us first.", "Küçük bir ricam var: lütfen önce bize sormadan renkleri değiştirmeyin.", {do: "(do not: olumsuzluk yardımcı fiili)"}],
+  ["Feel free to reach out if you have any questions about the screens.", "Ekranlarla ilgili sorun olursa çekinmeden bize ulaş.", {free: "(feel free to: çekinmeden)", reach: "(reach out: ulaşmak, iletişime geçmek)", out: "(reach out: ulaşmak, iletişime geçmek)"}],
+  ["Best, Sara", "Sevgiler, Sara", {best: "sevgiler (e-posta kapanışı)"}],
+  ["Thanks, Sara, that works for us.", "Teşekkürler Sara, bu bizim için uygun.", {works: "uygun olmak (that works: uygun)"}],
+  ["I'll get back to you on Friday with a new timeline for the whole project.", "Cuma günü tüm proje için yeni bir zaman çizelgesiyle sana döneceğim.", {get: "(get back to: -e dönmek)", back: "(get back to: -e dönmek)", on: "-de (gün)"}]],
+  q: [
+  ["What is finished?", ["The login page", "The payment screen", "The new designs"], 0],
+  ["Why did Sara reply late?", ["She was out of office.", "She was sick.", "She forgot."], 0],
+  ["When will the new designs be ready?", ["On Thursday afternoon", "On Monday morning", "On Friday evening"], 0]] }
+];
+
+DATA.dict.MAIL = `regarding=hakkında, ile ilgili|attached=ekli, ekte|attachment=ek (dosya)|inconvenience=rahatsızlık, aksaklık|meantime=bu arada (in the meantime)|apologize=özür dilemek|clarify=netleştirmek|availability=müsaitlik|recipient=alıcı|invoice=fatura|cc=bilgiye eklemek (CC)|cc'd=bilgiye ekledi (CC)|timeline=zaman çizelgesi|approval=onay|approved=onaylandı|lee=Lee (soyadı)|kaya=Kaya (soyadı)|david=David (erkek adı)|sara=Sara (kadın adı)|tom=Tom (erkek adı)|kerem=Kerem (erkek adı)|elif=Elif (kadın adı)|ms=Bayan, Hanım (Ms.)|mr=Bay (Mr.)|sensor=sensör, algılayıcı|units=birimler, adetler|batch=parti, seri|faulty=hatalı, kusurlu|cables=kablolar|twentieth=yirminci|regards=saygılar (e-posta kapanışı)|status=durum|designs=tasarımlar|colours=renkler|screens=ekranlar|login=oturum açma, giriş|payment=ödeme|detailed=ayrıntılı|damaged=hasarlı|placed=verdi (sipariş)|delivery=teslimat|extra=ek, fazladan|customer=müşteri|support=destek|engineers=mühendisler|dear=sayın, sevgili (hitap)|order=sipariş|tested=test etti|test=test, sınamak|please=lütfen|caused=yol açtı, neden oldu|solution=çözüm|send=göndermek|confirm=teyit etmek, onaylamak|hi=merhaba|here=işte, burada|discussed=konuşuldu (as discussed: konuştuğumuz gibi)|monday's=pazartesi(nin)|meeting=toplantı|finished=bitti, bitmiş|reply=yanıt, yanıtlamak|week's=haftanın|thanks=teşekkürler|sorry=özür dilerim, kusura bakma|thursday=perşembe|forward=iletmek|questions=sorular|i'll=-eceğim (I will)|let's=hadi ... -elim (let us)|we're=biz ... -iz (we are)|i'd=-mek isterim (I would)|that's=bu ... -dir (that is)|let=izin vermek (let me: ... -eyim)|sure=tabii, elbette|yes=evet|nice=güzel, hoş|add=eklemek|adds=ekler|remove=kaldırmak, çıkarmak|happens=olur|case=durum|step=adım|explain=açıklamak|save=kurtarmak, kazandırmak|tell=söylemek, anlatmak|coming=gelmek|biggest=en büyük|list=liste|won=kazandı|show=göstermek|present=sunmak|hear=duymak|already=zaten`;
+
 /* Makine Mühendisliği */
 DATA.words.MECH = `
 machine|isim|makine|The machine cuts metal very precisely.|Makine metali çok hassas keser.|Turn off the machine before cleaning it.|Temizlemeden önce makineyi kapat.|This machine was built in 1950.|Bu makine 1950'de yapıldı.
@@ -3417,6 +3701,99 @@ DATA.texts.MECH = [
 ];
 
 DATA.dict.MECH = `engine=motor|motor=motor|machine=makine|used=kullanılan|change=dönüştürmek, değiştirmek|energy=enerji|movement=hareket|form=biçim|common=yaygın|forms=biçimler|engines=motorlar|chemical=kimyasal|petrol=benzin|diesel=dizel|heat=ısı|produce=üretmek|fuel=yakıt|past=geçmiş|centuries=yüzyıllar|different=farklı|things=şeyler|move=hareket ettirmek|something=bir şey|vehicle=araç|typical=tipik|meaning=anlam|steam=buhar|combustion=yanma|electric=elektrik|hydraulic=hidrolik|motors=motorlar|originally=aslında, başlangıçta|term=terim|converts=dönüştürür|force=kuvvet|motion=hareket|mechanical=mekanik|devices=aygıtlar|invented=icat edilen|industrial=sanayi|revolution=devrim|described=tanımlandı, adlandırıldı|piped=borularla iletildi|pushed=itti|pistons=pistonlar|commonly=yaygın olarak|old=eski|factories=fabrikalar|boats=tekneler|trains=trenler|cars=arabalar|burns=yakar|called=denir|hot=sıcak|gas=gaz|push=itmek|turbine=türbin|wind=rüzgâr|turns=döndürür|windmill=yel değirmeni|stations=istasyonlar|big=büyük|turbines=türbinler|thermodynamic=termodinamik|system=sistem|uses=kullanır|power=güç|apply=uygulamak|forces=kuvvetler|perform=gerçekleştirmek|action=eylem|machines=makineler|animals=hayvanlar|human=insan|natural=doğal|water=su|thermal=ısıl|electrical=elektrik|renaissance=Rönesans|philosophers=filozoflar|identified=belirledi|six=altı|simple=basit|elementary=temel|load=yük|modern=modern|complex=karmaşık|systems=sistemler|structural=yapısal|elements=öğeler|mechanisms=mekanizmalar|components=bileşenler|include=içerir|interfaces=arayüzler|convenient=kolay, kullanışlı|examples=örnekler|wide=geniş|vehicles=taşıtlar|automobiles=otomobiller|airplanes=uçaklar|hand=el|axe=balta|first=ilk|example=örnek|wedge=kama|oldest=en eski|classic=klasik|second=ikinci|inclined=eğik|plane=düzlem|prehistoric=tarih öncesi|times=çağlar, zamanlar|heavy=ağır|objects=nesneler|wheel=tekerlek|axle=aks|mechanism=mekanizma|mesopotamia=Mezopotamya|millennium=binyıl|lever=kaldıraç|appeared=ortaya çıktı|years=yıllar|east=doğu|screw=vida|last=son|neo-assyrian=Yeni Asur|period=dönem|egyptian=Mısır|pyramids=piramitler|built=inşa edildi|using=kullanarak|three=üç|earliest=en erken, ilk|practical=kullanışlı|wind-powered=rüzgâr gücüyle çalışan|pump=pompa|muslim=Müslüman|world=dünya|islamic=İslam|galileo=Galileo (ad)|galilei=Galilei (soyadı)|understand=anlamak|create=yaratmak|merely=yalnızca|transform=dönüştürmek|rules=kurallar|sliding=kayma|friction=sürtünme|discovered=keşfedildi|leonardo=Leonardo (ad)|vinci=Vinci (Leonardo da Vinci)|remained=kaldı|unpublished=yayımlanmamış|notebooks=defterler|boulton=Boulton (soyadı)|watt=Watt (soyadı)|designs=tasarımlar|powered=güç sağladı|locomotives=lokomotifler|ships=gemiler|pulleys=makaralar`;
+
+/* İş İngilizcesi: Toplantı ve sunum. Metinler bu site için yazılmıştır. */
+DATA.words.MEET = `
+agenda|isim|gündem|What's on the agenda today?|Bugün gündemde ne var?|I'll send the agenda before the meeting.|Gündemi toplantıdan önce göndereceğim.|The first item on the agenda is the budget.|Gündemin ilk maddesi bütçe.
+item|isim|madde (gündem)|Let's move to the next item.|Bir sonraki maddeye geçelim.|We have five items to discuss.|Konuşacağımız beş madde var.|This item can wait until next week.|Bu madde gelecek haftaya kadar bekleyebilir.
+kick off|fiil|başlatmak|Let's kick off the meeting.|Toplantıyı başlatalım.|We will kick off the project in March.|Projeyi martta başlatacağız.|Who wants to kick off the discussion?|Tartışmayı kim başlatmak ister?
+go over|fiil|üzerinden geçmek|Let's go over the plan again.|Planın üzerinden bir kez daha geçelim.|I'll go over the main points.|Ana noktaların üzerinden geçeceğim.|Can we go over the numbers together?|Rakamların üzerinden birlikte geçebilir miyiz?
+on the same page|kalıp|aynı noktada, aynı fikirde|I want to make sure we are on the same page.|Aynı noktada olduğumuzdan emin olmak istiyorum.|Are we all on the same page?|Hepimiz aynı fikirde miyiz?|The two teams were not on the same page.|İki ekip aynı fikirde değildi.
+could you repeat that|kalıp|tekrar eder misin|Sorry, could you repeat that?|Pardon, tekrar eder misin?|Could you repeat that more slowly?|Daha yavaş tekrar eder misin?|The connection is bad; could you repeat that?|Bağlantı kötü; tekrar eder misin?
+may I add something|kalıp|bir şey ekleyebilir miyim|May I add something here?|Burada bir şey ekleyebilir miyim?|Sorry to interrupt, may I add something?|Böldüğüm için kusura bakmayın, bir şey ekleyebilir miyim?|Before we finish, may I add something?|Bitirmeden önce bir şey ekleyebilir miyim?
+interrupt|fiil|sözünü kesmek|Sorry to interrupt, but we are out of time.|Sözünü kestiğim için kusura bakma ama vaktimiz doldu.|Please don't interrupt the speaker.|Lütfen konuşmacının sözünü kesme.|He interrupted me twice.|Sözümü iki kez kesti.
+point|isim|nokta, görüş|That's a good point.|Bu iyi bir nokta.|My main point is about cost.|Asıl noktam maliyetle ilgili.|Let me make one more point.|Bir noktaya daha değineyim.
+I see your point|kalıp|ne demek istediğini anlıyorum|I see your point, but the cost is too high.|Ne demek istediğini anlıyorum ama maliyet çok yüksek.|I see your point about safety.|Güvenlik konusundaki görüşünü anlıyorum.|I see your point, and I partly agree.|Ne demek istediğini anlıyorum ve kısmen katılıyorum.
+disagree|fiil|katılmamak|I'm afraid I disagree with that.|Korkarım buna katılmıyorum.|It's fine to disagree politely.|Kibarca karşı çıkmak sorun değil.|Two engineers disagreed about the design.|İki mühendis tasarım konusunda anlaşamadı.
+I'm afraid|kalıp|korkarım, maalesef|I'm afraid we can't finish by Friday.|Maalesef cumaya kadar bitiremeyiz.|I'm afraid I don't agree.|Korkarım katılmıyorum.|I'm afraid the server is down.|Maalesef sunucu çalışmıyor.
+suggest|fiil|önermek|I suggest we take a short break.|Kısa bir mola vermemizi öneriyorum.|What do you suggest?|Ne önerirsin?|She suggested a cheaper solution.|Daha ucuz bir çözüm önerdi.
+proposal|isim|teklif, öneri|Our proposal is to use a new server.|Teklifimiz yeni bir sunucu kullanmak.|The client accepted the proposal.|Müşteri teklifi kabul etti.|Please read the proposal before the meeting.|Lütfen toplantıdan önce teklifi oku.
+action item|isim|yapılacak iş, görev maddesi|Let's list the action items.|Yapılacak işleri listeleyelim.|Each action item has an owner.|Her görev maddesinin bir sorumlusu var.|I have one action item from today.|Bugünden bana bir görev çıktı.
+take notes|kalıp|not almak|Can someone take notes today?|Bugün biri not alabilir mi?|I'll take notes and share them.|Ben not alıp paylaşırım.|Please take notes during the call.|Lütfen görüşme sırasında not al.
+minutes|isim|toplantı tutanağı|I'll send the minutes after the meeting.|Toplantıdan sonra tutanağı göndereceğim.|The minutes show who agreed.|Tutanak kimin kabul ettiğini gösteriyor.|Please check the minutes from last week.|Lütfen geçen haftanın tutanağını kontrol et.
+wrap up|fiil|toparlamak, bitirmek|Let's wrap up the meeting.|Toplantıyı toparlayalım.|We need to wrap up in five minutes.|Beş dakika içinde bitirmemiz gerekiyor.|She wrapped up with a short summary.|Kısa bir özetle bitirdi.
+sum up|fiil|özetlemek|To sum up, we need more time.|Özetlemek gerekirse daha fazla zamana ihtiyacımız var.|Can you sum up the main points?|Ana noktaları özetleyebilir misin?|Let me sum up what we decided.|Neye karar verdiğimizi özetleyeyim.
+summary|isim|özet|Here is a short summary.|İşte kısa bir özet.|Write a summary for the manager.|Müdür için bir özet yaz.|The summary was very clear.|Özet çok açıktı.
+slide|isim|slayt|Let's look at the next slide.|Bir sonraki slayda bakalım.|This slide shows the results.|Bu slayt sonuçları gösteriyor.|I have only ten slides.|Sadece on slaytım var.
+as you can see|kalıp|gördüğünüz gibi|As you can see, sales went up.|Gördüğünüz gibi satışlar arttı.|As you can see on this chart, the error rate is low.|Bu grafikte gördüğünüz gibi hata oranı düşük.|As you can see, the new design is simpler.|Gördüğünüz gibi yeni tasarım daha sade.
+chart|isim|grafik, çizelge|This chart shows monthly users.|Bu grafik aylık kullanıcıları gösteriyor.|The chart is hard to read.|Grafik zor okunuyor.|Add a chart to the report.|Rapora bir grafik ekle.
+figure|isim|rakam, sayı|The figures for March look good.|Mart rakamları iyi görünüyor.|Can you check this figure?|Bu rakamı kontrol edebilir misin?|The final figure is higher than we expected.|Son rakam beklediğimizden yüksek.
+increase|fiil|artmak, artırmak|We want to increase the speed.|Hızı artırmak istiyoruz.|Costs increased by ten percent.|Maliyetler yüzde on arttı.|Prices will increase next year.|Fiyatlar gelecek yıl artacak.
+decrease|fiil|azalmak, azaltmak|We need to decrease the weight.|Ağırlığı azaltmamız gerekiyor.|The error rate decreased last month.|Hata oranı geçen ay azaldı.|Sales may decrease in winter.|Satışlar kışın azalabilir.
+move on|fiil|(sonraki konuya) geçmek|Let's move on to the next topic.|Bir sonraki konuya geçelim.|If there are no questions, we can move on.|Soru yoksa devam edebiliriz.|We moved on after a short discussion.|Kısa bir tartışmadan sonra devam ettik.
+run out of time|kalıp|zamanı tükenmek|If we run out of time, we will meet again tomorrow.|Zamanımız biterse yarın yeniden toplanırız.|We ran out of time before the last item.|Son maddeden önce zamanımız bitti.|We're running out of time.|Zamanımız tükeniyor.
+schedule|fiil|planlamak, (toplantı) ayarlamak|Let's schedule a meeting for Tuesday.|Salıya bir toplantı ayarlayalım.|The call is scheduled for three o'clock.|Görüşme saat üçe ayarlandı.|I'll schedule a follow-up meeting.|Bir takip toplantısı ayarlayacağım.
+postpone|fiil|ertelemek|We have to postpone the meeting.|Toplantıyı ertelemek zorundayız.|The launch was postponed to May.|Lansman mayısa ertelendi.|Can we postpone this topic?|Bu konuyu erteleyebilir miyiz?
+attend|fiil|katılmak|Ten people will attend the meeting.|Toplantıya on kişi katılacak.|I can't attend on Monday.|Pazartesi katılamıyorum.|She attended the conference online.|Konferansa çevrim içi katıldı.
+mute|fiil|sesi kapatmak|Please mute your microphone.|Lütfen mikrofonunu kapat.|You're on mute.|Sesin kapalı.|I forgot to mute myself.|Kendi sesimi kapatmayı unuttum.
+share my screen|kalıp|ekranımı paylaşmak|Let me share my screen.|Ekranımı paylaşayım.|Can you see it when I share my screen?|Ekranımı paylaştığımda görebiliyor musun?|I'll share my screen and show the code.|Ekranımı paylaşıp kodu göstereceğim.
+consensus|isim|uzlaşı, fikir birliği|We reached a consensus.|Uzlaşıya vardık.|There is no consensus on the price.|Fiyat konusunda fikir birliği yok.|The decision needs consensus.|Karar fikir birliği gerektiriyor.
+decision|isim|karar|We need to make a decision today.|Bugün bir karar vermemiz gerekiyor.|The decision was difficult.|Karar zordu.|Who makes the final decision?|Son kararı kim veriyor?
+feedback|isim|geri bildirim|Thanks for your feedback.|Geri bildirimin için teşekkürler.|I'd like some feedback on my presentation.|Sunumum hakkında biraz geri bildirim istiyorum.|The feedback was mostly positive.|Geri bildirimler çoğunlukla olumluydu.
+in my opinion|kalıp|bence|In my opinion, the plan is too risky.|Bence plan çok riskli.|In my opinion, we should wait.|Bence beklemeliyiz.|In my opinion, the first design is better.|Bence ilk tasarım daha iyi.
+that makes sense|kalıp|mantıklı|That makes sense to me.|Bu bana mantıklı geliyor.|Yes, that makes sense.|Evet, bu mantıklı.|If that makes sense, let's do it.|Mantıklıysa yapalım.
+any other business|kalıp|diğer konular (gündem sonu)|Is there any other business?|Başka konu var mı?|Any other business before we finish?|Bitirmeden önce başka bir konu var mı?|We added one point under any other business.|Diğer konular başlığına bir madde ekledik.
+presentation|isim|sunum|I'm giving a presentation tomorrow.|Yarın bir sunum yapıyorum.|The presentation took twenty minutes.|Sunum yirmi dakika sürdü.|Practise your presentation at home.|Sunumunu evde çalış.
+`;
+
+DATA.texts.MEET = [
+{ t: "Meetings 1: A Weekly Team Meeting", tt: "Toplantılar 1: Haftalık Ekip Toplantısı",
+  kw: ['agenda','update','share','chart','increased','interrupt','opinion','minutes'],
+  s: [
+  ["Ayşe: Good morning, everyone, let's kick off the meeting.", "Ayşe: Herkese günaydın, toplantıyı başlatalım.", {kick: "(kick off: başlatmak)", off: "(kick off: başlatmak)"}],
+  ["Ayşe: We have three items on the agenda today, and we have thirty minutes.", "Ayşe: Bugün gündemde üç madde var ve otuz dakikamız var."],
+  ["Ayşe: First, Burak will give a short update on the new website.", "Ayşe: Önce Burak yeni web sitesiyle ilgili kısa bir bilgi verecek."],
+  ["Burak: Thanks, Ayşe; let me share my screen.", "Burak: Teşekkürler Ayşe; ekranımı paylaşayım."],
+  ["Burak: As you can see on this chart, the number of visitors increased by twenty percent last month.", "Burak: Bu grafikte gördüğünüz gibi ziyaretçi sayısı geçen ay yüzde yirmi arttı.", {by: "(oranında)", as: "(as you can see: gördüğünüz gibi)"}],
+  ["Burak: However, the pages still load too slowly on mobile phones.", "Burak: Ancak sayfalar cep telefonlarında hâlâ çok yavaş yükleniyor."],
+  ["Zeynep: Sorry to interrupt, but could you repeat that number?", "Zeynep: Sözünü kestiğim için kusura bakma ama o sayıyı tekrar eder misin?"],
+  ["Burak: Sure, a page takes about four seconds to load, and our goal is two.", "Burak: Tabii, bir sayfanın yüklenmesi yaklaşık dört saniye sürüyor; hedefimiz ise iki.", {takes: "sürer", about: "yaklaşık"}],
+  ["Zeynep: In my opinion, the large images are the main problem.", "Zeynep: Bence asıl sorun büyük görseller.", {opinion: "(in my opinion: bence)"}],
+  ["Burak: That makes sense; I suggest we make them smaller this week.", "Burak: Mantıklı; bu hafta onları küçültmemizi öneriyorum.", {makes: "(that makes sense: mantıklı)"}],
+  ["Ayşe: Good, so that is an action item for Burak.", "Ayşe: Güzel, o hâlde bu Burak için bir görev maddesi."],
+  ["Ayşe: We're running out of time, so let's move the second item to next week.", "Ayşe: Zamanımız tükeniyor, o yüzden ikinci maddeyi gelecek haftaya alalım.", {running: "(run out of time: zamanı tükenmek)", out: "(run out of time: zamanı tükenmek)", of: "(run out of time: zamanı tükenmek)"}],
+  ["Ayşe: To sum up, Burak will make the images smaller, and Zeynep will test the site on three phones.", "Ayşe: Özetlemek gerekirse Burak görselleri küçültecek, Zeynep de siteyi üç telefonda test edecek.", {sum: "(sum up: özetlemek)", up: "(sum up: özetlemek)"}],
+  ["Ayşe: Is there any other business?", "Ayşe: Başka konu var mı?", {business: "(any other business: diğer konular)"}],
+  ["Ayşe: Then let's wrap up, and I'll send the minutes this afternoon.", "Ayşe: O hâlde toparlayalım; tutanağı bu öğleden sonra göndereceğim.", {wrap: "(wrap up: toparlamak)", up: "(wrap up: toparlamak)"}]],
+  q: [
+  ["What problem did Burak mention?", ["The pages load slowly on phones.", "There are no visitors.", "The chart is wrong."], 0],
+  ["What does Zeynep think is the main problem?", ["The large images", "The server", "The colours"], 0],
+  ["What will Ayşe send this afternoon?", ["The minutes", "The images", "The agenda"], 0]] },
+{ t: "Meetings 2: Presenting a Proposal", tt: "Toplantılar 2: Bir Teklif Sunmak",
+  kw: ['proposal','slide','automatically','decreased','feedback','afraid','consensus','decision'],
+  s: [
+  ["Good afternoon, and thank you for coming to this presentation.", "İyi günler, bu sunuma geldiğiniz için teşekkürler."],
+  ["Today I want to present our proposal for a new testing system.", "Bugün yeni bir test sistemi için teklifimizi sunmak istiyorum."],
+  ["I'll start with the problem, then show the solution, and finally talk about cost.", "Önce sorunla başlayacağım, sonra çözümü göstereceğim ve son olarak maliyetten bahsedeceğim."],
+  ["At the moment, our engineers test every product by hand, and this takes about six hours a day.", "Şu anda mühendislerimiz her ürünü elle test ediyor ve bu günde yaklaşık altı saat sürüyor.", {hand: "(by hand: elle)", takes: "sürer", about: "yaklaşık", by: "(by hand: elle)"}],
+  ["As you can see on this slide, the number of mistakes also increased last year.", "Bu slaytta gördüğünüz gibi geçen yıl hata sayısı da arttı.", {as: "(as you can see: gördüğünüz gibi)"}],
+  ["Our idea is simple: a machine will run the tests automatically every night.", "Fikrimiz basit: bir makine testleri her gece otomatik olarak çalıştıracak."],
+  ["In our first trial, testing time decreased from six hours to forty minutes.", "İlk denememizde test süresi altı saatten kırk dakikaya düştü."],
+  ["The system costs about fifteen thousand euros, but it will pay for itself in one year.", "Sistem yaklaşık on beş bin avroya mal oluyor ama bir yılda kendini amorti edecek.", {pay: "(pay for itself: kendini amorti etmek)", about: "yaklaşık", for: "(pay for itself: kendini amorti etmek)"}],
+  ["Now, I'd like to hear your feedback.", "Şimdi geri bildirimlerinizi duymak isterim.", {like: "(would like: istemek)"}],
+  ["Manager: I see your point about time, but I'm afraid the budget for this year is already full.", "Müdür: Zaman konusundaki görüşünüzü anlıyorum ama korkarım bu yılın bütçesi zaten dolu.", {see: "(I see your point: ne demek istediğinizi anlıyorum)", afraid: "(I'm afraid: korkarım, maalesef)"}],
+  ["Engineer: May I add something?", "Mühendis: Bir şey ekleyebilir miyim?"],
+  ["Engineer: We could start with one machine now and buy the second one next year.", "Mühendis: Şimdi tek makineyle başlayıp ikincisini gelecek yıl alabiliriz."],
+  ["Manager: That makes sense, and it would cost half as much this year.", "Müdür: Bu mantıklı ve bu yıl maliyeti yarı yarıya olur.", {half: "(half as much: yarısı kadar)", makes: "(that makes sense: mantıklı)", as: "(half as much: yarısı kadar)"}],
+  ["Presenter: Then I think we have a consensus, so let's make a final decision at next week's meeting.", "Sunucu: O hâlde sanırım fikir birliğine vardık; son kararı gelecek haftaki toplantıda verelim.", {make: "(make a decision: karar vermek)"}],
+  ["Presenter: Thank you all, and please send me any other questions by email.", "Sunucu: Hepinize teşekkürler; başka sorunuz olursa lütfen bana e-postayla gönderin.", {by: "ile (by email: e-postayla)"}]],
+  q: [
+  ["How long does testing take now?", ["About six hours a day", "Forty minutes", "Two days"], 0],
+  ["Why is the manager worried?", ["The budget for this year is full.", "The machine is too slow.", "The engineers don't like it."], 0],
+  ["What did the engineer suggest?", ["Starting with one machine", "Testing by hand", "Waiting three years"], 0]] }
+];
+
+DATA.dict.MEET = `agenda=gündem|items=maddeler|minutes=toplantı tutanağı; dakikalar|kick=tekmelemek (kick off: başlatmak)|interrupt=sözünü kesmek|opinion=görüş, fikir|consensus=uzlaşı, fikir birliği|proposal=teklif, öneri|slide=slayt|chart=grafik|automatically=otomatik olarak|decreased=azaldı, düştü|increased=arttı|feedback=geri bildirim|afraid=korkmuş (I'm afraid: korkarım, maalesef)|decision=karar|presentation=sunum|presenter=sunucu, sunum yapan|trial=deneme|euros=avro|budget=bütçe|visitors=ziyaretçiler|percent=yüzde|seconds=saniye|website=web sitesi|ayşe=Ayşe (kadın adı)|burak=Burak (erkek adı)|zeynep=Zeynep (kadın adı)|wrap=sarmak (wrap up: toparlamak)|business=iş; konu|sum=toplam (sum up: özetlemek)|action=eylem, iş|engineer=mühendis|engineers=mühendisler|manager=müdür, yönetici|testing=test etme|mistakes=hatalar|product=ürün|thousand=bin|half=yarı|load=yüklemek, yüklenmek|slowly=yavaşça|images=görseller, resimler|smaller=daha küçük|phones=telefonlar|mobile=mobil, cep|everyone=herkes`;
 
 /* Makine Öğrenmesi: ek kelimeler ve metin */
 DATA.words.ML += `
@@ -4526,7 +4903,7 @@ function pageEng(sub) {
   const tab = ['liste', 'kartlar', 'test', 'okuma'].includes(sub) ? sub : 'liste';
   const names = { liste: 'Kelimeler', kartlar: 'Kartlar', test: 'Test', okuma: 'Okuma' };
   view().innerHTML = `<h1>Mühendislik İngilizcesi</h1>
-    <p class="subtitle">Mühendislerin sık kullandığı terimler ve Wikipedia'dan alınmış gerçek metinler.</p>
+    <p class="subtitle">Mühendislerin sık kullandığı terimler, Wikipedia'dan alınmış gerçek metinler ve iş hayatında kullanılan kalıplar.</p>
     <div class="cats">${[...new Set(DATA.cats.map(c => c.group))].map(g => `<div class="cat-group"><span class="cat-label">${esc(g)}</span><div class="cat-row" role="group" aria-label="${esc(g)}">${DATA.cats.filter(c => c.group === g).map(c => `<button class="${c.id === S.cat ? 'on' : ''}" data-act="cat" data-cat="${c.id}" aria-pressed="${c.id === S.cat}">${esc(c.name)}</button>`).join('')}</div></div>`).join('')}</div>
     <div class="tabs">${Object.keys(names).map(k => `<button class="${k === tab ? 'on' : ''}" data-act="nav" data-to="#muhendislik/${k}">${names[k]}</button>`).join('')}</div>
     <div id="body"></div>`;
