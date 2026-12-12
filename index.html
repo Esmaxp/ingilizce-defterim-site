@@ -451,6 +451,17 @@ button.link.danger{color:var(--red)}
   #print td,#print th{border:1px solid #777;padding:2.5mm 3mm;text-align:left}
   #print tr{break-inside:avoid}
 }
+
+/* ---------- Seviyemi bul ---------- */
+.place{scroll-margin-top:84px}
+.place .opts{margin-top:4px}
+.place-level{font-size:1.2rem;color:var(--pen)}
+.place-levels{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;max-width:420px}
+.place-levels li{display:grid;grid-template-columns:2.4em 1fr 3.2em;align-items:center;gap:10px;font-size:.95rem}
+.place-levels b{text-align:right;font-weight:650}
+.place-bar{height:8px;border-radius:99px;background:var(--rule);overflow:hidden}
+.place-bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+.place-bar i.pass{background:var(--ok)}
 </style>
 </head>
 <body>
@@ -4533,6 +4544,7 @@ function fixState(x) {
   if (!['en', 'tr'].includes(s.dir)) s.dir = 'en';
   if (!['normal', 'slow'].includes(s.rate)) s.rate = 'normal';
   if (!['w', 'k'].includes(s.kind)) s.kind = 'w';
+  if ('placement' in s && !(isObj(s.placement) && LEVELS.includes(s.placement.level) && isObj(s.placement.pct))) delete s.placement;
   return s;
 }
 
@@ -5390,6 +5402,66 @@ function pageProfile() {
 const PROFILE_SECTIONS = [];
 function profileExtras() { const b = $('#profBody'); if (b) b.innerHTML = PROFILE_SECTIONS.map(f => f()).join(''); }
 
+/* ---------- Seviyemi bul ----------
+   Her seviyeden 3 kelime ve 2 gramer sorusu, kolaydan zora. Bir seviyede ve altındakilerin hepsinde %70 ve üstü: o seviye uygun. */
+const PLACE_PASS = 70, PLACE_PER = 5;
+let place = null;
+function makePlacement() {
+  const qs = [];
+  for (const lv of LEVELS) {
+    const part = [];
+    for (const w of pickRandom(WORDS[lv], 3)) {
+      const wrong = [...new Set(pickRandom(WORDS[lv].filter(x => x.tr !== w.tr), 12).map(x => x.tr))].slice(0, 3);
+      const opts = [w.tr, ...wrong], order = shuffled(opts.length);
+      part.push({ lv, kind: 'word', text: w.en, opts: order.map(i => opts[i]), ans: order.indexOf(0) });
+    }
+    for (const t of pickRandom(grammarOf(lv), PLACE_PER - 3)) {
+      const g = t.q[Math.floor(Math.random() * t.q.length)], order = shuffled(g[1].length);
+      part.push({ lv, kind: 'gram', text: g[0], opts: order.map(i => g[1][i]), ans: order.indexOf(g[2]) });
+    }
+    qs.push(...pickRandom(part, part.length));
+  }
+  return { qs, i: 0, right: [] };
+}
+function placeResult(p) {
+  const pct = Object.fromEntries(LEVELS.map(lv => {
+    const mine = p.qs.map((q, i) => [q, p.right[i]]).filter(([q]) => q.lv === lv);
+    return [lv, Math.round(mine.filter(x => x[1]).length / mine.length * 100)];
+  }));
+  let level = LEVELS[0];
+  for (const lv of LEVELS) { if (pct[lv] >= PLACE_PASS) level = lv; else break; }
+  return { date: new Date().toISOString(), level, pct };
+}
+function placeSection() {
+  if (place) {
+    const q = place.qs[place.i], n = place.qs.length;
+    return `<section class="card place" id="place" aria-live="polite">
+      <div class="drill-head"><span>Seviyemi bul: soru ${place.i + 1} / ${n}</span><button class="link" data-act="placeStop">Testi bırak</button></div>
+      <div class="drill-bar"><i style="width:${place.i / n * 100}%"></i></div>
+      ${q.kind === 'word'
+        ? `<p class="ask">Bu kelimenin Türkçesi hangisi?</p><div class="prompt"><span class="word">${esc(q.text)}</span></div>`
+        : `<p class="ask">Boşluğa hangisi gelir?</p><div class="prompt cloze"><div class="en">${esc(q.text)}</div></div>`}
+      <div class="opts">${q.opts.map((o, i) => `<button class="opt" data-act="placeAns" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+      <button class="link" data-act="placeAns" data-i="-1">Bilmiyorum, geç</button>
+    </section>`;
+  }
+  const r = S.placement;
+  return `<section class="card place" id="place"><h2>Seviyemi bul</h2>
+    ${r ? `<p>${esc(fmtDate(r.date))} tarihli sonuç: <b class="place-level">${r.level}</b></p>
+      <ul class="place-levels">${LEVELS.map(lv => `<li><span>${lv}</span><span class="place-bar"><i class="${r.pct[lv] >= PLACE_PASS ? 'pass' : ''}" style="width:${r.pct[lv]}%"></i></span><b>%${r.pct[lv]}</b></li>`).join('')}</ul>
+      <p class="mut">${r.level === 'A1' && r.pct.A1 < PLACE_PASS ? 'A1 sorularının da bir kısmı zor geldi; en baştan başlamak en iyisi.' : `${r.level} ve altındaki seviyelerde soruların en az %${PLACE_PASS}'ini bildin.`}</p>`
+      : `<p>20 soruluk kısa bir test: her seviyeden 3 kelime ve 2 gramer sorusu, kolaydan zora. Bir seviyede ve altındaki seviyelerde soruların en az %${PLACE_PASS}'ini bilirsen o seviye sana uygun demektir.</p>
+      <p class="mut">Bilmediğin soruda tahmin etme, “Bilmiyorum, geç” de; sonuç daha doğru çıkar.</p>`}
+    <div class="row">${r && r.level !== S.level ? `<button class="primary" data-act="placeUse">${r.level} seviyesinden başla</button>` : ''}<button class="${r ? '' : 'primary'}" data-act="placeStart">${r ? 'Testi yeniden çöz' : 'Teste başla'}</button></div>
+  </section>`;
+}
+PROFILE_SECTIONS.push(placeSection);
+function rePlace(focus) {
+  const el = $('#place'); if (!el) return;
+  el.outerHTML = placeSection();
+  const n = $('#place'); if (focus) (n.querySelector('.opt') || n.querySelector('button.primary') || n).focus({ preventScroll: true });
+}
+
 /* ---------- Yedekleme ----------
    İlerleme bir JSON dosyasına indirilir; başka cihazda ya da ana ekran uygulamasında geri yüklenir. */
 const BACKUP_APP = 'ingilizce-defterim';
@@ -5549,6 +5621,16 @@ const ACTIONS = {
   drillPick: b => { const q = drill.qs[drill.i]; drillAnswer(q.opts[+b.dataset.k]); },
   drillNext: () => { drill.i++; tabTest(); },
   usePerson: b => setPerson(b.dataset.id),
+  placeStart: () => { place = makePlacement(); rePlace(true); $('#place').scrollIntoView({ block: 'start', behavior: 'smooth' }); },
+  placeStop: () => { place = null; rePlace(); },
+  placeAns: b => {
+    if (!place) return;
+    place.right[place.i] = +b.dataset.i === place.qs[place.i].ans;
+    place.i++;
+    if (place.i >= place.qs.length) { S.placement = placeResult(place); place = null; save(); toast(`Sonuç: ${S.placement.level}`); }
+    rePlace(true);
+  },
+  placeUse: () => { if (!S.placement) return; S.level = S.placement.level; save(); go('#kelime'); toast(`Seviye ${S.level} oldu.`); },
   backup: () => exportBackup(),
   install: async () => { if (!installPrompt) return; installPrompt.prompt(); await installPrompt.userChoice.catch(() => {}); installPrompt = null; profileExtras(); },
   restoreCancel: () => { pendingRestore = null; profileExtras(); },
