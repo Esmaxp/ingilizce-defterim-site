@@ -7117,7 +7117,7 @@ function dailyCard() {
   </section>`;
 }
 /* Android bildirimi için seçili seviye, service worker'ın okuyacağı önbelleğe yazılır. */
-const PSYNC = 'serviceWorker' in navigator && 'PeriodicSyncManager' in window && 'Notification' in window && /^https?:$/.test(location.protocol);
+const PSYNC = 'serviceWorker' in navigator && 'Notification' in window && /^https?:$/.test(location.protocol);
 let dailySynced = '', noteOn = false;
 function syncDaily(force) {
   if (!PSYNC || !PEOPLE.active || (!force && dailySynced === S.level)) return Promise.resolve();
@@ -8185,25 +8185,35 @@ PROFILE_SECTIONS.push(appSection);
 function dailySection() {
   const head = '<section class="card" id="gunluk"><h2>Telefon ekranında bugünün 5 kelimesi</h2>';
   if (IOS) return head + `<p class="mut">Ana ekranda ve kilit ekranında her gün 5 yeni ${S.level} kelimesi gösteren bir widget. Bunun için ücretsiz Scriptable uygulaması bir kez kurulur.</p>
-    <ol class="steps"><li>App Store'dan <b>Scriptable</b> uygulamasını indir.</li>
-      <li>Aşağıdaki <b>Betiği kopyala</b>'ya dokun.</li>
-      <li>Scriptable'ı aç, sağ üstteki <b>+</b>'ya dokun ve metni yapıştır. Üstteki adına dokunup <b>Defterim</b> yaz, <b>Bitti</b> de.</li>
-      <li>Ana ekranda boş bir yere basılı tut, sol üstteki <b>+</b>'ya dokun, <b>Scriptable</b>'ı seç ve orta boy widget'ı ekle.</li>
-      <li>Widget'a basılı tut, <b>Widget'ı Düzenle</b> de, <b>Script</b> olarak <b>Defterim</b>'i seç.</li>
-      <li>Kilit ekranı için: kilit ekranına basılı tut, <b>Özelleştir</b>, sonra <b>Kilit Ekranı</b>'nı seç. Saatin altındaki alana dokun, Scriptable'ın dikdörtgen widget'ını ekle, ona dokunup yine <b>Defterim</b>'i seç.</li></ol>
+    <ol class="steps"><li>App Store'dan <b>Scriptable</b> uygulamasını indir ve bir kez aç.</li>
+      <li>Burada <b>Betiği kopyala</b>'ya dokun.</li>
+      <li>Scriptable'da sağ üstteki <b>+</b>'ya dokun, boş sayfaya basılı tutup <b>Yapıştır</b> de.</li>
+      <li>En üstteki <b>Untitled Script</b> yazısına dokun, adını <b>Defterim</b> yap.</li>
+      <li>Alttaki <b>▶</b> düğmesine dokun: 5 kelime görünmeli. Sonra sol üstteki <b>Done</b>'a dokun; listede <b>Defterim</b> görünür.</li>
+      <li>Ana ekranda boş bir yere basılı tut, sol üstteki <b>+</b>'ya (ya da <b>Düzenle → Widget ekle</b>) dokun, <b>Scriptable</b>'ı seç, orta boyu ekle.</li>
+      <li>Eklenen widget'a basılı tut, <b>Widget'ı Düzenle</b> de. <b>Script</b> satırına dokun ve listeden <b>Defterim</b>'i seç.</li>
+      <li>Kilit ekranı için: kilit ekranına basılı tut, <b>Özelleştir → Kilit Ekranı</b>, saatin altındaki alana dokun, Scriptable'ı ekle, ona dokunup yine <b>Defterim</b>'i seç.</li></ol>
     <div class="row"><button class="primary" data-act="widgetCopy">Betiği kopyala</button></div>
     <details class="widget-code"><summary>Betiği göster</summary><textarea readonly id="widgetCode" rows="6" aria-label="Widget betiği">${esc(widgetScript(S.level))}</textarea></details>
-    <p class="mut">Widget kelimeleri her gün siteden alır; internet yokken son aldıklarını gösterir. Kilit ekranındaki widget her saat başı sıradaki kelimelere geçer. Seviyeyi değiştirmek için widget'ı düzenle, <b>Parameter</b> alanına A1, A2, B1 ya da B2 yaz.</p></section>`;
-  if (!PSYNC) return head + '<p class="mut">Bu tarayıcı günlük bildirim gönderemiyor. Android telefonda Chrome ile açıp uygulama olarak kurunca, iPhone\'da ise widget ile çalışır.</p></section>';
-  if (!STANDALONE) return head + '<p class="mut">Önce siteyi yukarıdaki bölümden uygulama olarak kur. Sonra uygulamayı ana ekrandan açıp buradan günlük bildirimi aç. Bildirim kilit ekranında da görünür.</p></section>';
+    <p class="mut">Listede Defterim yoksa: Scriptable'ı açıp betiğin kaydedildiğine bak (adı Untitled Script kalmış olabilir, o zaman onu seç). Widget'ı silip yeniden eklemek de listeyi yeniler.</p>
+    <p class="mut">Widget kelimeleri her gün siteden alır, internet yokken son aldıklarını gösterir. Kilit ekranındaki widget her saat başı sıradaki kelimelere geçer. Seviyeyi değiştirmek için widget'ı düzenle, <b>Parameter</b> alanına A1, A2, B1 ya da B2 yaz.</p></section>`;
+  const android = /Android/i.test(navigator.userAgent);
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || /SamsungBrowser|Firefox|OPR\//.test(navigator.userAgent))
+    return head + `<p class="mut">${android ? 'Bu tarayıcı günlük bildirim gönderemiyor. Siteyi <b>Google Chrome</b> ile aç, sonra bu bölüme yeniden gel.' : 'Bu bölüm telefon içindir: Android\'de Chrome ile günlük bildirim, iPhone\'da widget.'}</p></section>`;
+  if (!STANDALONE) return head + `<p class="mut">Günlük bildirim için site önce uygulama olarak kurulmalı ve uygulamanın içinden açılmalı. Şu an tarayıcının içindesin.</p>
+    ${installPrompt ? '<button class="primary" data-act="install">Uygulamayı kur</button>' : ''}
+    <ol class="steps">${installPrompt ? '' : '<li>Chrome\'da sağ üstteki <b>⋮</b> menüsüne dokun, <b>Uygulamayı yükle</b>\'yi (yoksa <b>Ana ekrana ekle</b>, sonra <b>Yükle</b>) seç.</li>'}
+      <li>Ana ekrandaki <b>Defterim</b> simgesine dokunarak aç.</li>
+      <li>Sağ üstteki harfli yuvarlak düğmeden Profil'e gir; bu bölümde <b>Günlük bildirimi aç</b> düğmesi çıkar.</li></ol>
+    <p class="mut">Uygulama ilerlemeni tarayıcıdan ayrı tutar: kurmadan önce yukarıdan yedeği indir, uygulamada geri yükle.</p></section>`;
   return head + (noteOn
     ? `<p><b>Açık.</b> Her gün bir kez bugünün 5 ${S.level} kelimesi bildirim olarak gelir, kilit ekranında da görünür.</p><div class="row"><button data-act="notifyTest">Şimdi göster</button><button class="link" data-act="notifyOff">Bildirimi kapat</button></div>`
     : `<p class="mut">Her gün bir kez bugünün 5 ${S.level} kelimesini bildirim olarak gönderir; bildirim kilit ekranında da görünür.</p><button class="primary" data-act="notifyOn">Günlük bildirimi aç</button>`)
-    + '<p class="mut">Bildirimin saatini Android belirler; uygulamayı sık açtıkça daha düzenli gelir. Android\'de web uygulamaları ana ekrana widget koyamaz, bu yüzden bildirim kullanılıyor.</p></section>';
+    + '<p class="mut">Bildirimin saatini Android belirler; uygulamayı sık açtıkça daha düzenli gelir. Bildirim gelmezse telefonun Ayarlar → Uygulamalar → Defterim → Bildirimler kısmından izinlerin açık olduğuna bak.</p></section>';
 }
 PROFILE_SECTIONS.push(dailySection);
 /* Ana ekrana eklenmiş uygulama Safari'den ayrı depolama kullanır: boşsa yedekten getirmeyi hatırlat. */
-const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const STANDALONE = ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(m => matchMedia(`(display-mode: ${m})`).matches) || navigator.standalone === true || document.referrer.startsWith('android-app://');
 const APP_HINT_KEY = 'ingilizce-uygulama-ipucu';
 let installPrompt = null; // Chrome/Android'in kurulum isteği (beforeinstallprompt)
 function appHint() {
@@ -8238,9 +8248,10 @@ const ACTIONS = {
       if (await Notification.requestPermission() !== 'granted') { toast('Bildirim izni verilmedi. Telefon ayarlarından bu uygulamaya bildirim izni ver.'); return; }
       await syncDaily(true);
       const reg = await navigator.serviceWorker.ready;
+      if (reg.active) reg.active.postMessage('gunluk-goster');
+      if (!reg.periodicSync) { toast('Bugünün bildirimi gösterildi, ama bu Chrome sürümü günlük bildirimi desteklemiyor. Chrome\'u güncelle.'); return; }
       await reg.periodicSync.register('gunun-kelimeleri', { minInterval: 12 * 3600e3 });
       noteOn = true; profileExtras();
-      if (reg.active) reg.active.postMessage('gunluk-goster');
       toast('Günlük bildirim açıldı.');
     } catch (e) { toast('Günlük bildirim açılamadı. Uygulamayı ana ekrandaki simgesinden açtığından emin ol.'); }
   },
