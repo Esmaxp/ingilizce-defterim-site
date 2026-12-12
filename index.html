@@ -332,6 +332,24 @@ table.g th{color:var(--soft);font-weight:600}
 .src{color:var(--soft);font-size:.86rem;line-height:1.5;margin:14px 2px 0}
 .src a{color:var(--pen)}
 
+/* ---------- Konuşma ---------- */
+.talk .kinds{margin:8px 0 14px}
+.talk-phase{font:600 1.1rem var(--serif);margin:10px 0 8px;color:var(--soft)}
+.talk-phase.go{color:var(--pen)}
+.gap-bar{height:6px;border-radius:99px;background:var(--rule);overflow:hidden;margin-bottom:12px}
+.gap-bar i{display:block;height:100%;width:100%;background:var(--pen);transform-origin:left;animation:gapdown linear forwards}
+@keyframes gapdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.talk-sent{font-size:1.2rem;line-height:1.7;margin:10px 0 2px}
+.talk-sent .hit{color:var(--ok)}
+.talk-sent .miss{color:var(--red);text-decoration:underline wavy;text-underline-offset:4px}
+.talk .row{margin-top:12px}
+.talk-ctl{gap:10px}
+button.rec{animation:rec 1.2s ease-in-out infinite}
+@keyframes rec{50%{box-shadow:0 0 0 8px var(--pen-soft)}}
+.say-check{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.ok-text{color:var(--ok);font-weight:600;font-size:.92rem}
+.no-text{color:var(--red);font-size:.92rem}
+
 /* ---------- Kişiler ve profil ---------- */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .avatar{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--hl);color:var(--hl-ink);font:650 1.1rem/1 var(--serif)}
@@ -4054,7 +4072,9 @@ const ICON = {
   print: svg('<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>'),
   play: svg('<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>'),
   stop: svg('<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>'),
-  back: svg('<path d="M15 5l-7 7 7 7"/>')
+  back: svg('<path d="M15 5l-7 7 7 7"/>'),
+  mic: svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),
+  pause: svg('<rect x="6.5" y="5" width="3.5" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="3.5" height="14" rx="1" fill="currentColor"/>')
 };
 const speakBtn = (text, label = 'Sesli oku') => `<button class="icon" data-act="say" data-text="${esc(text)}" title="${label}" aria-label="${label}">${ICON.speak}</button>`;
 const back = (href, label) => `<a class="back" href="${href}">${ICON.back}${label}</a>`;
@@ -4121,6 +4141,39 @@ function speak(parts, rate, done) {
   return true;
 }
 
+/* ---------- Konuşma tanıma ----------
+   Tarayıcının konuşma tanıması (iPhone Safari ve Chrome'da var, internet gerekir).
+   Söyleneni birkaç olası yazımla döndürür; en iyi eşleşen kullanılır. */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null;
+const SR_ERR = { 'not-allowed': 'Mikrofon izni verilmedi. Tarayıcı ayarlarından bu siteye mikrofon izni ver.', 'service-not-allowed': 'Mikrofon izni verilmedi. Tarayıcı ayarlarından bu siteye mikrofon izni ver.', 'network': 'Konuşma tanıma için internet bağlantısı gerekli.', 'no-speech': 'Ses duyulmadı. Mikrofona biraz daha yakın konuş.', 'audio-capture': 'Mikrofon bulunamadı.' };
+function listen() {
+  return new Promise((resolve, reject) => {
+    if (!SR) { reject(new Error('unsupported')); return; }
+    stopSpeech(); stopListen();
+    const r = new SR(); recog = r;
+    r.lang = 'en-US'; r.interimResults = false; r.continuous = false; r.maxAlternatives = 4;
+    let done = false, timer;
+    const finish = (fn, v) => { if (done) return; done = true; clearTimeout(timer); if (recog === r) recog = null; fn(v); };
+    r.onresult = e => finish(resolve, [...e.results[0]].map(a => a.transcript));
+    r.onerror = e => finish(reject, new Error(e.error));
+    r.onend = () => finish(resolve, []);
+    timer = setTimeout(() => { try { r.stop(); } catch (e) {} }, 9000);
+    try { r.start(); } catch (e) { finish(reject, new Error('start')); }
+  });
+}
+function stopListen() { if (recog) { try { recog.abort(); } catch (e) {} recog = null; } }
+const srMessage = e => SR_ERR[e.message] || 'Konuşma tanınamadı. Tekrar dene.';
+/* Söylenen olası yazımlardan hedef cümleye en çok benzeyeni seçer. */
+function bestMatch(target, alts) {
+  let best = { ...compareWords(target, ''), pct: 0, said: '' };
+  for (const a of alts) {
+    const c = compareWords(target, a), pct = c.words.length ? Math.round(c.hit.filter(Boolean).length / c.words.length * 100) : 0;
+    if (pct > best.pct || !best.said) best = { ...c, pct, said: a };
+  }
+  return best;
+}
+
 /* ---------- Yönlendirme ---------- */
 const view = () => $('#view');
 function route() {
@@ -4132,7 +4185,7 @@ const grp = () => route().page === 'muhendislik' ? S.cat : S.level;
 const grpName = g => CATNAME[g] || g;
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 function render() {
-  stopSpeech(); hidePop();
+  stopSpeech(); stopListen(); hidePop(); talkRun++;
   const { page, sub } = route();
   document.querySelectorAll('nav a').forEach(a => {
     a.classList.toggle('on', a.dataset.page === page);
@@ -4290,6 +4343,7 @@ function tabCards() {
         <div class="face back" ${flipped ? '' : 'aria-hidden="true"'}>
           <div class="row" style="justify-content:center"><div class="word">${esc(w.en)}</div>${speakBtn(w.en, 'Kelimeyi oku')}</div>
           <strong><span class="hl">${esc(w.tr)}</span></strong>
+          ${SR ? `<div class="say-check"><button class="small" data-act="cardMic">${ICON.mic}Söyle</button><span id="cardMicFb" class="mut" aria-live="polite">Kelimeyi sesli söyle, telaffuzunu dene.</span></div>` : ''}
           <div class="exs">${w.exs.map(([e, t]) => `<div class="row between"><div><div class="ex-en">${esc(e)}</div><div class="mut">${esc(t)}</div></div>${speakBtn(e, 'Örnek cümleyi oku')}</div>`).join('')}</div>
         </div>
       </div>
@@ -4578,8 +4632,9 @@ function pageListening(sub) {
       <div id="ltext" hidden>${listening.s.map(s => `<div class="sent"><div class="en">${esc(s[0])}</div></div>`).join('')}</div>
     </div>
     <div id="questions"></div>
-    <div class="card dict" id="dict">${dictIntro()}</div>`;
-  dict = null;
+    <div class="card dict" id="dict">${dictIntro()}</div>
+    <div class="card talk" id="talk">${talkIntro()}</div>`;
+  dict = null; talk = null;
 }
 
 /* Dikte: cümle cümle dinleyip yazma. Yazılan kelimeler doğru cümleyle karşılaştırılır. */
@@ -4623,6 +4678,84 @@ function dictCheck(typed) {
   const pct = words.length ? Math.round(hit.filter(Boolean).length / words.length * 100) : 0;
   dict.typed = typed; dict.checked = { words, hit, pct }; dict.res[dict.i] = pct;
   renderDict();
+}
+/* Konuşma: tekrar ederek dinleme (gölgeleme) ve söyleyip kontrol etme. */
+let talk = null, talkRun = 0, talkTimer = null;
+const talkIntro = () => `<h2>Konuşma</h2>
+  <p>Dinlediğini sesli tekrar etmek telaffuzu ve akıcılığı geliştirir.</p>
+  <ul class="kinds"><li><b>Tekrar ederek dinle:</b> Her cümleden sonra kısa bir sessizlik olur; o sırada cümleyi sesli tekrar et.</li>
+  <li><b>Söyle ve kontrol et:</b> Cümleyi oku, mikrofona söyle; hangi kelimeleri anlaşılır söylediğin işaretlenir.</li></ul>
+  <div class="row"><button class="primary" data-act="shadowStart" ${TTS ? '' : 'disabled'}>${ICON.play}Tekrar ederek dinle</button><button data-act="checkStart" ${SR ? '' : 'disabled'}>${ICON.mic}Söyle ve kontrol et</button></div>
+  ${SR ? '<p class="mut">Konuşma tanıma için internet ve mikrofon izni gerekir.</p>' : '<p class="mut">Bu tarayıcı konuşma tanımayı desteklemiyor. iPhone\'da Safari, bilgisayarda Chrome ya da Edge ile dene.</p>'}`;
+/* Tekrar için bırakılan sessizlik: cümle uzunluğuna göre, yavaş hızda daha uzun. */
+const repeatGap = text => Math.min(9000, Math.max(1500, (text.match(TOKEN) || []).length * 630 * (S.rate === 'slow' ? 1.3 : 1)));
+function renderTalk() {
+  const box = $('#talk'); if (!box) return;
+  const n = listening.s.length, t = talk;
+  if (!t) { box.innerHTML = talkIntro(); return; }
+  if (t.i >= n) {
+    if (t.mode === 'shadow') box.innerHTML = `<h2>Tekrar bitti</h2><p>${n} cümlenin hepsini tekrar ettin. Bir kez daha yaparken metne bakmamayı dene.</p><div class="row"><button class="primary" data-act="shadowStart">Baştan başla</button><button data-act="talkEnd">Kapat</button></div>`;
+    else {
+      const done = t.res.filter(x => x != null), avg = done.length ? Math.round(done.reduce((a, b) => a + b, 0) / done.length) : 0;
+      box.innerHTML = `<h2>Konuşma bitti</h2><div class="score ${avg === 100 ? 'full' : ''}"><strong>Anlaşılırlık: %${avg}</strong></div><p class="mut">${done.length} cümle söyledin. Kırmızı kalan kelimeleri dinleyip tekrar söylemeyi dene.</p><div class="row"><button class="primary" data-act="checkStart">Baştan başla</button><button data-act="talkEnd">Kapat</button></div>`;
+    }
+    return;
+  }
+  const s = listening.s[t.i];
+  const head = `<h2>${t.mode === 'shadow' ? 'Tekrar ederek dinle' : 'Söyle ve kontrol et'}</h2>
+    <div class="drill-head"><span>Cümle ${t.i + 1} / ${n}</span></div><div class="drill-bar"><i style="width:${t.i / n * 100}%"></i></div>`;
+  if (t.mode === 'shadow') {
+    const phase = t.paused ? 'Duraklatıldı.' : t.phase === 'repeat' ? 'Şimdi sen tekrar et.' : 'Dinle...';
+    box.innerHTML = head + `<p class="talk-phase ${t.phase === 'repeat' && !t.paused ? 'go' : ''}" aria-live="polite">${phase}</p>
+      ${t.phase === 'repeat' && !t.paused ? `<div class="gap-bar"><i style="animation-duration:${t.gap}ms"></i></div>` : ''}
+      ${t.show ? `<div class="talk-sent en">${esc(s[0])}</div><div class="mut">${esc(s[1])}</div>` : ''}
+      <div class="row"><button class="small" data-act="shadowPause">${t.paused ? ICON.play + 'Devam et' : ICON.pause + 'Duraklat'}</button><button class="small" data-act="shadowShow" aria-pressed="${!!t.show}">${t.show ? 'Metni gizle' : 'Metni göster'}</button><button class="small link" data-act="talkEnd">Bitir</button></div>`;
+    return;
+  }
+  const r = t.heard;
+  box.innerHTML = head + `<p class="ask">Cümleyi dinle, sonra mikrofona sesli söyle.</p>
+    <div class="talk-sent en">${r ? r.words.map((w, i) => `<span class="${r.hit[i] ? 'hit' : 'miss'}">${esc(w)}</span>`).join(' ') : esc(s[0])}</div><div class="mut">${esc(s[1])}</div>
+    <div class="row talk-ctl"><button class="small" data-act="talkPlay">${ICON.play}Dinle</button><button class="primary ${t.listening ? 'rec' : ''}" data-act="talkMic" ${t.listening ? 'disabled' : ''}>${ICON.mic}${t.listening ? 'Dinliyorum...' : r ? 'Tekrar söyle' : 'Söyle'}</button></div>
+    ${r ? `<div class="drill-fb ${r.pct >= 80 ? 'ok' : 'no'}"><strong>%${r.pct} anlaşıldı.</strong>${r.said ? `<span class="mut">Duyulan: “${esc(r.said)}”</span>` : '<span class="mut">Hiçbir şey anlaşılmadı.</span>'}
+      <div class="row"><button class="primary" data-act="talkNext" id="talkNext">${t.i + 1 < n ? 'Sonraki cümle' : 'Sonucu gör'}</button></div></div>` : `<div class="row"><button class="small link" data-act="talkNext">Bu cümleyi geç</button></div>`}`;
+}
+function shadowStep() {
+  const run = talkRun, t = talk;
+  if (!t || t.paused || t.i >= listening.s.length) { renderTalk(); return; }
+  const text = listening.s[t.i][0];
+  t.phase = 'listen'; renderTalk();
+  speak([text], S.rate === 'slow' ? 0.65 : 0.9, finished => {
+    if (run !== talkRun || talk !== t || t.paused) return;
+    if (!finished) { talk = null; renderTalk(); return; }
+    t.phase = 'repeat'; t.gap = repeatGap(text); renderTalk();
+    clearTimeout(talkTimer);
+    talkTimer = setTimeout(() => { if (run === talkRun && talk === t && !t.paused) { t.i++; shadowStep(); } }, t.gap);
+  });
+}
+async function talkMic() {
+  const t = talk, run = talkRun;
+  if (!t || t.listening) return;
+  t.listening = true; renderTalk();
+  try {
+    const alts = await listen();
+    if (run !== talkRun || talk !== t) return;
+    const s = listening.s[t.i][0], r = bestMatch(s, alts);
+    t.heard = r; t.res[t.i] = Math.max(t.res[t.i] || 0, r.pct);
+  } catch (e) { if (run === talkRun) toast(srMessage(e)); }
+  t.listening = false;
+  if (run === talkRun && talk === t) { renderTalk(); const nx = $('#talkNext'); if (nx) nx.focus(); }
+}
+async function cardMic() {
+  const w = current, fb = $('#cardMicFb');
+  if (!w || !fb) return;
+  fb.textContent = 'Dinliyorum...'; fb.className = 'mut';
+  try {
+    const alts = await listen();
+    if (current !== w || !$('#cardMicFb')) return;
+    const target = plain(w.en), heardOk = alts.some(a => plain(a) === target || (' ' + plain(a) + ' ').includes(' ' + target + ' '));
+    $('#cardMicFb').textContent = heardOk ? 'Doğru, anlaşıldı.' : alts[0] ? `Duyulan: “${alts[0]}”. Dinleyip tekrar dene.` : 'Hiçbir şey anlaşılmadı. Tekrar dene.';
+    $('#cardMicFb').className = heardOk ? 'ok-text' : 'no-text';
+  } catch (e) { if ($('#cardMicFb')) { $('#cardMicFb').textContent = srMessage(e); $('#cardMicFb').className = 'no-text'; } }
 }
 const setPlaying = on => { const p = $('#player'); if (p) p.classList.toggle('playing', on); };
 function showQuestions() {
@@ -4912,6 +5045,19 @@ const ACTIONS = {
     try { localStorage.removeItem(dataKey(x.id)); } catch (e) {}
     toast(`${x.name || 'Adsız'} silindi.`); render();
   },
+  shadowStart: () => { talkRun++; stopSpeech(); talk = { mode: 'shadow', i: 0, show: false, paused: false }; shadowStep(); $('#talk').scrollIntoView({ block: 'nearest' }); },
+  shadowPause: () => {
+    if (!talk) return;
+    talk.paused = !talk.paused; clearTimeout(talkTimer);
+    if (talk.paused) { talkRun++; stopSpeech(); renderTalk(); } else shadowStep();
+  },
+  shadowShow: () => { if (talk) { talk.show = !talk.show; renderTalk(); } },
+  talkEnd: () => { talkRun++; clearTimeout(talkTimer); stopSpeech(); stopListen(); talk = null; renderTalk(); },
+  checkStart: () => { talkRun++; stopSpeech(); talk = { mode: 'check', i: 0, res: [], heard: null }; renderTalk(); $('#talk').scrollIntoView({ block: 'nearest' }); },
+  talkPlay: () => { if (talk) speak([listening.s[talk.i][0]], 0.9); },
+  talkMic: () => talkMic(),
+  talkNext: () => { if (!talk) return; talkRun++; stopListen(); talk.i++; talk.heard = null; talk.listening = false; renderTalk(); },
+  cardMic: () => cardMic(),
   dictStart: () => { stopSpeech(); dict = { i: 0, res: [], typed: '', checked: null }; renderDict(); speak([listening.s[0][0]], 0.9); },
   dictPlay: b => speak([listening.s[dict.i][0]], +b.dataset.rate),
   dictSkip: () => dictCheck(''),

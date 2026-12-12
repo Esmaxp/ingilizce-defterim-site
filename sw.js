@@ -1,5 +1,5 @@
 // build.js üretir, elle düzenlemeyin.
-const CACHE = 'defterim-3e585c3675';
+const CACHE = 'defterim-19a307540b';
 const FILES = ["./","./pwa/apple-touch-icon.png","./pwa/icon-192.png","./pwa/icon-512.png","./pwa/manifest.webmanifest"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
